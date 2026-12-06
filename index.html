@@ -248,6 +248,13 @@
       line-height: 1; transition: color var(--transition);
     }
     .modal-close:hover { color: var(--text-dark); }
+    .toolbox-list { display: flex; flex-direction: column; gap: 12px; }
+    .toolbox-entry { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: rgba(196,137,90,.03); }
+    .toolbox-heading { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .toolbox-heading code { padding: 4px 11px; border-radius: 6px; background: rgba(196,137,90,.12); color: var(--accent-dark); font-size: 13px; font-weight: 700; }
+    .toolbox-heading span { color: var(--text-light); font: 600 12px var(--font-sans); }
+    .toolbox-entry p { margin: 0; color: var(--text-mid); font-size: 13px; line-height: 1.7; }
+    .toolbox-link { display: inline-block; margin-top: 12px; padding: 6px 13px; border-radius: 6px; background: var(--accent-dark); color: #fff; font: 600 12px var(--font-sans); text-decoration: none; }
     .modal-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
     .modal-tags { margin-bottom: 20px; }
     .modal-body { font-size: 14px; color: var(--text-mid); line-height: 1.8; }
@@ -1243,6 +1250,16 @@ function nanfengchuangDetail(lang) {
   </div>`;
 }
 
+function toolboxEntry(name, subtitle, description, repository) {
+  const link = repository
+    ? `<a href="https://github.com/Hanaaa-Sying/${repository}" target="_blank" rel="noopener" class="toolbox-link">GitHub →</a>`
+    : "";
+  return `<div class="toolbox-entry">
+    <div class="toolbox-heading"><code>${name}</code><span>${subtitle}</span></div>
+    <p>${description}</p>${link}
+  </div>`;
+}
+
 const PROJECTS = {
   zh: [
     {
@@ -1265,9 +1282,39 @@ const PROJECTS = {
       id: "my-toolbox",
       category: "web",
       title: "【VibeCoding】我的工具箱",
-      desc: "把用 Vibe Coding 封装成 Claude Code Skill 的个人工具统一收纳在这里。每个工具对应一个 /斜杠指令，只需告诉 Claude Code 要做什么，它帮你自动搞定。",
+      desc: "我把反复遇到的问题做成了 AI 工具：合并 Tableau 工作簿、梳理个人选择、把拍下的物件做成贴纸、按自己的风格做学术汇报 PPT。工具箱里也放着我用来制作新 Skill 的工具。",
       tags: ["Claude Code", "个人工具", "Python"],
-      detail: `<p style="margin-bottom:20px;font-size:14px;color:var(--text-mid);line-height:1.7">把用 Vibe Coding 写成的 Claude Code Skills 统一放在这里——每个 Skill 对应一个 <code style="background:rgba(196,137,90,.1);padding:2px 6px;border-radius:4px;font-size:13px">/斜杠指令</code>，告诉 Claude Code 要做什么，它帮你把脏活搞定。</p><div style="display:flex;flex-direction:column;gap:12px"><div style="border:1px solid var(--border);border-radius:10px;padding:16px 18px;background:rgba(196,137,90,.03)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap"><code style="background:rgba(196,137,90,.12);padding:4px 11px;border-radius:6px;font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.01em">/tableaumerger</code><span style="font-size:12px;color:var(--text-light);font-family:var(--font-sans);font-weight:600">Tableau 多工作簿合并</span></div><p style="font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:12px">Tableau Public 不支持跨文件复制图表。发现 <strong>.twbx 本质是 ZIP 压缩包</strong>，可以直接操作 XML 实现合并——告诉 Skill 要合并哪些文件、每张图表叫什么，自动生成 Python 脚本，输出带 Dashboard 的完整 .twbx 工作簿。</p><a href="https://github.com/Hanaaa-Sying/tableau-merger" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:12px;font-weight:600;padding:6px 13px;border-radius:6px;text-decoration:none">GitHub →</a></div><div style="border:1px solid var(--border);border-radius:10px;padding:16px 18px;background:rgba(196,137,90,.03)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap"><code style="background:rgba(196,137,90,.12);padding:4px 11px;border-radius:6px;font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.01em">/mkskill</code><span style="font-size:12px;color:var(--text-light);font-family:var(--font-sans);font-weight:600">自动生成可复用 Skill</span></div><p style="font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:12px">有重复性工作流想封装成 Claude Code Skill 时使用——说出名字，它帮你决定存放位置（项目级 / 全局），自动生成规范的 <code style="background:rgba(196,137,90,.1);padding:1px 5px;border-radius:3px;font-size:12px">SKILL.md</code> 文件结构。</p><a href="https://github.com/Hanaaa-Sying/mk-skill" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:12px;font-weight:600;padding:6px 13px;border-radius:6px;text-decoration:none">GitHub →</a></div></div>`,
+      detail: `<div class="toolbox-list">
+        ${toolboxEntry(
+          "/tableaumerger",
+          "Tableau 多工作簿合并",
+          "Tableau Public 不支持跨文件复制图表。发现 <strong>.twbx 本质是 ZIP 压缩包</strong>，可以直接操作 XML 实现合并——告诉 Skill 要合并哪些文件、每张图表叫什么，自动生成 Python 脚本，输出带 Dashboard 的完整 .twbx 工作簿。",
+          "tableau-merger"
+        )}
+        ${toolboxEntry(
+          "/mkskill",
+          "自动生成可复用 Skill",
+          "有重复性工作流想封装成 Claude Code Skill 时使用——说出名字，它帮你决定存放位置（项目级 / 全局），自动生成规范的 <code style=\"background:rgba(196,137,90,.1);padding:1px 5px;border-radius:3px;font-size:12px\">SKILL.md</code> 文件结构。",
+          "mk-skill"
+        )}
+        ${toolboxEntry(
+          "mySWOT",
+          "用战略管理做个人选择",
+          "面对“继续深造还是先工作”这样的问题，mySWOT 会先问清决定期限、预算和资格，再从你的经历里梳理优势与困难，结合外部资料比较可行方向。把这些现实条件移到访谈开头，是我做完一轮模拟对照后改的。",
+          "mySWOT"
+        )}
+        ${toolboxEntry(
+          "photo-cutout-outline",
+          "点选照片里的物件，做成贴纸",
+          "拍下桌上的书和杯子，点一下杯子，就能把它做成一张黑色描边的透明贴纸，连杯柄中间的空隙也会保留。我把这套交互做成了网页和微信小程序都能接入的组件。",
+          "photo-cutout-outline"
+        )}
+        ${toolboxEntry(
+          "lsyppt",
+          "按我的风格做学术汇报 PPT",
+          "我把 lsyppt 和 ppt-master 配合使用。lsyppt 负责按我的风格组织内容：用结论做标题，用逻辑图讲清概念和机制，回到论文核对英文引文。ppt-master 负责把这些设计做成可编辑的 PowerPoint 幻灯片。"
+        )}
+      </div>`,
     },
     {
       id: "nanfengchuang",
@@ -1339,9 +1386,39 @@ const PROJECTS = {
       id: "my-toolbox",
       category: "web",
       title: "【VibeCoding】My Toolbox",
-      desc: "A collection of personal tools I've packaged as Claude Code Skills — each one is a slash command that lets Claude Code handle the repetitive work for you. Currently: /tableaumerger (Tableau multi-workbook merge).",
+      desc: "I build AI tools for tasks I keep coming back to, from merging Tableau workbooks and thinking through personal decisions to making stickers from photos and creating academic slides in my style. The toolbox also includes the tool I use to create new skills.",
       tags: ["Claude Code", "Personal Tools", "Python"],
-      detail: `<p style="margin-bottom:20px;font-size:14px;color:var(--text-mid);line-height:1.7">Personal tools I've packaged as Claude Code Skills — each is a slash command you invoke inside Claude Code, and it handles the repetitive, manual work automatically.</p><div style="display:flex;flex-direction:column;gap:12px"><div style="border:1px solid var(--border);border-radius:10px;padding:16px 18px;background:rgba(196,137,90,.03)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap"><code style="background:rgba(196,137,90,.12);padding:4px 11px;border-radius:6px;font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.01em">/tableaumerger</code><span style="font-size:12px;color:var(--text-light);font-family:var(--font-sans);font-weight:600">Tableau Multi-Workbook Merger</span></div><p style="font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:12px">Tableau Public has no cross-file chart merging. The key insight: <strong>.twbx files are just ZIP archives</strong> with XML inside. Specify which files to merge and what to name each chart — the skill generates a Python script that outputs a single .twbx workbook with a dashboard.</p><a href="https://github.com/Hanaaa-Sying/tableau-merger" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:12px;font-weight:600;padding:6px 13px;border-radius:6px;text-decoration:none">GitHub →</a></div><div style="border:1px solid var(--border);border-radius:10px;padding:16px 18px;background:rgba(196,137,90,.03)"><div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap"><code style="background:rgba(196,137,90,.12);padding:4px 11px;border-radius:6px;font-size:13px;font-weight:700;color:var(--accent-dark);letter-spacing:.01em">/mkskill</code><span style="font-size:12px;color:var(--text-light);font-family:var(--font-sans);font-weight:600">Auto-generate Reusable Skills</span></div><p style="font-size:13px;color:var(--text-mid);line-height:1.7;margin-bottom:12px">When you have a repetitive workflow to package as a Claude Code skill — name it, choose project-level or global scope, and it auto-generates a properly-structured <code style="background:rgba(196,137,90,.1);padding:1px 5px;border-radius:3px;font-size:12px">SKILL.md</code> file.</p><a href="https://github.com/Hanaaa-Sying/mk-skill" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:12px;font-weight:600;padding:6px 13px;border-radius:6px;text-decoration:none">GitHub →</a></div></div>`,
+      detail: `<div class="toolbox-list">
+        ${toolboxEntry(
+          "/tableaumerger",
+          "Tableau Multi-Workbook Merger",
+          "Tableau Public has no cross-file chart merging. The key insight: <strong>.twbx files are just ZIP archives</strong> with XML inside. Specify which files to merge and what to name each chart — the skill generates a Python script that outputs a single .twbx workbook with a dashboard.",
+          "tableau-merger"
+        )}
+        ${toolboxEntry(
+          "/mkskill",
+          "Auto-generate Reusable Skills",
+          "When you have a repetitive workflow to package as a Claude Code skill — name it, choose project-level or global scope, and it auto-generates a properly-structured <code style=\"background:rgba(196,137,90,.1);padding:1px 5px;border-radius:3px;font-size:12px\">SKILL.md</code> file.",
+          "mk-skill"
+        )}
+        ${toolboxEntry(
+          "mySWOT",
+          "A strategy tool for personal decisions",
+          "For a decision like whether to pursue further study or start working, mySWOT first asks about deadlines, budget, and eligibility. It then draws on your experience and outside sources to explore your options. I moved those practical questions to the start after testing the interview in a simulated comparison.",
+          "mySWOT"
+        )}
+        ${toolboxEntry(
+          "photo-cutout-outline",
+          "Turn an object in a photo into a sticker",
+          "Take a photo of a book and a mug, then tap the mug to turn it into a black-outlined sticker with a transparent background. Even the gap inside the handle stays clear. I packaged the interaction as a reusable component for websites and WeChat Mini Programs.",
+          "photo-cutout-outline"
+        )}
+        ${toolboxEntry(
+          "lsyppt",
+          "Academic slides in my style",
+          "I use lsyppt together with ppt-master. lsyppt shapes the content in my style, with takeaway titles, diagrams that explain concepts and mechanisms, and quotations checked against the paper. ppt-master turns those design choices into editable PowerPoint slides."
+        )}
+      </div>`,
     },
     {
       id: "nanfengchuang",
