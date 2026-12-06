@@ -433,6 +433,34 @@
       .thinking-meta { flex-direction: column; align-items: flex-end; gap: 4px; }
       .photo-grid { grid-template-columns: 1fr; }
     }
+    .section-rail {
+      /* Center in the gutter up to the container's 24px text inset. */
+      position: fixed; z-index: 95; left: calc((100% - var(--max-w)) / 4 + 12px);
+      top: 50%; transform: translate(-50%, -50%); width: max-content;
+      display: grid; gap: 16px; font: 500 12px/1.25 var(--font-sans);
+    }
+    .section-rail a {
+      display: flex; align-items: center; min-height: 32px;
+      padding: 3px 0 3px 13px; color: var(--text-mid); text-decoration: none;
+      transition: color .25s;
+    }
+    .section-rail::before {
+      content: ""; position: absolute; pointer-events: none; top: 0; left: 0;
+      width: 4px; height: 20px; border-radius: 4px; background: var(--accent-dark);
+      transform: translateY(var(--marker-y, 0px));
+      transition: transform .25s cubic-bezier(0, 1, .5, 1);
+    }
+    .section-rail a[aria-current], .section-rail a:hover { color: var(--text-dark); }
+    .section-rail a[aria-current] { font-weight: 700; }
+    .section-rail a:nth-child(5) { margin-top: 9px; }
+    .resume-block-title { scroll-margin-top: 82px; }
+    @media (max-width: 1319px), (max-height: 460px) {
+      .section-rail { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .section-rail::before, .section-rail a { transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -452,6 +480,16 @@
         <span></span><span></span><span></span>
       </button>
     </div>
+  </nav>
+
+  <nav class="section-rail" aria-label="页内导航">
+    <a href="#hero">Hana</a>
+    <a href="#resume-edu-label" data-copy="resumeEduTitle"></a>
+    <a href="#resume-exp-label" data-copy="resumeExpTitle"></a>
+    <a href="#resume-skill-label" data-copy="resumeSkillTitle"></a>
+    <a href="#portfolio" data-copy="navPortfolio"></a>
+    <a href="#thinking" data-copy="navThinking"></a>
+    <a href="#booking" data-copy="navBooking"></a>
   </nav>
 
   <!-- Hero -->
@@ -1378,8 +1416,64 @@ function renderTags(tags) {
   ).join("");
 }
 
+const rail = document.querySelector(".section-rail");
+const railLinks = Array.from(rail.querySelectorAll("a"));
+const railTargets = railLinks.map(link => document.getElementById(link.hash.slice(1)));
+let activeRailLink;
+let railJumpTimer;
+function positionRailMarker() {
+  if (!activeRailLink) return;
+  const link = activeRailLink;
+  rail.style.setProperty("--marker-y", (link.offsetTop + (link.offsetHeight - 20) / 2) + "px");
+}
+function selectRailLink(link) {
+  if (link === activeRailLink) return;
+  activeRailLink?.removeAttribute("aria-current");
+  link.setAttribute("aria-current", "location");
+  activeRailLink = link;
+  positionRailMarker();
+}
+function updateRail() {
+  const readingLine = Math.min(window.innerHeight * 0.36, 230);
+  const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+  let active = atEnd ? railLinks.at(-1) : railLinks[0];
+  if (!atEnd) {
+    railTargets.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= readingLine) active = railLinks[index];
+    });
+  }
+  selectRailLink(active);
+}
+// Keep the clicked destination selected while native scrolling passes other sections.
+function waitForRailJump() {
+  clearTimeout(railJumpTimer);
+  railJumpTimer = setTimeout(() => {
+    railJumpTimer = undefined;
+    updateRail();
+  }, 160);
+}
+rail.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  selectRailLink(link);
+  waitForRailJump();
+});
+window.addEventListener("scroll", () => {
+  if (railJumpTimer !== undefined) waitForRailJump();
+  else updateRail();
+}, { passive: true });
+const railLayout = new ResizeObserver(positionRailMarker);
+[rail, ...railLinks].forEach(element => railLayout.observe(element));
+window.addEventListener("resize", updateRail);
+window.addEventListener("load", updateRail);
+updateRail();
+
 function renderNav(lang) {
   const c = COPY[lang];
+  rail.setAttribute("aria-label", lang === "zh" ? "页内导航" : "On this page");
+  railLinks.forEach(link => {
+    if (link.dataset.copy) link.textContent = c[link.dataset.copy];
+  });
   document.getElementById("nav-resume").textContent = c.navResume;
   document.getElementById("nav-portfolio").textContent = c.navPortfolio;
   document.getElementById("nav-thinking").textContent = c.navThinking;
