@@ -217,6 +217,30 @@
       transition: transform 0.28s ease;
     }
     .modal-overlay.open .modal-box { transform: translateY(0); }
+    @property --project-thumb {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: transparent;
+    }
+    @media (forced-colors: none) {
+      .project-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--project-thumb) transparent;
+        transition: transform 0.28s ease, --project-thumb 180ms ease-out;
+      }
+      .project-scroll.is-scrolling { --project-thumb: #c39c78; }
+      .project-scroll:focus-visible { outline: 2px solid var(--border); outline-offset: -2px; }
+      @supports selector(::-webkit-scrollbar) {
+        .project-scroll { scrollbar-width: auto; scrollbar-color: auto; }
+        .project-scroll::-webkit-scrollbar { width: 5px; }
+        .project-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 12px; }
+        .project-scroll::-webkit-scrollbar-thumb { background: var(--project-thumb); border-radius: 5px; }
+        .project-scroll::-webkit-scrollbar-button { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .project-scroll { transition: none; }
+      }
+    }
     .modal-close {
       position: absolute; top: 16px; right: 18px;
       background: none; border: none; cursor: pointer;
@@ -640,8 +664,8 @@
   </footer>
 
   <!-- 项目弹窗 -->
-  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true">
-    <div class="modal-box">
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box" tabindex="-1">
       <button class="modal-close" id="modal-close" aria-label="关闭">✕</button>
       <div class="modal-title" id="modal-title"></div>
       <div class="modal-tags" id="modal-tags"></div>
@@ -1565,6 +1589,7 @@ function renderFooter(lang) {
 
 // ── 照片画廊弹窗 ──
 function openPhotoGallery(gallery, title) {
+  modalBox.classList.remove("project-scroll");
   document.getElementById("modal-title").textContent = title;
   document.getElementById("modal-tags").innerHTML = "";
   document.getElementById("modal-content").innerHTML = `
@@ -1602,6 +1627,21 @@ function scrollToPortfolioCard(portfolioId) {
 }
 
 // ── 项目弹窗 ──
+const modalBox = document.querySelector(".modal-box");
+let scrollIdleTimer;
+let lastProjectScrollTop = 0;
+let projectFocusReturn = null;
+
+modalBox.addEventListener("scroll", () => {
+  if (!modalBox.classList.contains("project-scroll") ||
+      !modalBox.parentElement.classList.contains("open") ||
+      modalBox.scrollTop === lastProjectScrollTop) return;
+  lastProjectScrollTop = modalBox.scrollTop;
+  modalBox.classList.add("is-scrolling");
+  clearTimeout(scrollIdleTimer);
+  scrollIdleTimer = setTimeout(() => modalBox.classList.remove("is-scrolling"), 650);
+}, { passive: true });
+
 function openModal(index, lang) {
   const p = PROJECTS[lang][index];
   const c = COPY[lang];
@@ -1610,13 +1650,22 @@ function openModal(index, lang) {
   document.getElementById("modal-content").innerHTML = p.detail
     ? `<div class="modal-body">${p.detail}</div>`
     : `<div class="modal-coming-soon"><span class="cs-icon">🌱</span>${c.modalComingSoon}</div>`;
+  projectFocusReturn = document.activeElement;
+  modalBox.classList.add("project-scroll");
+  modalBox.scrollTop = 0;
+  lastProjectScrollTop = 0;
   document.getElementById("modal-overlay").classList.add("open");
   document.body.style.overflow = "hidden";
+  modalBox.focus({ preventScroll: true });
 }
 
 function closeModal() {
   document.getElementById("modal-overlay").classList.remove("open");
   document.body.style.overflow = "";
+  clearTimeout(scrollIdleTimer);
+  modalBox.classList.remove("is-scrolling");
+  projectFocusReturn?.focus({ preventScroll: true });
+  projectFocusReturn = null;
 }
 
 // ── Notion ──
