@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最近在思考 · 空模板</title>
+<style>
+:root {
+      --bg: #fff8f0;
+      --bg-card: #fffaf5;
+      --accent-dark: #c4895a;
+      --accent-light: #e8b88a;
+      --text-dark: #2d1f0e;
+      --text-mid: #6b4c2a;
+      --text-light: #a07850;
+      --border: #e8d5be;
+      --shadow: rgba(45, 31, 14, 0.08);
+      --radius: 12px;
+      --font-serif: "Lora", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --max-w: 1100px;
+      --transition: 0.25s ease;
+    }
+    .thinking-list { display: flex; flex-direction: column; gap: 16px; }
+    .thinking-card { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color var(--transition), box-shadow var(--transition); }
+    .thinking-card:hover { border-color: var(--accent-light); box-shadow: 0 4px 16px var(--shadow); }
+    .thinking-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; cursor: pointer; user-select: none; gap: 12px; }
+    .thinking-title { font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text-dark); flex: 1; }
+    .thinking-meta { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .thinking-date { font-family: var(--font-sans); font-size: 12px; color: var(--text-light); }
+    .thinking-toggle { font-family: var(--font-sans); font-size: 12px; color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
+    .thinking-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 24px; }
+    .thinking-body.open { max-height: 3000px; padding: 0 24px 18px; }
+    .thinking-summary { font-size: 14px; color: var(--text-mid); line-height: 1.8; border-top: 1px solid var(--border); padding-top: 14px; }
+
+.thinking-header { list-style: none; }
+.thinking-header::-webkit-details-marker { display: none; }
+.thinking-body { white-space: pre-line; }
+details[open] .thinking-body { max-height: none; padding: 0 24px 18px; }
+@media (max-width: 600px) {
+  .thinking-meta { flex-direction: column; align-items: flex-end; gap: 4px; }
+}
+</style>
+<section id="thinking" hidden>
+  <h2></h2>
+  <div class="thinking-list"></div>
+</section>
+<template id="thinking-card">
+  <details class="thinking-card">
+    <summary class="thinking-header">
+      <span class="thinking-title"></span>
+      <span class="thinking-meta"><time class="thinking-date"></time><span class="thinking-toggle"></span></span>
+    </summary>
+    <div class="thinking-body"><div class="thinking-summary"></div></div>
+  </details>
+</template>
+<script>
+// 迁移时复制本文件。向 posts 加入含 title、date 和 summary 的对象，正文支持换行。
+// 设置 html 的 lang 为 en 可使用英文栏目标题和展开按钮。
+const posts = [];
+const section = document.querySelector("#thinking");
+const english = document.documentElement.lang.startsWith("en");
+section.querySelector("h2").textContent = english ? "Recently Thinking" : "最近在思考";
+for (const post of posts) {
+  const card = document.querySelector("#thinking-card").content.firstElementChild.cloneNode(true);
+  card.querySelector(".thinking-title").textContent = post.title;
+  const date = card.querySelector("time");
+  date.dateTime = date.textContent = post.date;
+  card.querySelector(".thinking-summary").textContent = post.summary;
+  const updateLabel = () => {
+    card.querySelector(".thinking-toggle").textContent = card.open
+      ? (english ? "Collapse" : "收起") : (english ? "Read more" : "展开阅读");
+  };
+  updateLabel();
+  card.addEventListener("toggle", updateLabel);
+  section.querySelector(".thinking-list").append(card);
+}
+section.hidden = posts.length === 0;
+</script>
+</html>

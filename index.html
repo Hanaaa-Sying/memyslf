@@ -278,18 +278,6 @@
     }
     .modal-coming-soon .cs-icon { font-size: 2.4rem; display: block; margin-bottom: 14px; }
 
-    /* ── 最近在思考 ── */
-    .thinking-list { display: flex; flex-direction: column; gap: 16px; }
-    .thinking-card { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color var(--transition), box-shadow var(--transition); }
-    .thinking-card:hover { border-color: var(--accent-light); box-shadow: 0 4px 16px var(--shadow); }
-    .thinking-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 24px; cursor: pointer; user-select: none; gap: 12px; }
-    .thinking-title { font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text-dark); flex: 1; }
-    .thinking-meta { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-    .thinking-date { font-family: var(--font-sans); font-size: 12px; color: var(--text-light); }
-    .thinking-toggle { font-family: var(--font-sans); font-size: 12px; color: var(--accent-dark); font-weight: 600; white-space: nowrap; }
-    .thinking-body { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 24px; }
-    .thinking-body.open { max-height: 3000px; padding: 0 24px 18px; }
-    .thinking-summary { font-size: 14px; color: var(--text-mid); line-height: 1.8; border-top: 1px solid var(--border); padding-top: 14px; }
 
     /* ── 底部 ── */
     #footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; }
@@ -440,7 +428,6 @@
     }
     @media (max-width: 480px) {
       .hero-name { font-size: 2rem; }
-      .thinking-meta { flex-direction: column; align-items: flex-end; gap: 4px; }
       .photo-grid { grid-template-columns: 1fr; }
     }
     .section-rail {
@@ -482,7 +469,6 @@
       <ul class="nav-links" id="nav-links">
         <li><a href="#resume" id="nav-resume">我的简历</a></li>
         <li><a href="#portfolio" id="nav-portfolio">项目作品集</a></li>
-        <li><a href="#thinking" id="nav-thinking">最近在思考</a></li>
         <li><a href="#booking" id="nav-booking">预约时间</a></li>
         <li><button id="lang-toggle" aria-label="切换语言">EN</button></li>
       </ul>
@@ -498,7 +484,6 @@
     <a href="#resume-exp-label" data-copy="resumeExpTitle"></a>
     <a href="#resume-skill-label" data-copy="resumeSkillTitle"></a>
     <a href="#portfolio" data-copy="navPortfolio"></a>
-    <a href="#thinking" data-copy="navThinking"></a>
     <a href="#booking" data-copy="navBooking"></a>
   </nav>
 
@@ -538,10 +523,6 @@
           <a class="hero-card fade-up" href="#portfolio" style="transition-delay:.08s">
             <div class="hero-card-title" id="card-portfolio-title">项目作品集</div>
             <div class="hero-card-desc" id="card-portfolio-desc">数据分析 · 可视化 · 咨询</div>
-          </a>
-          <a class="hero-card fade-up" href="#thinking" style="transition-delay:.16s">
-            <div class="hero-card-title" id="card-thinking-title">最近在思考</div>
-            <div class="hero-card-desc" id="card-thinking-desc">随笔 · 观察 · 灵感碎片</div>
           </a>
           <a class="hero-card fade-up" href="#booking" style="transition-delay:.24s">
             <div class="hero-card-title" id="card-booking-title">如果你想和我聊些什么</div>
@@ -592,16 +573,6 @@
         <button class="filter-btn" id="filter-content" data-filter="content">内容运营</button>
       </div>
       <div class="portfolio-grid" id="portfolio-grid"></div>
-    </div>
-  </section>
-
-  <!-- 最近在思考 -->
-  <section id="thinking">
-    <div class="container">
-      <h2 class="section-title fade-up" id="thinking-title">最近在思考</h2>
-      <div class="thinking-list" id="thinking-list">
-        <p style="font-family:var(--font-sans);font-size:13px;color:var(--text-light)">加载中…</p>
-      </div>
     </div>
   </section>
 
@@ -722,69 +693,6 @@
   </div>
 
 <script>
-// ╔══════════════════════════════════════════════════════════╗
-// ║         📝  随笔区域 —— 在这里添加你的 flomo 笔记         ║
-// ║                                                          ║
-// ║  每篇格式：                                               ║
-// ║    {                                                     ║
-// ║      title: "标题",                                      ║
-// ║      date:  "2026-04-27",   ← 年-月-日                  ║
-// ║      summary: "正文内容，支持换行用 \n 表示",             ║
-// ║    },                                                    ║
-// ║                                                          ║
-// ║  新文章加在最前面（数组第一个位置）即可，其余不用动。       ║
-// ╚══════════════════════════════════════════════════════════╝
-const MY_POSTS = [
-  {
-    title: "关于善良、真诚、勇敢、灵活与自律",
-    date: "2026-10-25",
-    summary: "在读《精力管理》这本书的时候，我在“意志”那部分得到了一些启发，于是写下了我很珍视的一些品质：<br><br>善良、真诚、勇敢、谦和、乐观、自信、坦荡、认真、灵活、自律。<br><br>我尝试着审视它们，并在它们当中挑选出5个我最重视的品质，最后得到的结果是：<br><br><strong>善良、真诚、勇敢、灵活、自律。</strong><br><br>善良对于我来说，意味着对自己阴暗面的更合理的处理。当我感到自卑、嫉妒、不安全的时候，当我感受到由此产生的可能会对他者或现实带来消极影响的行为冲动时，我需要学会用更加有智慧的方法处理这些负面情绪，不能伤害他人。与此同时，为了践行善良，我还希望在自己有余力的时候，多给他人带去正能量。<br><br>真诚对于我来说，意味着我不说虚伪的话，不做因为眼前之利而违背自己价值观、感受和其他利益的事情。我会要求自己努力做到言行一致，所说的话、所做的事情，都一定发自自己的内心。就算是还没能做好，说了违心的话、做了违心的事，我自己也不能就这样囫囵地放任它们过去。需要反思、需要对自己诚实，甚至如果可以的话，尽快纠正，亡羊补牢。<br><br>勇敢对于我来说，意味着当别人屈服、随大流、短视，做了有违我的价值观的事情的时候，我有勇气用自己的能力，守住自己的立场；它也意味着我相信自己可以应对接踵而至的困难，无论结果是胜利还是失败，只要自己想去做，都有摈弃他人价值评判的尺度的勇气，当一个全情投入的乐观主义者；<br><br>灵活对于我来说，就是小红书个签的那句话：keep your body and mind flexible。我需要有一个灵活的身体，而灵活的身体需要肌肉有弹性、关节韧带健康、反应灵敏；我也需要有一颗灵活的心，当情绪排山倒海地过来的时候，我可能会suffer一会儿，但是我知道用不了多久，我会走出来的。状态好或者情绪挑战更小的时候，我甚至或许可以马上反应过来，用更加mindful的方式来去调解好这一波浪潮；甚至，我可以很好地与自己沟通，让自己一会儿再宣泄情绪，先去做事；同时，灵活的脑子也很重要，但这没有什么固定的方法论，或者说，方法论很杂。我现在能想到的，无非是多用脑子——该进行脑力训练的，一如不容忽视的力量训练过一样，也不应被skip掉直接由AI代劳；然后可能就是烂俗地保持开放，不过这个我自诩做得一直都还不错，有赖于乱七八糟的兴趣爱好和朋友圈，我在让自己不断地见世面。<br><br>自律很重要。康德说，自律是“自己给自己立法”。我所遵守的，需要是我自己审视之后，真正认可的规则。由此观之，上述全是我所认可的法度，自律作为最后一个品质，同时也是使上面四样品质come true的关键。毕竟在安全舒适的情况下，按照价值观行事从来不是难事；但是在需要做取舍、付出代价、抵抗片刻欢愉的短视主义和违背一些主流声音的时候，真正的试炼才算出现……<br><br>书里说，体现在行为中的价值观才是美德。<br><br>深以为然。",
-  },
-  {
-    title: "如果前两年的我是 1.0，现在可能是 1.75",
-    date: "2026-08-30",
-    summary: "感觉自己真的好久没有用脑子思考过了。之前高强度的思考更多出现在期末周，但那感觉更像是填鸭的方式而并非从0到1、从已知推导未知、由此及彼的方式。<br><br>同时也感觉自己很久没有和人产生如此长周期和深度的合作了。大学前两年避世脱产，自己按照自己的节奏和状态自由自在地生活着，很感谢这次机会让我狠狠地“不舒适”了一番。在出bug和debug的过程当中，好像是重新拾回但又好像不只是这么简单地，在这样的波浪式前进中往前走了一点。<br><br>如果前两年的自己是1.0的young adult的话，可能现在是1.75的版本吧",
-  },
-  {
-    title: "读《语言学》",
-    date: "2026-06-16",
-    summary: "“语言的核心事实就在于，言说者可以对其语言中的有限资源做无限的运用。尽管使用语言的能力是普遍的，但是每一种语言的个别性都是使用该语言的人群的特性之一。每一种语言都有自己的 innere sprachform（内在结构），后者决定了它的外在形式，并反映了演说者的思维。一个民族的语言和思想因此就是不可分割的”",
-  },
-  {
-    title: "表达",
-    date: "2026-05-29",
-    summary: "我发现我在表达的时候，经常在一级标题还没有说完的时候，就希望通过在中间补充一下二级标题来解释说明。这样子做，是因为我担心对方因为我太概括性的一级标题而误会我说什么。或许我是担心误会，或许我是不允许误会在双方之间发生，我不希望表达被误解，所以我才会在说话的过程当中拼命地在话语里面加破折号加括号，以希望一次性就能让对方就尽可能地把自己表达清楚，让对方明白我想说的意思。但实际上，换一种思路，我或许应该允许这样子误会产生的空隙出现，然后把那些解释留到之后，这样子的话，我的框架就不会那么乱",
-  },
-  {
-    title: "当我在简历上写下自我评价",
-    date: "2026-05-22",
-    summary: "有点困难。可能因为太了解自己，亦或者是怀疑自己是否了解自己，总之，我不太觉得自己是一个能用三言两语概括的存在（当然每个人应该都不能）。<br><br>但是我还是写了些让我能够认可的东西：“我是一个常被人觉得是ENFJ/ENFP的INFJ，我想这大概是因为我会让自己以真诚、积极的态度去与外界主动交互吧。因为对自己有比较高的道德要求，所以我要求自己做一个负责任的人：这不仅是对于整个团队的工作，也意味着我要求自己对自己做的事情负责——我希望自己对自己说的话、做的事是清清楚楚、扎扎实实的。”<br><br>即便在决定就此打住的时候心里还是有些愤愤不平：觉得自己怎么只能够被概括这一个角度呢？还有好多想要说、想要被别人同样去了解的地方。但还是停下了。<br><br>因为简历不能超过一张A4纸。",
-  },
-  {
-    title: "AI 加速的是什么？",
-    date: "2026-05-12",
-    summary: "claude code的强大一下子加速了人们的工作进展——就好像是人走上了机场里的水平传送带那样加了速。然而，越是学习ai，越发现这些东西永远不是一劳永逸——更快的速度不代表人可以更懒地思考。比方说ai强大的检索能力，使得研究者可以轻松获取多渠道的信息，然而搜集信息其实只是研究的第一步，往下走是理解、整合、判断和洞察——这些才是研究真正发生的地方；再比方说，如果人懒得去思考整个工作流，如果人对AI做的这些事情甚至都不是清清楚楚的，那么这样子的人得到AI给出的看似非常完整和高级的output，其实是没有意义的。AI似乎只是在比较浅的层次上极大地提了速，但越往深走，人的不可替代性反而越强。<br><br>比较反直觉的是：现在AI越来越强，对人的思维质量要求反而越高，毕竟获取信息的门槛降低了——原本在这一步上面就已经能够划分出人与人的差异（不一定是差距）——所以现在就只剩下，我们要怎么去用这些基本上大家都能够得到的材料了。",
-  },
-  {
-    title: "阅读，是更好使用 AI 的前提",
-    date: "2026-04-19",
-    summary: "阅读其实可以帮助你更好地使用ai——只有你自己读过了一本书而不是让ai帮你读一本书，你才会知道这本书真的给你带来了什么，并且才会真的生发出一些关于『如何使用』这本书的想法。于是在给prompt给ai的时候，你才知道在这个领域，你应该让它去学习哪一本书或者是运用哪一个理论（以及如何运用）。",
-  },
-  {
-    title: "很庆幸自己在二十岁出来旅行",
-    date: "2026-03-23",
-    summary: "很庆幸自己选择的在自己的 20 岁出来这样旅行，因为我不确定自己在 30 岁或者 40 岁的时候，还能不能有同样的能力——忍受着前一天因为打球而酸痛的臀肌和背肌，同时从温暖的朋友的家里离开，重新回到一个人的旅途当中；在经过了 4 个小时的大巴车程之后，在晚上 8 点的巴黎一个人对着导航找路，坐大半小时的车回到青旅，然后再随便找一个餐厅应付一顿；接着回到四人男女混住的青旅里面，发现里面睡着两位男性，但还能为有一位友好的女性而感到庆幸的时候，在纠结选择到底洗不洗澡，洗不洗头，还是明天再洗的选择之间还是选择了延迟满足，先把自己弄得干干净净的，然后再上床睡觉。<br><br>上了床之后 double check 离开的机票，发现买了最不被推荐以及最偏远的那个机场，然后又开始准备各种去往机场的方法，甚至看了一下是否需要重新买一份航班……<br><br>这件事情我不知道我在 30 岁 40 岁还有没有精力去处理，或许有或许没有，但是我也不是很确定在三四十岁的时候再出来旅游，还会不会是同样的模样，或许那个时候我有自己的家庭，我不再是一个人了，又或许当那个时候我已经比较有钱，可能不需要住这种男女混住上下铺的青旅了。但无论如何，我觉得，二十岁的这些经历是我未来不可能再有的了。所以依然很庆幸自己做出了这样的选择。",
-  },
-];
-// ── （以上是你需要编辑的部分，下面不用动）──────────────────
-
-// ── Notion 配置（可选，配置后优先从 Notion 拉取，覆盖上方手动内容）──
-const NOTION_CONFIG = {
-  apiKey: "",
-  databaseId: "",
-  proxyUrl: "https://notion-api.splitbee.io/v1/table/",
-};
-
 // ── Booking 配置（用户填写） ──
 const GOOGLE_CALENDAR_ID  = "lucy20051110@gmail.com";
 const GOOGLE_API_KEY      = "AIzaSyD-O93_xVPwD34YsqblzZ0PonfObH__oGE";
@@ -820,7 +728,7 @@ const COMMON_TIMEZONES = [
 // ── 双语文案 ──
 const COPY = {
   zh: {
-    navResume: "我的简历", navPortfolio: "项目作品集", navThinking: "最近在思考", navBooking: "预约时间",
+    navResume: "我的简历", navPortfolio: "项目作品集", navBooking: "预约时间",
     heroTagline: "中山大学管理学院 · 意大利博科尼交流生",
     galleryCaptions: [
       "2026-04，巴塞罗那的一家书店背后，有一个小庭院和咖啡馆，院子里有一棵漂亮的橙子树。",
@@ -837,7 +745,6 @@ const COPY = {
     ],
     heroCardResume: "我的简历", heroCardResumeDesc: "教育经历 · 项目 · 技能",
     heroCardPortfolio: "项目作品集", heroCardPortfolioDesc: "数据分析 · 可视化 · 咨询 · 创业项目",
-    heroCardThinking: "最近在思考", heroCardThinkingDesc: "随笔",
     heroCardBooking: "如果你想和我聊些什么", heroCardBookingDesc: "选个时间，咱们聊聊",
     bookingSectionTitle: "如果你想和我聊些什么",
     bookingIntro: "选一个你方便的时间，发送邀请，我会尽快回复确认。",
@@ -874,8 +781,6 @@ const COPY = {
     portfolioTitle: "项目作品集",
     portfolioHint: "点击任意卡片查看详情",
     portfolioFilterAll: "全部", portfolioFilterWeb: "Vibe Coding", portfolioFilterResearch: "研究分析", portfolioFilterContent: "内容运营",
-    thinkingTitle: "最近在思考",
-    thinkingReadMore: "展开阅读", thinkingCollapse: "收起",
     badgePhotos: "照片", badgePortfolio: "作品集 ↗",
     footerEmail: "3116220254@qq.com", footerWechat: "公众号：这个老三样", footerCopy: "© 2026 李思莹 Hana",
     modalComingSoon: "这个项目尚未完工，让我们一起期待！（当然，你也可以来找我剧透一下这个项目现在的状态哈哈哈）",
@@ -1027,7 +932,7 @@ const COPY = {
   },
 
   en: {
-    navResume: "Resume", navPortfolio: "Portfolio", navThinking: "Thinking", navBooking: "Book a Time",
+    navResume: "Resume", navPortfolio: "Portfolio", navBooking: "Book a Time",
     heroTagline: "Sun Yat-sen University · Bocconi Exchange Student",
     galleryCaptions: [
       "April 2026 · Behind a bookshop in Barcelona, there’s a little courtyard with a café and a beautiful orange tree.",
@@ -1045,7 +950,6 @@ const COPY = {
     ],
     heroCardResume: "Resume", heroCardResumeDesc: "Education · Experience · Skills",
     heroCardPortfolio: "Portfolio", heroCardPortfolioDesc: "Data Analysis · Visualization · Consulting · Startups",
-    heroCardThinking: "Recently Thinking", heroCardThinkingDesc: "Thoughts",
     heroCardBooking: "Want to chat?", heroCardBookingDesc: "choose a time slot",
     bookingSectionTitle: "Let's talk",
     bookingIntro: "Choose the time slot that works for you, send your invite, and I'll get back to you to confirm ASAP.",
@@ -1082,8 +986,6 @@ const COPY = {
     portfolioTitle: "Portfolio",
     portfolioHint: "Click any card to learn more",
     portfolioFilterAll: "All", portfolioFilterWeb: "Vibe Coding", portfolioFilterResearch: "Research", portfolioFilterContent: "Content",
-    thinkingTitle: "Recently Thinking",
-    thinkingReadMore: "Read more", thinkingCollapse: "Collapse",
     badgePhotos: "Photos", badgePortfolio: "Portfolio ↗",
     footerEmail: "3116220254@qq.com", footerWechat: "WeChat Official: 这个老三样", footerCopy: "© 2026 Siying Li · Hana",
     modalComingSoon: "This project is still in progress — stay tuned! (Or feel free to ask me for a sneak peek haha)",
@@ -1506,20 +1408,12 @@ const PROJECTS = {
   ],
 };
 
-// MY_POSTS 已在文件顶部定义，这里不再重复
 
 // ─────────────────────────────────────────────────────────
 // 逻辑
 // ─────────────────────────────────────────────────────────
 let currentLang = "zh";
 let currentFilter = "all";
-
-function formatDate(str) {
-  if (!str) return "";
-  const d = new Date(str);
-  if (isNaN(d)) return str;
-  return d.toLocaleDateString(currentLang === "zh" ? "zh-CN" : "en-US", { year: "numeric", month: "short", day: "numeric" });
-}
 
 function renderTags(tags) {
   return tags.map(t => t === "|"
@@ -1588,7 +1482,6 @@ function renderNav(lang) {
   });
   document.getElementById("nav-resume").textContent = c.navResume;
   document.getElementById("nav-portfolio").textContent = c.navPortfolio;
-  document.getElementById("nav-thinking").textContent = c.navThinking;
   document.getElementById("nav-booking").textContent = c.navBooking;
 }
 
@@ -1613,8 +1506,6 @@ function renderHero(lang) {
   document.getElementById("card-resume-desc").textContent = c.heroCardResumeDesc;
   document.getElementById("card-portfolio-title").textContent = c.heroCardPortfolio;
   document.getElementById("card-portfolio-desc").textContent = c.heroCardPortfolioDesc;
-  document.getElementById("card-thinking-title").textContent = c.heroCardThinking;
-  document.getElementById("card-thinking-desc").textContent = c.heroCardThinkingDesc;
   document.getElementById("card-booking-title").textContent = c.heroCardBooking;
   document.getElementById("card-booking-desc").textContent = c.heroCardBookingDesc;
 }
@@ -1760,32 +1651,6 @@ function renderPortfolio(lang) {
   renderFilteredCards(lang, "all");
 }
 
-function renderThinkingCards(posts, lang) {
-  const c = COPY[lang];
-  document.getElementById("thinking-list").innerHTML = posts.map((post, i) => `
-    <div class="thinking-card fade-up">
-      <div class="thinking-header" data-index="${i}">
-        <div class="thinking-title">${post.title}</div>
-        <div class="thinking-meta">
-          <span class="thinking-date">${formatDate(post.date)}</span>
-          <span class="thinking-toggle">${c.thinkingReadMore}</span>
-        </div>
-      </div>
-      <div class="thinking-body" id="thinking-body-${i}">
-        <div class="thinking-summary">${post.summary}</div>
-      </div>
-    </div>`).join("");
-
-  document.querySelectorAll(".thinking-header").forEach(h => {
-    h.addEventListener("click", () => {
-      const body = document.getElementById(`thinking-body-${h.dataset.index}`);
-      const toggle = h.querySelector(".thinking-toggle");
-      const open = body.classList.toggle("open");
-      toggle.textContent = open ? COPY[currentLang].thinkingCollapse : COPY[currentLang].thinkingReadMore;
-    });
-  });
-}
-
 function renderFooter(lang) {
   const c = COPY[lang];
   document.getElementById("footer-email").textContent = c.footerEmail;
@@ -1874,24 +1739,6 @@ function closeModal() {
   projectFocusReturn = null;
 }
 
-// ── Notion ──
-async function loadNotionPosts() {
-  document.getElementById("thinking-title").textContent = COPY[currentLang].thinkingTitle;
-  if (!NOTION_CONFIG.databaseId) { renderThinkingCards(MY_POSTS, currentLang); return; }
-  try {
-    const res = await fetch(NOTION_CONFIG.proxyUrl + NOTION_CONFIG.databaseId, { signal: AbortSignal.timeout(6000) });
-    if (!res.ok) throw new Error();
-    const data = await res.json();
-    const posts = Array.isArray(data) ? data.slice(0, 8).map(row => ({
-      title: row.title || row.Title || row.Name || "（无标题）",
-      date: row.Date || row.date || "",
-      summary: row.Summary || row.summary || row.description || "",
-    })) : [];
-    if (!posts.length) throw new Error();
-    renderThinkingCards(posts, currentLang);
-  } catch { renderThinkingCards(MY_POSTS, currentLang); }
-}
-
 // ── 动效 ──
 function observeFadeUp() {
   const obs = new IntersectionObserver(entries => {
@@ -1905,7 +1752,7 @@ function switchLang(lang) {
   currentLang = lang;
   document.getElementById("lang-toggle").textContent = lang === "zh" ? "EN" : "ZH";
   renderNav(lang); renderHero(lang); renderResume(lang); renderPortfolio(lang);
-  renderFooter(lang); renderThinkingCards(MY_POSTS, lang); renderBookingCopy(lang);
+  renderFooter(lang); renderBookingCopy(lang);
   observeFadeUp();
 }
 
@@ -1914,7 +1761,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   initHeroGallery();
   renderNav(currentLang); renderHero(currentLang); renderResume(currentLang);
   renderPortfolio(currentLang); renderFooter(currentLang); renderBookingCopy(currentLang);
-  await loadNotionPosts();
   observeFadeUp();
 
   document.getElementById("lang-toggle").addEventListener("click", () => switchLang(currentLang === "zh" ? "en" : "zh"));
