@@ -75,7 +75,6 @@
     #hero { min-height: calc(100vh - 56px); display: flex; align-items: center; padding: 80px 0 60px; }
     .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: stretch; width: 100%; }
     .hero-name { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.15; color: var(--text-dark); margin-bottom: 16px; }
-    .hero-name em { display: block; font-style: normal; font-size: 0.5em; font-weight: 400; color: var(--accent-dark); letter-spacing: 0.04em; margin-top: 6px; }
     .hero-tagline { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 16px; }
     .hero-bio { font-family: var(--font-serif); font-size: 15px; color: var(--text-mid); line-height: 1.85; max-width: 460px; }
     .hero-bio + .hero-bio { margin-top: 12px; }
@@ -117,7 +116,7 @@
     }
     .gallery-photo img { display: block; width: 100%; height: auto; }
 
-    .hero-cards { display: flex; flex-direction: column; gap: 36px; padding-top: calc(clamp(2.4rem, 5vw, 3.6rem) * 1.725 + 22px); }
+    .hero-cards { display: flex; flex-direction: column; gap: 36px; padding-top: calc(clamp(2.4rem, 5vw, 3.6rem) * 1.15 + 16px); }
     .hero-card { display: block; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px 24px; text-decoration: none; cursor: pointer; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); position: relative; overflow: hidden; }
     .hero-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 60%, rgba(196, 137, 90, 0.06)); pointer-events: none; }
     .hero-card:hover { border-color: var(--accent-dark); box-shadow: 0 8px 24px var(--shadow); transform: translateY(-3px); }
@@ -466,7 +465,7 @@
   <!-- 导航 -->
   <nav id="top-nav">
     <div class="container nav-inner">
-      <a class="nav-logo" href="#hero">Hana</a>
+      <a class="nav-logo" href="#hero">Siying Li</a>
       <ul class="nav-links" id="nav-links">
         <li><a href="#resume" id="nav-resume">我的简历</a></li>
         <li><a href="#portfolio" id="nav-portfolio">项目作品集</a></li>
@@ -480,7 +479,7 @@
   </nav>
 
   <nav class="section-rail" aria-label="页内导航">
-    <a href="#hero">Hana</a>
+    <a href="#hero" data-copy="railAbout">关于我</a>
     <a href="#resume-edu-label" data-copy="resumeEduTitle"></a>
     <a href="#resume-exp-label" data-copy="resumeExpTitle"></a>
     <a href="#resume-skill-label" data-copy="resumeSkillTitle"></a>
@@ -493,7 +492,7 @@
     <div class="container">
       <div class="hero-inner">
         <div class="hero-left fade-up">
-          <h1 class="hero-name" id="hero-name">李思莹<em>Hana</em></h1>
+          <h1 class="hero-name" id="hero-name">李思莹</h1>
           <p class="hero-tagline" id="hero-tagline">中山大学管理学院 · 意大利博科尼交流生</p>
           <div id="hero-bio"></div>
           <div class="hero-divider"></div>
@@ -729,7 +728,7 @@ const COMMON_TIMEZONES = [
 // ── 双语文案 ──
 const COPY = {
   zh: {
-    navResume: "我的简历", navPortfolio: "项目作品集", navBooking: "预约时间",
+    railAbout: "关于我", navResume: "我的简历", navPortfolio: "项目作品集", navBooking: "预约时间",
     heroTagline: "中山大学管理学院 · 意大利博科尼交流生",
     galleryCaptions: [
       "2026-04，巴塞罗那的一家书店背后，有一个小庭院和咖啡馆，院子里有一棵漂亮的橙子树。",
@@ -739,10 +738,10 @@ const COPY = {
       "2026-09，在广州市越秀区康园工疗站，和相处了一整个暑假的小伙伴们告别",
     ],
     heroBio: [
-      "你好！👋 我是来自中山大学管理学院的李思莹，Hana。",
+      "你好！👋 我是来自中山大学管理学院的李思莹。",
       "我曾独自去尼泊尔学瑜伽；自己寻找机会、争取到了前往米兰交换的资格；也曾背着包在欧洲四处游荡，认识了许多有趣又温暖的人。回国后，我又和伙伴们花了一个夏天走进广州的工疗站与支持性就业现场，尝试去认识和理解另一群人的意愿与选择，困境与坚持。",
-      "我喜欢跑步、攀岩、阅读和写随笔，也对 AI、组织、心理学、哲学（等人文社科），以及人与人之间的关系保持着好奇。从前的我更喜欢随心所欲地体验世界，如今也开始认真思考，如何积累知识与能力，如何让自己具备捍卫心中理想的魄力与底气。",
-      "我还没有找到未来的标准答案，依然在探索人生的许多面向和可能性。希望自己能够成为一个善良、真诚、勇敢、灵活、自律的人，有能力和魄力去做自己认为有价值的事情，也始终保有对生活的热爱，以及那份拿得起、放得下的平静。",
+      "我喜欢跑步、攀岩、阅读和写作，也对 AI、组织、心理学、哲学等人文社科保持着好奇。从前的我享受随心所欲地体验世界，现在也开始慢慢思考如何积累知识与能力，如何让自己具备捍卫心中理想的魄力与底气。",
+      "我还没有找到未来的标准答案，依然在探索人生的许多面向和可能性。",
     ],
     heroCardResume: "我的简历", heroCardResumeDesc: "教育经历 · 项目 · 技能",
     heroCardPortfolio: "项目作品集", heroCardPortfolioDesc: "数据分析 · 可视化 · 咨询 · 创业项目",
@@ -933,7 +932,7 @@ const COPY = {
   },
 
   en: {
-    navResume: "Resume", navPortfolio: "Portfolio", navBooking: "Book a Time",
+    railAbout: "MeMyself", navResume: "Resume", navPortfolio: "Portfolio", navBooking: "Book a Time",
     heroTagline: "Sun Yat-sen University · Bocconi Exchange Student",
     galleryCaptions: [
       "April 2026 · Behind a bookshop in Barcelona, there’s a little courtyard with a café and a beautiful orange tree.",
@@ -943,11 +942,10 @@ const COPY = {
       "September 2026 · Saying goodbye to the friends I’d spent the whole summer with at Kangyuan, a community rehabilitation center in Guangzhou’s Yuexiu District.",
     ],
     heroBio: [
-      "Hi there! 👋 I'm Hana (Li Siying), a Business Administration student at Sun Yat-sen University.",
+      "Hi! 👋 I’m Siying Li from the School of Management at Sun Yat-sen University.",
       "I've traveled to Nepal on my own to study yoga, found and pursued an opportunity to study abroad at Bocconi University in Milan, and wandered through Europe with a backpack, meeting many wonderful people along the way. After returning to China, I spent a summer with my teammates conducting field research in Guangzhou, visiting community rehabilitation centers and supported employment programs to better understand how others live, what matters to them, and the choices they hope to make for themselves.",
-      "I love running, climbing, reading, and writing about the little things in life. I'm also curious about AI, business, organizations, and, perhaps most of all, people and the ways we connect with one another.",
-      "I used to be more interested in simply experiencing the world, following my curiosity wherever it took me. These days, I'm learning to think more seriously about the knowledge and abilities I want to develop, the kind of person I hope to become, and how to turn the things I believe in into something I can actually do.",
-      "I haven't figured out exactly where life will take me, and I'm still exploring its many possibilities. Along the way, I hope to grow into someone who is kind, sincere, courageous, adaptable, and self-disciplined — someone with the ability and conviction to stand up for what matters, while never losing my love for life or the quiet strength to know when to hold on and when to let go.",
+      "I enjoy running, Bouldering, reading, and writing. I’m also curious about AI, how organizations work, and subjects like psychology and philosophy. I used to love exploring wherever my curiosity took me. These days, I’m also starting to think about how to build my knowledge and skills, and how to find the courage and confidence to stand up for what I believe in.",
+      "I’m still figuring out what my future might look like and exploring the many directions my life could take.",
     ],
     heroCardResume: "Resume", heroCardResumeDesc: "Education · Experience · Skills",
     heroCardPortfolio: "Portfolio", heroCardPortfolioDesc: "Data Analysis · Visualization · Consulting · Startups",
@@ -1506,7 +1504,7 @@ function renderNav(lang) {
 
 function renderHero(lang) {
   const c = COPY[lang];
-  document.getElementById("hero-name").innerHTML = lang === "zh" ? "李思莹<em>Hana</em>" : "Siying Li<em>Hana</em>";
+  document.getElementById("hero-name").textContent = lang === "zh" ? "李思莹" : "Siying Li";
   document.getElementById("hero-tagline").textContent = c.heroTagline;
   document.querySelectorAll(".gallery-photo").forEach((photo, i) => {
     const caption = c.galleryCaptions[i];
