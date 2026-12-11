@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHEIN O2 AI 商品审核官 · 中控台全景架构与进度图</title>
+  <style>
+    :root {
+      --bg: #F4F6F9;
+      --surface: #FFFFFF;
+      --surface-soft: #F8FAFC;
+      --ink: #0F172A;
+      --ink-secondary: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      /* Strict 4-Status Visual Legend */
+      --done-border: #15803D;
+      --done-bg: #ECFDF5;
+      --done-ink: #14532D;
+      --done-pill: #DCFCE7;
+
+      --pending-border: #B45309;
+      --pending-bg: #FFFBEB;
+      --pending-ink: #78350F;
+      --pending-pill: #FEF3C7;
+
+      --todo-border: #64748B;
+      --todo-bg: #F8FAFC;
+      --todo-ink: #334155;
+      --todo-pill: #E2E8F0;
+
+      --risk-border: #B91C1C;
+      --risk-bg: #FEF2F2;
+      --risk-ink: #7F1D1D;
+      --risk-pill: #FEE2E2;
+
+      /* Conversation Owner Accents */
+      --c1: #DC2626; --c1-bg: #FEF2F2;
+      --c2: #7C3AED; --c2-bg: #F5F3FF;
+      --c3: #0284C7; --c3-bg: #F0F9FF;
+      --c4: #0D9488; --c4-bg: #F0FDFA;
+      --ct: #1E293B; --ct-bg: #F1F5F9;
+
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --font-sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+      --font-mono: "Cascadia Code", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.55; }
+    body { min-height: 100vh; }
+
+    /* Top Control Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0F172A, #1E3A8A);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      font-family: var(--font-mono);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .brand-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .meta-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+    }
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .meta-chip.deadline {
+      background: #FEF2F2;
+      border-color: #FECACA;
+      color: #991B1B;
+      font-weight: 600;
+    }
+
+    /* Main Container */
+    .page {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Summary Progress Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, minmax(120px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-card.clickable { cursor: pointer; transition: transform .12s, box-shadow .12s, border-color .12s; }
+    .kpi-card.clickable:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .kpi-card.active-filter { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .progress-bar-wrap {
+      margin-top: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      overflow: hidden;
+      display: flex;
+    }
+    .seg-done { background: var(--done-border); }
+    .seg-pending { background: var(--pending-border); }
+    .seg-risk { background: var(--risk-border); }
+    .seg-todo { background: #CBD5E1; }
+
+    /* Legend & Filter Bar */
+    .toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
+    }
+    .legend-group, .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .toolbar-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      padding: 4px 10px;
+      border-radius: 7px;
+      font-weight: 600;
+    }
+    .legend-done { border: 2px solid var(--done-border); background: var(--done-bg); color: var(--done-ink); }
+    .legend-pending { border: 2px solid var(--pending-border); background: var(--pending-bg); color: var(--pending-ink); }
+    .legend-risk { border: 2px solid var(--risk-border); background: var(--risk-bg); color: var(--risk-ink); }
+    .legend-todo { border: 2px dashed var(--todo-border); background: var(--todo-bg); color: var(--todo-ink); }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-secondary);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background .12s, color .12s, border-color .12s;
+    }
+    .filter-btn:hover { background: var(--surface-soft); }
+    .filter-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+      border-color: var(--ink);
+    }
+
+    /* 4-Conversation Dispatch Strip */
+    .dispatch-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .conv-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform .12s, box-shadow .12s;
+    }
+    .conv-card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .conv-card.selected { outline: 2px solid var(--ink); outline-offset: 1px; }
+    .conv-card[data-owner="conv1"] { border-left-color: var(--c1); }
+    .conv-card[data-owner="conv2"] { border-left-color: var(--c2); }
+    .conv-card[data-owner="conv3"] { border-left-color: var(--c3); }
+    .conv-card[data-owner="conv4"] { border-left-color: var(--c4); }
+    .conv-card[data-owner="tower"] { border-left-color: var(--ct); }
+    .conv-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .conv-count {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .conv-desc {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    /* Architecture Flowchart Stack */
+    .flowchart {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .layer-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px 18px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+    .layer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .layer-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .layer-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #0F172A;
+      color: #FFFFFF;
+      letter-spacing: 0.04em;
+    }
+    .layer-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .layer-score {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+    .layer-summary {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    /* Nodes Row with Horizontal Flow Arrows */
+    .nodes-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .node-card {
+      position: relative;
+      border-radius: var(--radius-md);
+      padding: 14px 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform .12s, box-shadow .12s, opacity .15s;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+    }
+    .node-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .node-card:focus-visible {
+      outline: 3px solid #2563EB;
+      outline-offset: 2px;
+    }
+    .node-card.dimmed {
+      opacity: 0.24;
+      filter: grayscale(0.4);
+    }
+
+    /* Strict 4 Status Styles */
+    .node-card[data-status="done"] {
+      border: 2px solid var(--done-border);
+      background: var(--done-bg);
+    }
+    .node-card[data-status="pending"] {
+      border: 2px solid var(--pending-border);
+      background: var(--pending-bg);
+    }
+    .node-card[data-status="todo"] {
+      border: 2px dashed var(--todo-border);
+      background: var(--todo-bg);
+    }
+    .node-card[data-status="risk"] {
+      border: 2px solid var(--risk-border);
+      background: var(--risk-bg);
+    }
+
+    .node-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .node-card[data-status="done"] .status-pill { background: var(--done-pill); color: var(--done-ink); }
+    .node-card[data-status="pending"] .status-pill { background: var(--pending-pill); color: var(--pending-ink); }
+    .node-card[data-status="todo"] .status-pill { background: var(--todo-pill); color: var(--todo-ink); }
+    .node-card[data-status="risk"] .status-pill { background: var(--risk-pill); color: var(--risk-ink); }
+
+    .owner-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid currentColor;
+      white-space: nowrap;
+    }
+    .owner-conv1 { color: var(--c1); background: var(--c1-bg); }
+    .owner-conv2 { color: var(--c2); background: var(--c2-bg); }
+    .owner-conv3 { color: var(--c3); background: var(--c3-bg); }
+    .owner-conv4 { color: var(--c4); background: var(--c4-bg); }
+    .owner-tower { color: var(--ct); background: var(--ct-bg); }
+    .owner-verified { color: var(--done-border); background: #FFFFFF; border-color: #BBF7D0; }
+
+    .node-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.35;
+    }
+    .node-brief {
+      font-size: 12.8px;
+      color: var(--ink-secondary);
+      margin: 0;
+      line-height: 1.5;
+    }
+    .node-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .metric-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(15, 23, 42, 0.12);
+      color: var(--ink);
+    }
+    .node-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      padding-top: 7px;
+      margin-top: 2px;
+    }
+    .node-footer code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
+    /* Inter-layer Data/Control Flow Connector */
+    .flow-connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 8px 0;
+      position: relative;
+    }
+    .flow-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #1E293B;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid #CBD5E1;
+    }
+    .flow-arrow {
+      font-weight: 900;
+      color: #1D4ED8;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* Slide-over Detail Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.36);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(520px, 94vw);
+      background: var(--surface);
+      z-index: 60;
+      box-shadow: var(--shadow-lg);
+      transform: translateX(100%);
+      transition: transform .2s cubic-bezier(.2, .8, .2, 1);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .drawer-close {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .drawer-close:hover { background: var(--surface-soft); }
+    .drawer-body {
+      padding: 18px 20px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .drawer-section h4 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .drawer-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+    .drawer-list li + li { margin-top: 6px; }
+    .drawer-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .evidence-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .evidence-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: #1D4ED8;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      word-break: break-all;
+    }
+    .evidence-link:hover { background: #EFF6FF; border-color: #93C5FD; }
+
+    /* Footer note */
+    .footer-note {
+      margin-top: 22px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-note code {
+      font-family: var(--font-mono);
+      background: var(--surface-soft);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: var(--ink);
+    }
+
+    @media (max-width: 1060px) {
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-strip .kpi-card:first-child { grid-column: 1 / -1; }
+      .dispatch-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .page { padding: 14px 12px 48px; }
+      .topbar-inner { padding: 10px 14px; }
+      .dispatch-strip { grid-template-columns: 1fr; }
+      .nodes-row { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .toolbar, .drawer-backdrop, .drawer { display: none !important; }
+      body { background: #FFFFFF; }
+      .layer-block { break-inside: avoid; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">O2</div>
+        <div>
+          <div class="brand-title">SHEIN O2 AI 商品审核官 · 中控台全景架构与进度图</div>
+          <div class="brand-sub">六层系统架构 × 实时验收状态 × 四对话并行分工（点击任意节点查看详情与证据）</div>
+        </div>
+      </div>
+      <div class="meta-chips" id="metaChips"></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="summary-strip" id="summaryStrip" aria-label="总体进度摘要"></section>
+
+    <section class="toolbar" aria-label="图例与筛选">
+      <div class="legend-group">
+        <span class="toolbar-label">状态图例</span>
+        <span class="legend-item legend-done">✓ 已完成且已验收</span>
+        <span class="legend-item legend-pending">◐ 待核验 / 草稿就绪</span>
+        <span class="legend-item legend-risk">⚠ 风险 / 需修复</span>
+        <span class="legend-item legend-todo">○ 未开始 / 待执行</span>
+      </div>
+      <div class="filter-group" id="statusFilters" aria-label="按状态筛选"></div>
+    </section>
+
+    <section class="dispatch-strip" id="dispatchStrip" aria-label="四对话与中控台分工"></section>
+
+    <section class="flowchart" id="flowchart" aria-label="六层系统架构与进度流程图"></section>
+
+
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-head">
+      <div>
+        <div id="drawerBadges" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px"></div>
+        <h2 id="drawerTitle" style="margin:0;font-size:17px;line-height:1.35"></h2>
+      </div>
+      <button class="drawer-close" id="drawerClose" type="button">关闭 ✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <script>
+    /* =====================================================================
+     * CONTROL TOWER LIVE STATE (Edit ONLY this object to update progress!)
+     * Valid status values:
+     *   "done"    -> 实线绿框 + ✓ 已完成且已验收
+     *   "pending" -> 琥珀橙框 + ◐ 待核验 / 草稿就绪
+     *   "risk"    -> 实线红框 + ⚠ 需处理
+     *   "todo"    -> 虚线灰蓝框 + ○ 未做
+     * Valid owner values:
+     *   "conv1" | "conv2" | "conv3" | "conv4" | "tower" | "verified"
+     * ===================================================================== */
+    const STATE = {
+      updatedAt: "2026-12-09 20:40 BJT",
+      deadline: "2026-12-09 23:59 BJT",
+      protocol: "协议 1.3.1",
+      owners: [
+        { id: "conv1", label: "对话 1 · K1/K2 验收", desc: "已通过 Codex Gate 2 复签（三项原阻断全关闭、批准激活新 62 条根 5f345f3c... 作为技术保底版）" },
+        { id: "conv2", label: "对话 2 · 提交文档", desc: "已完成全套终版提交材料（严格 2 页说明单、严格 10 页方案报告 PDF、AI 协作记录及三份结构化必交附件）" },
+        { id: "conv3", label: "对话 3 · 工作台交互", desc: "已完成 product/web/ 全部 5 视图 16 项交互并在 8767 真环境全绿转结" },
+        { id: "conv4", label: "对话 4/6 · 前端设计", desc: "已完成纯原生离线视觉系统方案 A 焕新（普鲁士蓝/卡地亚红/象牙白）与新版 9 张真环境高清截图（01–09）" },
+        { id: "tower", label: "中控台 · 汇总拍板", desc: "统筹 4 条线回传、把控时间线与 Codex Gate 2 终验签收、完成最终整包提交" }
+      ],
+      layers: [
+        {
+          id: "L1",
+          num: "LAYER 1",
+          title: "规则与构建层（SOP / Policy / 60 条台账 / 增量构建）",
+          score: "基础建设 10 分 + 进阶覆盖/增量 10 分",
+          flowNext: "产物清单 artifact_manifest.json + 确定性 SOP 约束 → 注入推理与标注引擎",
+          nodes: [
+            {
+              id: "l1-b001-sop",
+              title: "B001 3.0 / 3.1 SOP、Policy 与 r2 交付版",
+              status: "done",
+              owner: "verified",
+              rubric: "B-SOP-01~06 · B-BUILD-01~04 · B001 质量 20 分",
+              brief: "双版本阈值隔离（100mm vs 80mm）、建设 policy 分离、开放 10/10 与首测 8/8 独立复验全部通过。",
+              metrics: ["开放 10/10", "首测 8/8", "条文 80/80"],
+              facts: [
+                "B001 双版本整单交付版 r2 已锁定，接收方全新目录解包复验开放 10/10、同八题 8/8，0 执行错误。",
+                "40 组条文条件在 3.0 / 3.1 两版共 80/80 通过，同图换版与回滚复验一致。",
+                "注意：11~16、19、20 的场景独立性按诚实口径标为「交付复现 8/8，场景独立性待核」。"
+              ],
+              nextAction: "保持 r2 锁定不动，随 K1 合并进入最终单一 62 条统一发布包。",
+              evidence: [
+                { label: "outputs/B001审核交付说明.md" },
+                { label: "outputs/Kimi-B001-r2-复验-20261208-085830/summary.json" }
+              ]
+            },
+            {
+              id: "l1-adv60-fix3",
+              title: "进阶 60 条统一覆盖 & 字符跨字体 fix3",
+              status: "done",
+              owner: "verified",
+              rubric: "A-REUSE-01~03 · A-INCR-01 · 进阶质量 20 分",
+              brief: "R001–R060 全量覆盖并通过 A/B/C 144 单、几何 48 单与三字体 72 单保护回归，否决退化版 fix2。",
+              metrics: ["60/60 规则", "A/B/C 144/144", "字符 72/72", "几何 48/48"],
+              facts: [
+                "fix3 完整构建根 fe4046113661... 通过三字体（微软雅黑 / 仿宋+TNR / 楷体+Courier）72/72，结构化 251/251，公开事实 103/103。",
+                "R059 同级冲突与 R060 未定义“较小”均诚实保留待澄清分支，不编造阈值。",
+                "根源码与 fix3 匹配 10/10 文件（旧 fix4 快照仅保留作历史基线对照）。"
+              ],
+              nextAction: "以 fix3 为基线，由 K1 补齐精细依赖图与 10 条干净重建验收。",
+              evidence: [
+                { label: "experiments/advanced_rules/runs/refine_characters_20261208T143303/report.md" },
+                { label: "experiments/advanced_rules/runs/refine_characters_20261208T143303/verification.json" }
+              ]
+            },
+            {
+              id: "l1-k1-unified-incr",
+              title: "o2.py 62 条统一路由 & A-INCR-02 增量依赖图（★15:49 Gate 2 批准激活根 5f345f3c... ✓）",
+              status: "done",
+              owner: "verified",
+              rubric: "A-INCR-02（10 条干净重建）· 混合 62 条 build/infer",
+              brief: "K1 合并版（根 7ee88e6a...，fix3 基线 fe404611... 只读）通过 Gemini 交付完整性初检，机器闸门 25/25 全绿：树外干净重建 10/10、A-INCR-02 专用依赖实测重建 2 / 复用 60（预测=实际）、62/62 叶子 SHA 一致，待同包联验后交 Gate 2 签收。",
+              metrics: ["25/25 闸门 ✓", "clean10 10/10", "增量 2重建/60复用", "待 Gate 2 签收"],
+              facts: [
+                "★13:46 核对 outputs/Kimi-Gate1-K1-20261209-044136/verification.json（passed_checks: 25/25, candidate_upgrade_ready: true）与 impact.json、dependencies.lock、report.md。",
+                "A-INCR-02 实测：树外干净目录重建 10/10 通过；变更 component:experiments/b001_build/spec.py 后 predicted_equals_actual=true，实际重建 2 叶（B001@3.0/3.1）、复用 60 叶（R001–R060@3.0），62/62 叶子 SHA 一致，零越界修改。",
+                "dependencies.lock 与 candidate_package/reproduce.ps1 均已落盘实跑 0 退出；fix3 基线根 fe404611... 保持只读，不混同指纹。"
+              ],
+              nextAction: "对话 1 完成 product/server.py:240 补丁与 K1/K2 同包联验后，汇总变更清单与机器摘要交中控台触发 Codex Gate 2 终验签收。",
+              evidence: [
+                { label: "outputs/Kimi-Gate1-K1-20261209-044136/verification.json" },
+                { label: "outputs/Kimi-Gate1-K1-20261209-044136/impact.json" },
+                { label: "outputs/Kimi-Gate1-K1-20261209-044136/report.md" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "L2",
+          num: "LAYER 2",
+          title: "视觉取证、推理与标注引擎（WinRT OCR / infer / annotate / iterate）",
+          score: "标注证据 7 分 + 迭代闭环 8 分 + 全量质量稳定性",
+          flowNext: "输出 predictions.jsonl + annotations.jsonl + .trace.jsonl → 送入双独立评估插件与工作台",
+          nodes: [
+            {
+              id: "l2-b001-cli-iter",
+              title: "B001 五命令闭环、标注 3/3 与教师反馈迭代",
+              status: "done",
+              owner: "verified",
+              rubric: "B-ITER-01~04 · 标注 7 分 · 迭代效果 4 分",
+              brief: "统一入口在干净目录跑通 build/iterate/annotate/infer/evaluate，只读输入混合对照与 8/8 迭代门槛均通过。",
+              metrics: ["公开标注 3/3", "反馈 1/3→3/3", "门槛 8/8"],
+              facts: [
+                "公开 3 个标注目标（清晰/遮挡/非法编号 QLAB-75382，IoU 0.730）联测通过；只读输入 PermissionError 适配已复核。",
+                "4 条教师反馈（accept/accept/reject/defer）合格候选保护集 5/5 激活，负对照 4/5 自动拦阻回滚。",
+                "注意：o2.py annotate 尚需在 K1 扩展支持 R050 矩阵格目标（42 个正式标注目标覆盖）。"
+              ],
+              nextAction: "在 K1 完成 R050 标注与统一 62 条 release-five 五命令整包复验。",
+              evidence: [
+                { label: "experiments/teacher_iteration/runs/unified_entry_final/verification.json" },
+                { label: "experiments/teacher_iteration/runs/first/verification.json" }
+              ]
+            },
+            {
+              id: "l2-k1-runtime-ocr",
+              title: "o2_runtime/ 常驻 WinRT OCR 提速 & 隔离五命令闭环（★15:49 Gate 2 签收 ✓）",
+              status: "done",
+              owner: "verified",
+              rubric: "零回归提速 + 干净容器/独立目录防崩溃",
+              brief: "K1 合并版（根 7ee88e6a...）通过 Gemini 初检且 25/25 全绿（candidate_upgrade_ready=True）：常驻 WinRT OCR 带飞第三批 467.86s（p50 7.04s / 最慢 20.41s），隔离五命令、双文件中断恢复、双插件与 candidate_package/reproduce.ps1 148 条真实命令全 0 退出。",
+              metrics: ["25/25 闸门 ✓", "148 条命令 0 退出", "p50 7.04s / 最慢 20.41s", "双文件续跑 ✓"],
+              facts: [
+                "★13:46 核对 outputs/Kimi-Gate1-K1-20261209-044136/verification.json、report.md 与 commands.jsonl（148 行真实命令全 0 退出）。",
+                "实测提速与稳定性：第三批 64 单总耗时 467.86s（p50 7.04s、最慢 20.41s）；ocr_probe、identity_fallbacks、l_struct_01、plugins、double_file_recovery、release_iteration/annotations/empty/controls、deliverable_reproduce 全部 true。",
+                "保留 Windows 11 + zh-Hans-CN 常驻 WinRT OCR 诚实口径，无越界修改，待与 K2 同包联验后统一进 Gate 2 技术签收。"
+              ],
+              nextAction: "对话 1 补修 product/server.py:240 并跑通 K1+K2 同包联验，通过后汇总变更清单交中控台触发 Codex Gate 2。",
+              evidence: [
+                { label: "outputs/Kimi-Gate1-K1-20261209-044136/verification.json" },
+                { label: "outputs/Kimi-Gate1-K1-20261209-044136/report.md" },
+                { label: "outputs/Kimi-Gate1-K1-20261209-044136/commands.jsonl" }
+              ]
+            },
+            {
+              id: "l2-k1-third64",
+              title: "进阶第三批 64 单：矩阵扩容与多材料（★15:49 Gate 2 签收 ✓）",
+              status: "done",
+              owner: "verified",
+              rubric: "进阶质量 20 分 · 成对对照 4 分（R050 500 格 + R049/R053/R054）",
+              brief: "独立副本 fix2（根 25b0f026...）与 K1 合并版（根 7ee88e6a...）均已通过全量保护回归与 Gemini 初检：第三批 64/64 三联、矩阵 500/500、顺序对 16/16（467.86s，p50 7.04s，最慢 20.41s），全量保护 72/48/144/103/251/B001 零退化，待 Gate 2 终验签收。",
+              metrics: ["K1 64/64 + 500/500", "顺序对 16/16", "全量保护零退化 ✓", "待 Gate 2 签收"],
+              facts: [
+                "★10:48 独立副本 fix2 初检通过（根 25b0f026...）；★13:46 K1 合并版（根 7ee88e6a29489989...）通过 Gemini 交付完整性初检，25/25 全绿（candidate_upgrade_ready=True）。",
+                "K1 合并版实测：第三批 64/64（裁决/决定读数/原图证据全对）、矩阵 500/500、顺序对 16/16；总耗时 467.86s、p50 7.04s、最慢 20.41s（R054 大档提速 64.7×）。",
+                "K1 合并版全量保护回归零退化：字符 72/72、几何 48/48、A/B/C 144/144、公开事实 103/103、结构化 251/251、B001 审核 5/5 + 标注 2/2、既有 r2 五命令复验通过。",
+                "诚实口径：fix3 基线根 fe404611... 保持只读不动，待 K1/K2 同包联验完成后由 Codex Gate 2 一次性终验签收并升级为最终提交包。"
+              ],
+              nextAction: "对话 1 执行 server.py:240 补丁 + K1/K2 同包联验，通过后汇总变更清单与机器摘要交中控台发起 Gate 2 签收。",
+              evidence: [
+                { label: "outputs/Kimi-Gate1-K1-20261209-044136/verification.json" },
+                { label: "scale_matrix_materials_v2/verification.json" },
+                { label: "outputs/Kimi-Gate1-K1-20261209-044136/report.md" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "L3",
+          num: "LAYER 3",
+          title: "双独立评估插件层（结论质量 v1.0.0 + 证据依据 v1.3.0 + 隔离框架）",
+          score: "插件化 10 分（L-FUNC-01~16 · L-STRUCT-01~04）",
+          flowNext: "runner.py 独立进程调用 + 只读输入副本 → 输出原生 report.json 给工作台与评委",
+          nodes: [
+            {
+              id: "l3-conclusion-plugin",
+              title: "结论评估插件 v1.0.0（L-FUNC-02 全不确定验收）",
+              status: "done",
+              owner: "verified",
+              rubric: "L-FUNC-01~09 · L-FUNC-16",
+              brief: "官方指定 64 单全不确定测试 8/8 指标全命中（Q=0.13125，误差 2.78e-17），Codex 已核验 SHA-256。",
+              metrics: ["64 单 8/8 指标", "Q=0.13125", "误差 2.78e-17"],
+              facts: [
+                "覆盖常规、全不确定、全缺失、重复、执行错误、非法标签、错版本、额外单元、空集合与版本比较。",
+                "输出含完整 plugin_id / plugin_version / input_schema_version (1.3.1)。"
+              ],
+              nextAction: "保持只读稳定，随最终锁版整包一并复跑一次。",
+              evidence: [
+                { label: "outputs/Kimi-L-FUNC-02-20261208-143237-820/summary.json" }
+              ]
+            },
+            {
+              id: "l3-evidence-plugin",
+              title: "证据评估插件 v1.3.0（内容语义 / 作废归属 / 载体）",
+              status: "done",
+              owner: "verified",
+              rubric: "L-FUNC-10~12",
+              brief: "真实像素+OCR 内容核验，拒绝把“文件存在”伪装为 grounded=true；53/56 支持、3 条诚实待核，23/23 对照全过。",
+              metrics: ["原引用 53+3/56", "自建 23/23", "配对 12/12"],
+              facts: [
+                "支持字段行核验、作废章归属定位（8/8）、跨图编号一致性与附签/胶带载体识别。",
+                "Codex 已逐条复核 56 条引用、3 条整页补证与 23 条对照，0 差异。"
+              ],
+              nextAction: "随 K1 去除 evidence_plugin.py 对外部资料包的硬编码路径依赖并复跑。",
+              evidence: [
+                { label: "outputs/Kimi-B001-证据载体-20261208-140010-382/summary.json" }
+              ]
+            },
+            {
+              id: "l3-isolation-runner",
+              title: "独立进程故障隔离与只读保护（99/99 实测）",
+              status: "done",
+              owner: "verified",
+              rubric: "L-FUNC-13~15 · L-STRUCT-01~04 · P-TASK-15",
+              brief: "禁用项实测 0 调用，单插件崩溃/超时不污染审核原输出，健康插件照常产出报告，原文件 SHA-256 不变。",
+              metrics: ["原生核验 99/99", "禁用 0 调用", "崩溃隔离通过"],
+              facts: [
+                "六次封存运行（双开×2、单开结论、单开证据、证据崩溃退出码 17、故障重试）经 Codex 99/99 复跑通过。",
+                "注意：K2 扩展新接口后，api16 的 15/X1 两项断言待对话 1 排查修复。"
+              ],
+              nextAction: "确认 K2 适配层完全沿用 runner.py 隔离语义并修复 15/X1 断言。",
+              evidence: [
+                { label: "outputs/Kimi-插件配置接线-20261208-233911/report.md" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "L4",
+          num: "LAYER 4",
+          title: "工作台后端服务层（product/server.py + SQLite 持久化 + /api/v1/*）",
+          score: "产品化 16 项实操底层支撑（8 分客观 + 异常/持久化保障）",
+          flowNext: "同源 HTTP REST API（127.0.0.1:8767/api/v1/*）→ 供单一前端 product/web/ 直连",
+          nodes: [
+            {
+              id: "l4-k2-contract",
+              title: "冻结 REST 契约 api-contract.json（★15:49 Gate 2 签收 · 零变更 ✓）",
+              status: "done",
+              owner: "verified",
+              rubric: "前后端解耦边界（对话 3/4 直接依赖）",
+              brief: "K2 已落盘冻结契约（路由、同源安全、轮询、错误码、旧接口兼容），可供对话 3 阅读开发，待对话 1 正式核签。",
+              metrics: ["13 顶层键", "涵盖 P-TASK 01~16", "已落盘待签"],
+              facts: [
+                "覆盖 rules / builds / audit / versions / evaluation / state 全路由与错误响应格式。",
+                "已允许「对话 3 · 工作台交互」直接读取该文件开始对接 api.js 与视图逻辑，无需等待 K2 6 项修完。"
+              ],
+              nextAction: "对话 1 复核契约是否与 6 项修复一致；对话 3 即刻按此契约构建 product/web/。",
+              evidence: [
+                { label: "outputs/Kimi-Gate1-K2-20261209-044959/api-contract.json" }
+              ]
+            },
+            {
+              id: "l4-k2-api16",
+              title: "product/ 后端、K1+K2 同包联验与 Gate 2 返工关闭（★15:49 签收 ✓）",
+              status: "done",
+              owner: "verified",
+              rubric: "P-TASK-01~16 · POST 容量/安全/超时保护 · 重启持久化 · K1+K2 同包一致",
+              brief: "已完成 product/server.py:240 + state_store.py unit_count 补丁及 K1+K2 同包联验：unit_count 回归 200（count=5）、api16 17/17、restart 16R（快照 SHA 0d65f379... 逐字节一致）、legacy L1（99/99 + 1024/1024）与工作台 60/60 规则叶子一致，正进入 Codex Gate 2 终验签收。",
+              metrics: ["api16 17/17 ✓", "unit_count 200 ✓", "60/60 叶子一致 ✓", "restart 16R ✓"],
+              facts: [
+                "★14:51 核对 outputs/Kimi-Gate1-K1K2-联验-20261209/verification.json 与 report.md：product/server.py（SHA 06b4812f...）与 state_store.py（SHA 56a6b32f...）定点修复后，item13 GET /api/v1/evaluations/options 返回 200（新候选审核 count=5）。",
+                "三阶段全通过：api16 17/17 PASS；restart 16R PASS（objects-before/after SHA 0d65f379c9347ba8... 逐字节一致，6 份旧报告 12 次 GET 全 200）；legacy L1 PASS（原生 99/99、数据 1024/1024，历史报告指纹不变）。",
+                "同包一致性核验：工作台真实 POST /api/v1/builds 60 规则叶子按官方 path_digest 与 K1 candidate_final2 60/60 一致；K1 98 源文件联验前后 98/98 一致；K2 契约 SHA aba10a83... 零变更；首轮 2 处 Windows 瞬态竞争完整归档于 failure-runs/api16-attempt1/ 供 Gate 2 透明审阅。"
+              ],
+              nextAction: "对话 1 已全面收口，随紧凑核验摘要一并送入 Codex Gate 2 终验签收。",
+              evidence: [
+                { label: "outputs/Kimi-Gate1-K1K2-联验-20261209/verification.json" },
+                { label: "outputs/Kimi-Gate1-K1K2-联验-20261209/report.md" },
+                { label: "outputs/Kimi-Gate1-K2-20261209-044959/verification.json" }
+              ]
+            },
+            {
+              id: "l4-restart-baseline",
+              title: "P-TASK-16 历史 125/125 与新版 16R 四类对象重启持久化（★15:49 Gate 2 签收 ✓）",
+              status: "done",
+              owner: "verified",
+              rubric: "P-TASK-16（重启后四类对象恢复且 ID 不变）",
+              brief: "Gemini 初检已通过（无需返工）：125/125 核验与 4 张前后逐字节一致截图均确认，已同步 README.md 与 工作台开发.md；待合并新版四类对象重启实测送 Gate 2 签收。",
+              metrics: ["Gemini 初检 ✓", "125/125 通过", "4 截图逐字节一致", "待 Gate 2 签收"],
+              facts: [
+                "正常进程 27076→37564、故障进程 48360→28192，6 次插件服务持久化与示例 9 静态预览重启前后 125/125 全部一致（4 张截图逐字节一致；示例 9 为首屏截屏，证据框以 JSON 断言为准）。",
+                "旧入口规则/构建/版本比较如实记为待接线，未超范围折算官方通过数；已同步更新 README.md 与 工作台开发.md。",
+                "新版 product/web/ 与 v1 后端已完成四类对象（规则 62、构建 2 批、审核 2 次、评估）重启恢复实测；待 K2 --stage restart 收口后并入 Gate 2 交 Codex 一次性技术签收。"
+              ],
+              nextAction: "待对话 1 完成 K2 --stage restart 后，与本份历史补测及对话 3 四类重启实测一并交 Codex Gate 2 终验签收。",
+              evidence: [
+                { label: "outputs/Kimi-P-TASK-16-重启补测-20261209-003059/report.md" },
+                { label: "outputs/Kimi-P-TASK-16-重启补测-20261209-003059/summary.json" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "L5",
+          num: "LAYER 5",
+          title: "工作台前端展示与交互层（单一真环境 product/web/ · 零双轨试稿）",
+          score: "产品体验 P-UX-01~04（7 分双评审）+ 16 项界面直达",
+          flowNext: "用户在 http://127.0.0.1:8767/ 实时验收 F5 即看 → 截图与运行说明并入提交包",
+          nodes: [
+            {
+              id: "l5-legacy-baseline",
+              title: "既有五单审核证据 & 插件配置保护基线",
+              status: "done",
+              owner: "verified",
+              rubric: "P-TASK-07/08/12/15 既有回归基线",
+              brief: "既有五单审核证据 1127/1127 浏览器回归 + 1024/1024 数据校验 + 插件 99/99 已封存，作为新前端回归保护线。",
+              metrics: ["浏览器 1127/1127", "数据 1024/1024", "异常 35/35"],
+              facts: [
+                "旧版 outputs/*设计稿.html 已按新协作规则封存为只读历史，不再维护双轨静态试用稿。",
+                "新前端 product/web/ 须完全保留并泛化已有五单证据框、指定版本原文、跨材料关联与运行导出能力。"
+              ],
+              nextAction: "在迁移到 product/web/ 后复跑等价浏览器回归，确保零退化。",
+              evidence: [
+                { label: "outputs/Kimi-审核证据走查-20261208-150334/report.md" }
+              ]
+            },
+            {
+              id: "l5-web-logic",
+              title: "product/web/ 交互与状态层（★11:13 全 4 组 8767 真服务转绿 ✓）",
+              status: "done",
+              owner: "conv3",
+              rubric: "P-TASK-01~16 · P-UX-01（5 入口）/ P-UX-02 / P-UX-03",
+              brief: "全 4 组（P-TASK-01~16）均已在 http://127.0.0.1:8767/ 真服务 + 真实 Edge 158 复验全绿（0 控制台错/0 页面错）：单条构建 PID 7632 exit 0、60 条批建 60/60 completed、CAS 激活与回滚真实推理绑定 SHA、双插件 5/5+53+3、重启四类恢复全部通过。",
+              metrics: ["全 4 组 ✓ 已完成", "60/60 批建 completed", "Edge 8767 0 报错", "16 项全打通"],
+              facts: [
+                "★11:13 组 1 ✓（规则管理+构建状态）：8767 根路径 302 进 /product/web/index.html 且真实 CSS（280 条规则）加载；P-TASK-01/02/03 导入 62 条/去重/坏行错卡通过；P-TASK-04 R005 单条构建 completed（PID 7632, exit 0, SHA b2e09f8e...）；P-TASK-05 60 条批建 60/60 completed（0 failed）；叠加前轮 06/10/11 失败筛选/幂等重试/中断续跑全部收口。",
+                "组 2 ✓（审核证据+导出）：B001 五单全载、56/56 原图（53 支持/3 缺证）、证据框切换、高亮原句弹窗、产物 SHA 展示与整批导出 5/5 一致。",
+                "★11:13 组 3 ✓（版本比较+激活回滚）：CAS 409 冲突卡、激活 release-b001-candidate 并发起真实推理 completed（audit-...7ec2d30942 绑定候选 SHA）、回滚 baseline 真实推理 completed（audit-...9bea8284cf 绑定基线 SHA）、标准比较器分版统计（unchanged=5, report_sha256 838b3ca6...）与直达证据页全过。",
+                "组 4 ✓（插件配置+16 项重启恢复）：双开 conclusion+evidence completed（5/5, 53 支持/3 缺证）、6 次历史运行与重启恢复全过；已报备 K2 1 处小缺陷（product/server.py:240 读 audit[\"unit_count\"] 404，前端 plugins.js 已做兼容降级）。"
+              ],
+              nextAction: "对话 3 已全部收口转绿 ✓；待对话 1 顺手修完 server.py:240 并与对话 4 视觉终检一并进入 Gate 2 整包签收。",
+              evidence: [
+                { label: "outputs/对话3-8767真服务复验-20261209.json" },
+                { label: "outputs/对话3-前端逻辑联调实测-20261209.json" },
+                { label: "product/web/DOM_CONTRACT.md" }
+              ]
+            },
+            {
+              id: "l5-claude-design",
+              title: "Claude Design 视觉层 · 方案 A + 设想 3 业务直觉化定稿（★19:06 导览/推导条/跨版互跳 ✓）",
+              status: "done",
+              owner: "conv4",
+              rubric: "P-UX-01~04（7 分双评审体验全面拉满）",
+              brief: "在方案 A（普鲁士蓝 #013E75 · 卡地亚红 #A42423 · 象牙白 #FFFBF0）基础上完成设想 3 三项业务直觉化微调：顶部可收起评委 5 步导览条、审核证据 5 步确定性推导状态条、B001 3.0/3.1 90 mm 跨版本阈值差异提示条与一键互跳；8767 五视图 + 500px 窄屏零报错零溢出并刷新全部 9 张高清 PNG。",
+              metrics: ["方案 A + 设想 3 ✓", "5 步导览+推导条 ✓", "90mm 跨版互跳 ✓", "19:02 9 张新 PNG ✓"],
+              facts: [
+                "★19:06 中控台核对磁盘：product/web/{app.js(30.1 KB),views/evidence.js(44.5 KB),workbench.css(65.8 KB)} 与 outputs/workbench-ux-screenshots/ 01–09 全部于 19:01–19:03 刷新。",
+                "实图复核新版 03/04：03 为商品 2（B001 v3.0 · 90 mm 附签 · 通过·适用 · 11/11 支持）、04 为商品 3（B001 v3.1 · 90 mm 附签 · 拒绝·适用 · 11/11 支持），形成完美 90 mm 跨版本对照，且清晰展示评委 5 步导览条、5 步确定性推导状态条与跨版本一键互跳。",
+                "供对话 2 终版 PDF 同步：03 实屏已升级为商品 2（90 mm v3.0 通过，与 04 商品 3 90 mm v3.1 拒绝成对），CSS 体积更新为 tokens.css 5.1 KB + workbench.css 65.8 KB。"
+              ],
+              nextAction: "前端与视觉已全部结案 ✓；立即可由 Kimi 将最新 product/web/ 与设想 1 补丁一并封入最终 ZIP，并交对话 2 合成终版 PDF。",
+              evidence: [
+                { label: "product/web/app.js" },
+                { label: "product/web/views/evidence.js" },
+                { label: "outputs/workbench-ux-screenshots/03-evidence-pass-b001-v30.png" },
+                { label: "outputs/workbench-ux-screenshots/04-evidence-reject-b001-v31.png" }
+              ]
+            }
+          ]
+        },
+        {
+          id: "L6",
+          num: "LAYER 6",
+          title: "赛事提交材料与终验封包（12.09 23:59 前交付）",
+          score: "防失格红线 + 全部 100 分可复现核验入口",
+          flowNext: null,
+          nodes: [
+            {
+              id: "l6-doc-drafts",
+              title: "初赛方案报告终版（严格 10 页 PDF）& AI 协作记录终版（★19:41 全部合成 ✓）",
+              status: "done",
+              owner: "conv2",
+              rubric: "必交：≤10 页方案报告 PDF + 官方 6 节 AI 协作记录",
+              brief: "全套按 hidden-blindness-v1（终包 SHA e1af254e...、62 条根 sealed/k1/ e8a70fab...）合成落盘：《O2初赛方案报告_终版.pdf》严格 10 页（方案 A 统一品牌排版 + 19:01 新版 P9 成对对照图 + P10 100 分举证表含 B-SOP-01 同判已验证），《O2初赛AI协作记录_终版.md/.docx/.pdf》（4 页）齐备。",
+              metrics: ["方案报告严格 10 页 ✓", "AI 协作 4 页 PDF ✓", "方案 A 统一品牌 ✓", "0 密钥/0 旧占位 ✓"],
+              facts: [
+                "★19:41 中控台核对 outputs/初赛终版提交材料/ 全部终版文档落盘，0 密钥泄漏、0 旧占位、严守 Win11 + zh-Hans-CN 与 cost_units=null 及正式隐藏集/过程分由赛事方认定口径。",
+                "P9 已同步 19:01–19:03 方案 A + 设想 3 实屏（tokens 5.1 KB + workbench 65.8 KB，03 商品 2 通过与 04 商品 3 拒绝成对展示）；P10 内置 100 分举证表含 B-SOP-01 同判已验证、B-BUILD-04、A-INCR-03。",
+                "下一步：送独立 Claude 四角色全栈“拦路虎”终审，按 P0/P1 清单做最后打磨后封包上传。"
+              ],
+              nextAction: "交独立 Claude 对话跑四角色全栈“拦路虎”终审，按需微调后即可正式提交官网。",
+              evidence: [
+                { label: "outputs/初赛终版提交材料/O2初赛方案报告_终版.pdf" },
+                { label: "outputs/初赛终版提交材料/O2初赛AI协作记录_终版.pdf" }
+              ]
+            },
+            {
+              id: "l6-mandatory-files",
+              title: "终版《作品说明单》（严格 2 页）+ 11 列 60 行台账 + 资源报告 + 评委运行说明（★19:41 ✓）",
+              status: "done",
+              owner: "conv2",
+              rubric: "赛题 §3 必交清单（含防扣分检查）",
+              brief: "《O2作品说明单_终版.docx》方案 A 品牌排版经 Word 实测严格 2 页（留清晰最终链接槽位）；11 列×60 行《60条建设台账_终版.csv》、全 cost_units=null《独立资源统计报告.json/.md》与 0 非法控制字符《评委运行说明.md》（对齐 sealed/k1/ 与 e8a70fab...）全部齐备。",
+              metrics: ["WORD_PAGES=2 ✓", "60 行×11 列 CSV ✓", "0 非法控制字符 ✓", "全盘 18/18 全绿 ✓"],
+              facts: [
+                "★19:41 中控台核对磁盘：60条建设台账_终版.csv 实测 60 行 × 11 列；独立资源统计报告.json 可正常解析且全 cost_units=null；评委运行说明.md 非法控制字符为 0，明确引用 sealed/k1/ 与新根 e8a70fab1339c6d4...。",
+                "O2作品说明单_终版.docx 经 Word 实测严格 2 页，仅留最终网盘/Git 访问链接槽位待上传终包后填入（有效至 2026-12-25）。"
+              ],
+              nextAction: "跑完独立 Claude 四角色拦路虎终审 → 替换包内占位稿并上传最终包 → 回填说明单访问链接 → 提交官网！",
+              evidence: [
+                { label: "outputs/初赛终版提交材料/O2作品说明单_终版.docx" },
+                { label: "outputs/初赛终版提交材料/60条建设台账_终版.csv" },
+                { label: "outputs/初赛终版提交材料/独立资源统计报告.json" },
+                { label: "outputs/初赛终版提交材料/评委运行说明.md" }
+              ]
+            },
+            {
+              id: "l6-gate2-freeze",
+              title: "红队清零终极交付包 redteam-zero-v1.zip 封口验通（★20:40 全盘 18/18 终极就绪 ✓）",
+              status: "done",
+              owner: "tower",
+              rubric: "最终提交闸口（12.09 23:59 前）",
+              brief: "三线独立红队盲审发现的全部 P0 与高优先 P1 已清零：线 A 前端 4 处微修 + 20:14 新版 9 图、线 B 缺图隔离/续跑错误数/CLI 超时/双次 reproduce.ps1 与新根 ecc3ff35...、线 C 文档 6 项 P0 清零 + 严格 10 页 PDF 全文检通；终极包 redteam-zero-v1.zip（SHA ffaf935c...，8.51 MB / 936 文件）树外检验 13 项必含全齐、5 项禁用全清。",
+              metrics: ["redteam-zero-v1.zip ✓", "新根 ecc3ff35... ✓", "10 页 PDF 0 占位/0 乱码 ✓", "18/18 终极封口 ✓"],
+              facts: [
+                "★20:40 实跑 finalize_package.py 生成唯一终极交付包 outputs/SHEIN-O2-初赛最终交付包-20261209-redteam-zero-v1.zip（SHA-256: ffaf935cc2f98c578a538a34e918aa2e8a4dbe1dc3fef8c9eb3dc26852cb1af9，8,920,027 B，936 文件）。",
+                "树外解包核验：13 项必含文件（含全部终版文档、60 条台账、独立资源报告、评委运行说明、evidence_min/ 与 sealed/k1/）missing_must=[]；5 项旧冲突产物与占位草稿 present_forbid=[]；sealed/k1/ 根 SHA = ecc3ff350237fde7...、契约 SHA = aba10a83...、运行说明非法控制字符 0。",
+                "历史保底包 clean.zip（456d6158...）与 hidden-blindness-v1.zip（e1af254e...）均原封不动留存。",
+                "最后 2 分钟人工动作：上传 redteam-zero-v1.zip 至免登录网盘/Git（有效至 2026-12-25），在 Word/WPS 中打开 O2作品说明单_终版.docx 填入链接并肉眼确认严格 2 页，即可提交官网！"
+              ],
+              nextAction: "上传 SHEIN-O2-初赛最终交付包-20261209-redteam-zero-v1.zip → 往 O2作品说明单_终版.docx 回填真实链接并确认 2 页 → 官网正式交卷！",
+              evidence: [
+                { label: "outputs/Kimi-红队清零终包-20261209/report.md" },
+                { label: "outputs/初赛终版提交材料/线C终审自检.json" },
+                { label: "outputs/RedTeam-Codex-技术与协议盲审-20261209.md" }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    const STATUS_META = {
+      done:    { label: "已完成且已验收", short: "✓ 已验收", icon: "✓" },
+      pending: { label: "待核验 / 草稿就绪", short: "◐ 待核验", icon: "◐" },
+      risk:    { label: "风险 / 需修复", short: "⚠ 需处理", icon: "⚠" },
+      todo:    { label: "未开始 / 待执行", short: "○ 未做", icon: "○" }
+    };
+
+    const OWNER_MAP = Object.fromEntries([
+      ...STATE.owners.map(o => [o.id, o]),
+      ["verified", { id: "verified", label: "历史已签收", desc: "已通过主线/Codex 验收，作为保护基线保留" }]
+    ]);
+
+    let activeStatus = "all";
+    let activeOwner = "all";
+
+    const allNodes = () => STATE.layers.flatMap(l => l.nodes.map(n => ({ ...n, layer: l })));
+
+    function esc(text) {
+      return String(text ?? "").replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function renderMeta() {
+      document.getElementById("metaChips").innerHTML = `
+        <span class="meta-chip">${esc(STATE.protocol)}</span>
+        <span class="meta-chip">快照时间：${esc(STATE.updatedAt)}</span>
+        <span class="meta-chip deadline">初赛截止：${esc(STATE.deadline)}</span>
+      `;
+    }
+
+    function renderSummary() {
+      const nodes = allNodes();
+      const counts = { done: 0, pending: 0, risk: 0, todo: 0 };
+      nodes.forEach(n => { counts[n.status] = (counts[n.status] || 0) + 1; });
+      const total = nodes.length;
+      const pct = Math.round((counts.done / total) * 100);
+
+      document.getElementById("summaryStrip").innerHTML = `
+        <div class="kpi-card">
+          <div class="kpi-label">总体验收进度（共 ${total} 个核心模块）</div>
+          <div class="kpi-value">${counts.done} / ${total} <span style="font-size:15px;color:var(--muted)">(${pct}%)</span></div>
+          <div class="progress-bar-wrap" aria-label="状态分布条">
+            <div class="seg-done" style="width:${(counts.done / total) * 100}%"></div>
+            <div class="seg-pending" style="width:${(counts.pending / total) * 100}%"></div>
+            <div class="seg-risk" style="width:${(counts.risk / total) * 100}%"></div>
+            <div class="seg-todo" style="width:${(counts.todo / total) * 100}%"></div>
+          </div>
+          <div class="kpi-sub">绿=已验收 · 橙=待核验 · 红=需修复 · 灰=未做</div>
+        </div>
+        ${["done", "risk", "pending", "todo"].map(key => {
+          const colors = { done: "var(--done-border)", risk: "var(--risk-border)", pending: "var(--pending-border)", todo: "var(--todo-border)" };
+          return `
+            <div class="kpi-card clickable ${activeStatus === key ? "active-filter" : ""}" data-kpi-status="${key}" role="button" tabindex="0">
+              <div class="kpi-label" style="color:${colors[key]}">${STATUS_META[key].short}</div>
+              <div class="kpi-value" style="color:${colors[key]}">${counts[key]}</div>
+              <div class="kpi-sub">${STATUS_META[key].label}</div>
+            </div>
+          `;
+        }).join("")}
+      `;
+
+      document.querySelectorAll("[data-kpi-status]").forEach(el => {
+        const toggle = () => {
+          const k = el.dataset.kpiStatus;
+          activeStatus = activeStatus === k ? "all" : k;
+          renderAll();
+        };
+        el.onclick = toggle;
+        el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+      });
+    }
+
+    function renderFilters() {
+      const items = [
+        ["all", "全部状态"],
+        ["risk", "⚠ 需处理"],
+        ["pending", "◐ 待核验"],
+        ["todo", "○ 未做"],
+        ["done", "✓ 已验收"]
+      ];
+      document.getElementById("statusFilters").innerHTML =
+        `<span class="toolbar-label">快速筛选</span>` +
+        items.map(([k, label]) =>
+          `<button class="filter-btn" type="button" data-status-filter="${k}" aria-pressed="${activeStatus === k}">${label}</button>`
+        ).join("") +
+        (activeOwner !== "all" || activeStatus !== "all"
+          ? `<button class="filter-btn" type="button" id="resetFilters">重置筛选</button>` : "");
+
+      document.querySelectorAll("[data-status-filter]").forEach(btn => {
+        btn.onclick = () => { activeStatus = btn.dataset.statusFilter; renderAll(); };
+      });
+      const reset = document.getElementById("resetFilters");
+      if (reset) reset.onclick = () => { activeStatus = "all"; activeOwner = "all"; renderAll(); };
+    }
+
+    function renderDispatch() {
+      const nodes = allNodes();
+      document.getElementById("dispatchStrip").innerHTML = STATE.owners.map(o => {
+        const owned = nodes.filter(n => n.owner === o.id);
+        const riskN = owned.filter(n => n.status === "risk").length;
+        const pendN = owned.filter(n => n.status === "pending").length;
+        const todoN = owned.filter(n => n.status === "todo").length;
+        const summary = [
+          riskN ? `⚠${riskN}` : "",
+          pendN ? `◐${pendN}` : "",
+          todoN ? `○${todoN}` : ""
+        ].filter(Boolean).join(" ") || "✓ 0待办";
+        return `
+          <div class="conv-card ${activeOwner === o.id ? "selected" : ""}" data-owner="${o.id}" role="button" tabindex="0">
+            <div class="conv-head">
+              <span>${esc(o.label)}</span>
+              <span class="conv-count">${summary}</span>
+            </div>
+            <div class="conv-desc">${esc(o.desc)}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.querySelectorAll(".conv-card").forEach(card => {
+        const toggle = () => {
+          const id = card.dataset.owner;
+          activeOwner = activeOwner === id ? "all" : id;
+          renderAll();
+        };
+        card.onclick = toggle;
+        card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } };
+      });
+    }
+
+    function matchesFilter(node) {
+      const okStatus = activeStatus === "all" || node.status === activeStatus;
+      const okOwner = activeOwner === "all" || node.owner === activeOwner;
+      return okStatus && okOwner;
+    }
+
+    function renderFlowchart() {
+      document.getElementById("flowchart").innerHTML = STATE.layers.map(layer => {
+        const doneCount = layer.nodes.filter(n => n.status === "done").length;
+        const riskCount = layer.nodes.filter(n => n.status === "risk").length;
+        const layerBadge = `${doneCount}/${layer.nodes.length} 已验收` + (riskCount ? ` · ${riskCount} 项需处理` : "");
+
+        const cardsHtml = layer.nodes.map(node => {
+          const st = STATUS_META[node.status];
+          const ow = OWNER_MAP[node.owner] || { label: node.owner };
+          const dim = matchesFilter(node) ? "" : " dimmed";
+          return `
+            <button type="button" class="node-card${dim}" data-status="${node.status}" data-node-id="${node.id}">
+              <div class="node-top">
+                <span class="status-pill">${st.short}</span>
+                <span class="owner-badge owner-${node.owner}">${esc(ow.label)}</span>
+              </div>
+              <h3 class="node-title">${esc(node.title)}</h3>
+              <p class="node-brief">${esc(node.brief)}</p>
+              <div class="node-metrics">
+                ${node.metrics.map(m => `<span class="metric-tag">${esc(m)}</span>`).join("")}
+              </div>
+              <div class="node-footer">
+                <span>${esc(node.rubric)}</span>
+                <span>详情 →</span>
+              </div>
+            </button>
+          `;
+        }).join("");
+
+        const connector = layer.flowNext ? `
+          <div class="flow-connector" aria-hidden="true">
+            <div class="flow-line"><span class="flow-arrow">↓</span> ${esc(layer.flowNext)}</div>
+          </div>
+        ` : "";
+
+        return `
+          <article class="layer-block" id="${layer.id}">
+            <div class="layer-header">
+              <div class="layer-title-wrap">
+                <span class="layer-num">${esc(layer.num)}</span>
+                <h2 class="layer-title">${esc(layer.title)}</h2>
+                <span class="layer-score">${esc(layer.score)}</span>
+              </div>
+              <div class="layer-summary">${esc(layerBadge)}</div>
+            </div>
+            <div class="nodes-row">${cardsHtml}</div>
+          </article>
+          ${connector}
+        `;
+      }).join("");
+
+      document.querySelectorAll("[data-node-id]").forEach(btn => {
+        btn.onclick = () => openDrawer(btn.dataset.nodeId);
+      });
+    }
+
+    function openDrawer(nodeId) {
+      const node = allNodes().find(n => n.id === nodeId);
+      if (!node) return;
+      const st = STATUS_META[node.status];
+      const ow = OWNER_MAP[node.owner] || { label: node.owner };
+
+      const statusColors = {
+        done: "background:var(--done-pill);color:var(--done-ink)",
+        pending: "background:var(--pending-pill);color:var(--pending-ink)",
+        risk: "background:var(--risk-pill);color:var(--risk-ink)",
+        todo: "background:var(--todo-pill);color:var(--todo-ink)"
+      };
+
+      document.getElementById("drawerBadges").innerHTML = `
+        <span class="status-pill" style="${statusColors[node.status]}">${st.icon} ${st.label}</span>
+        <span class="owner-badge owner-${node.owner}">${esc(ow.label)}</span>
+        <span class="layer-score">${esc(node.layer.num)}</span>
+      `;
+      document.getElementById("drawerTitle").textContent = node.title;
+      document.getElementById("drawerBody").innerHTML = `
+        <div class="drawer-section">
+          <h4>对应评分项与职责</h4>
+          <div class="drawer-box">
+            <div><strong>评分对应：</strong>${esc(node.rubric)}</div>
+            <div style="margin-top:6px">${esc(node.brief)}</div>
+          </div>
+        </div>
+        <div class="drawer-section">
+          <h4>关键指标 / 状态快照</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${node.metrics.map(m => `<span class="metric-tag" style="font-size:12.5px;padding:4px 9px">${esc(m)}</span>`).join("")}
+          </div>
+        </div>
+        <div class="drawer-section">
+          <h4>当前核实事实（截至 ${esc(STATE.updatedAt)}）</h4>
+          <ul class="drawer-list">
+            ${node.facts.map(f => `<li>${esc(f)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="drawer-section">
+          <h4>下一步动作</h4>
+          <div class="drawer-box" style="border-left:4px solid #1D4ED8;background:#EFF6FF;color:#1E3A8A">
+            ${esc(node.nextAction)}
+          </div>
+        </div>
+        <div class="drawer-section">
+          <h4>本地证据与代码入口</h4>
+          <div class="evidence-links">
+            ${node.evidence.map(e => `<span class="evidence-link" style="overflow-wrap:anywhere">${esc(e.label)}</span>`).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("drawerBackdrop").classList.add("open");
+      const drawer = document.getElementById("drawer");
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      document.getElementById("drawerClose").focus();
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      const drawer = document.getElementById("drawer");
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("drawerClose").onclick = closeDrawer;
+    document.getElementById("drawerBackdrop").onclick = closeDrawer;
+    window.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
+
+    function renderAll() {
+      renderMeta();
+      renderSummary();
+      renderFilters();
+      renderDispatch();
+      renderFlowchart();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>

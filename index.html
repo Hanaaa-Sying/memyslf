@@ -254,6 +254,9 @@
     .toolbox-heading code { padding: 4px 11px; border-radius: 6px; background: rgba(196,137,90,.12); color: var(--accent-dark); font-size: 13px; font-weight: 700; }
     .toolbox-heading span { color: var(--text-light); font: 600 12px var(--font-sans); }
     .toolbox-entry p { margin: 0; color: var(--text-mid); font-size: 13px; line-height: 1.7; }
+    .shein-flow { list-style: none; margin: 1rem 0; padding: 0; }
+    .shein-flow li { border-left: 2px solid var(--accent-dark); padding: .35rem .8rem; }
+    .shein-flow li + li::before { content: "↓"; display: block; color: var(--accent-dark); }
     .toolbox-link { display: inline-block; margin-top: 12px; padding: 6px 13px; border-radius: 6px; background: var(--accent-dark); color: #fff; font: 600 12px var(--font-sans); text-decoration: none; }
     .modal-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
     .modal-tags { margin-bottom: 20px; }
@@ -908,6 +911,16 @@ const COPY = {
     // 项目经历：project = 项目名（显示大），role = 身份（显示小）
     experience: [
       {
+        "project": "SHEIN AI Challenge · 可溯源的商品审核工作台",
+        "role": "项目负责人",
+        "period": "2026.12",
+        "portfolioId": "shein-o2",
+        "bullets": [
+          "我从一条桌灯审核规则入手，逐项梳理它适用于哪些商品、需要核对哪些材料，以及证据冲突时应先判断什么。随后将这套拆解方法写入程序，批量应用于 60 条进阶规则，为每条规则保留可核查的构建记录。",
+          "我设计了多智能体协作流程，用 Antigravity 统筹任务与优先级、Codex 细化技术方案、Kimi Code 批量运行测试。在 72 小时内交付了可独立运行的工作台，支持构建规则、执行审核，并从结论回查原始证据。"
+        ]
+      },
+      {
         project: "南风窗 2026「调研中国」｜自主同行队（全国十强队伍）队长",
         role: "《从工疗站到布草房：支持性就业中精智障者何以走向自主》",
         period: "2026 年 6–9 月",
@@ -918,14 +931,13 @@ const COPY = {
         ],
       },
       {
-        project: "Handcue — 手势驱动的 Vibe Coding 工具<br>（Agent Builder Hackathon · 深圳 2026）",
-        role: "创意构思 · UI 设计 · 美术资产",
+        project: "Handcue · 手势驱动的 Vibe Coding 工具",
+        role: "队员，深圳 Agent Builder 黑客松二等奖",
         period: "2026.06",
         portfolioId: "handcue",
         bullets: [
-          "Agent Builder Hackathon（2026.06.14，深圳大学粤海校区）线下黑客松参赛作品，2–5 人自由组队、全场限 50–60 人，最终获二等奖。",
-          "现场搓出一个用手势驱动编程 Agent 的 MVP：MediaPipe 前端识别手势 → 中转 Agent 翻译意图为指令 → spawn Claude Code CLI 落地 → 结果精炼后渲染回前端；为信息安全全程本地优先、三层兜底、SDD 驱动。",
-          "负责创意构思（ideation）、UI 设计与美术资产准备：设计 ☝️✌️👌 选方案、👍 点赞、✋ 停止、👊 重新生成、🔨 砸 Agent、小皮鞭催进度等趣味手势交互，让高频 accept / reject 操作变得解压。",
+          "参与产品构思，将用户指导 AI 编程的过程拆为选择方案、确认执行和审阅结果三个环节。逐一明确每个手势触发的操作和界面变化：用户需要决策时，界面只提示当前可用的手势；确认后，界面显示执行进度和生成结果。",
+          "负责前端界面设计，包括摄像头预览、浮窗、手势识别反馈及虚拟道具的视觉素材。",
         ],
       },
       {
@@ -982,13 +994,12 @@ const COPY = {
         ],
       },
       {
-        project: "布草清洗店创业公益项目（残障人士就业）",
-        role: "创始团队成员",
-        period: "2025.10 — 2026.01",
+        project: "面向精智障者就业的布草清洗店",
+        role: "队员",
+        period: "2025.10–2026.01",
         bullets: [
-          "实地走访周边酒店、发廊及洗衣厂房，获取定价、产能与需求侧一手数据。",
-          "搭建盈亏平衡模型，测算保本处理量并验证产能与需求匹配性。",
-          "输出商业可持续性分析报告，向越秀区残联领导汇报获认可。",
+          "实地走访目标选址周边的酒店、发廊及洗衣厂房，结合市场报价与专业人士访谈，收集服务定价、洗涤产能和客户需求的一手数据。",
+          "搭建盈亏平衡模型，测算达到收支平衡所需的布草处理量。结合机器产能与排班方案核验供给能力，并依据残联资源和项目的公益定位锁定意向客户，核对潜在订单量能否支撑运营。",
         ],
       },
       {
@@ -1107,6 +1118,16 @@ const COPY = {
 
     experience: [
       {
+        "project": "SHEIN AI Challenge · Product Review Workbench with Traceable Evidence",
+        "role": "Project Lead",
+        "period": "Dec 2026",
+        "portfolioId": "shein-o2",
+        "bullets": [
+          "I started with a rule for rechargeable desk lamps, mapping out which products it covered, what evidence to check, and which conditions took priority when records conflicted. I then encoded that method and applied it to 60 advanced rules, each with its own build record.",
+          "I coordinated three AI agents, using Antigravity to prioritize work, Codex to develop the implementation plan, and Kimi Code to run batch tests. In 72 hours, I delivered a standalone workbench where reviewers can build rules, run checks, and trace decisions back to the original evidence."
+        ]
+      },
+      {
         project: "Nanfengchuang “Research China” 2026 | Team Lead, National Top 10",
         role: "From a Vocational Rehabilitation Center to a Laundry Workplace: Autonomy in Supported Employment for People with Psychosocial or Intellectual Disabilities",
         period: "June–September 2026",
@@ -1117,14 +1138,13 @@ const COPY = {
         ],
       },
       {
-        project: "Handcue — Gesture-Driven Vibe Coding Tool<br>(Agent Builder Hackathon · Shenzhen 2026)",
-        role: "Ideation · UI Design · Art Assets",
+        project: "Handcue · A Gesture-Controlled Vibe Coding Tool",
+        role: "Team Member, Second Prize at the Shenzhen Agent Builder Hackathon",
         period: "Jun 2026",
         portfolioId: "handcue",
         bullets: [
-          "Built at the Agent Builder Hackathon (Jun 14, 2026, Shenzhen University); free-formed teams of 2–5, 50–60 participants total. Won 2nd prize.",
-          "An on-site MVP that drives a coding agent with hand gestures: MediaPipe reads gestures on the front-end → a router agent translates intent into commands → spawns the Claude Code CLI to execute → results are refined and rendered back. Local-first, three-layer fallback, SDD-driven throughout.",
-          "Owned ideation, UI design, and art assets: designed playful gesture interactions — ☝️✌️👌 to pick an option, 👍 approve, ✋ stop, 👊 regenerate, 🔨 \"smash\" the agent, a whip to nudge for progress — turning high-frequency accept / reject into stress relief.",
+          "Helped design a three-stage interaction for directing an AI coding agent. Users select a plan, confirm execution, and review the result. I mapped each gesture to an action and a visible response. At each decision point, the interface shows the available gestures. After confirmation, it displays progress and the generated result.",
+          "Designed the camera preview, floating panels, and visual feedback for recognized gestures, and created the artwork for virtual props.",
         ],
       },
       {
@@ -1181,13 +1201,12 @@ const COPY = {
         ],
       },
       {
-        project: "Linen Laundry Social Enterprise (Employment for People with Disabilities)",
-        role: "Co-founding Team Member",
-        period: "Oct 2025 — Jan 2026",
+        project: "A Commercial Laundry for People with Psychosocial or Intellectual Disabilities",
+        role: "Team Member",
+        period: "Oct 2025–Jan 2026",
         bullets: [
-          "Field research at hotels, salons, and laundry facilities to collect first-hand pricing and demand data.",
-          "Built break-even model to validate capacity-demand alignment.",
-          "Delivered sustainability report; presented to Yuexiu District government and received formal approval.",
+          "Visited hotels, hair salons, and commercial laundries near the proposed site. I combined market quotes with interviews to gather firsthand data on service prices, washing capacity, and customer demand.",
+          "Built a break-even model to estimate the volume of laundry the business needed to process to cover its costs. I checked that volume against machine capacity and shift schedules, then assessed potential orders from prospective clients identified through the local Disabled Persons’ Federation and the project’s social mission.",
         ],
       },
       {
@@ -1263,6 +1282,14 @@ function toolboxEntry(name, subtitle, description, repository) {
 const PROJECTS = {
   zh: [
     {
+      "id": "shein-o2",
+      "category": "web",
+      "title": "SHEIN AI Challenge · 可溯源的商品审核工作台",
+      "desc": "商家提交一盏可充电桌灯的包装图和证明文件。它符合上架规则吗？审核员凭哪份材料做出判断？我为 SHEIN AI Challenge 的「AI 商品审核官」赛道做了一套工作台，让每次审核都能从结论查回证据。",
+      "tags": [],
+      "detail": "<h3>赛题要做什么？</h3><p>在一个虚构的商品市场里，把文字规则变成程序可以执行的检查。以桌灯为例，同一条规则在 3.0 版中把小包装的尺寸界限定为 100 毫米，到了 3.1 版则改为 80 毫米。系统要按任务指定的版本审核，还要用同一套方法处理 60 条进阶规则。</p><ol class=\"shein-flow\"><li>选定规则与版本</li><li>拆出适用条件和证据要求</li><li>核对商品申报、包装图与证明文件</li><li>给出「通过／拒绝／无法确定」并标出依据</li><li>根据反馈修订规则、比较版本</li></ol><a class=\"toolbox-link\" href=\"files/shein-o2-dashboard.html\" target=\"_blank\" rel=\"noopener\">查看项目中控台</a>"
+    },
+    {
       id: "tripsync",
       category: "web",
       title: "【VibeCoding】一拍迹合 · AI 个人向旅行规划",
@@ -1273,10 +1300,10 @@ const PROJECTS = {
     {
       id: "handcue",
       category: "web",
-      title: "【VibeCoding】Handcue · 手势驱动的 Vibe Coding 工具",
-      desc: "Agent Builder Hackathon（深圳 · 2026）二等奖作品。现场搓出的手势编程 MVP——比划一个手势就能选方案、点赞、停止、重新生成，甚至 🔨 砸 Agent、挥小皮鞭催它汇报进度。趣味解压之余，真能跑出你想要的东西。可交互 Demo 完善中。",
-      tags: ["产品设计", "UI 设计", "美术资产", "Claude Code", "Agent"],
-      detail: `<p style="margin-bottom:16px"><strong>Handcue</strong> 是一个用<strong>手势驱动编程 Agent</strong> 的工具——现场在 Agent Builder Hackathon 搓出的 MVP。看到编程 Agent 输出垃圾代码时，总有种"恨不得伸进屏幕抽它"的憋屈；Handcue 把这种情绪变成趣味、解压的手势交互：比划一个手势，就能选方案、点赞、停止、重新生成，甚至 🔨 砸 Agent、挥小皮鞭催它汇报进度。趣味与解压是第一位的，其次是——用它真能跑出你想要的东西。</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(196,137,90,.1);color:var(--accent-dark);border:1.5px solid rgba(196,137,90,.3);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px">🏆 Agent Builder Hackathon 二等奖</span><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.04);color:var(--text-light);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px">可交互 Demo 完善中，敬请期待</span></div><div style="font-family:var(--font-sans);font-size:12px;color:var(--text-light);line-height:1.6;margin-bottom:24px">我感觉这个项目在需求确认和应用场景这一块还有没想清楚的地方</div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">手势词汇表</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>☝️ / ✌️ / 👌（或三指）选择方案 1 / 2 / 3；👍 确认生成，完成后再次点赞收尾</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>👎 倒竖拇指：否定当前方向，重新生成三个方案</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>双手 T：一手横放、掌心朝下，另一手食指从下方顶住掌心——停止当前任务，保留上一版结果</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>道具：手移到图标上，张掌再握拳拿起；持续张掌可放下</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>🔨 拿起后向下挥：按反馈修改已生成的网页；🪢 拿起后左右横挥：查看当前进度（不会加速生成）</li></ul></div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">工作流</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>MediaPipe 前端看懂手势 → 中转 Agent 识别意图、翻译指令 → spawn Claude Code CLI 落地 → 结果精炼后渲染回前端界面</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>为信息安全，全程本地优先、三层兜底、SDD 驱动；中转 Agent 维护一份核心 memory.md 作为全局记忆索引，与 Claude Code 等编程 Agent 共享，确保不跑偏</li></ul></div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">设计理念</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>把 OpenSpec 流程、SDD 驱动钉死在中间调度层的「宪法」；用户只提一个模糊小需求，调度层用渐进式披露找到封装好的提示词 / skill 投喂给编程 Agent</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>面向小白：降低 prompt / context / agent / workflow 的学习成本、提高输出下限，并先检索全网避免重复造轮子，帮你指引 Claude Code 产出项目核心宪法（PRD、技术栈）、留快照、激活 git 工作流</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>面向产研：高频 accept / reject 之间能站起来活动活动，把催进度、改烂代码这些动作变得顺手又解压</li></ul></div><div><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">我的贡献</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>创意构思（ideation）、UI 设计、美术资产准备</li></ul></div>`,
+      title: "Handcue · 手势驱动的 Vibe Coding 工具",
+      desc: "用户如何知道 AI 正在等自己做决定？在 Handcue 中，用户可以用手势选择编程方案、确认执行，再审阅生成的网页。界面随任务进度更新，让用户知道此刻可以做什么，以及刚才的操作是否生效。",
+      tags: ["产品设计", "UI 设计", "美术资产"],
+      detail: "<p><strong>队员，深圳 Agent Builder 黑客松二等奖</strong></p><p>参与产品构思，将用户指导 AI 编程的过程拆为选择方案、确认执行和审阅结果三个环节。逐一明确每个手势触发的操作和界面变化：用户需要决策时，界面只提示当前可用的手势；确认后，界面显示执行进度和生成结果。</p><p>负责前端界面设计，包括摄像头预览、浮窗、手势识别反馈及虚拟道具的视觉素材。</p><a class=\"toolbox-link\" href=\"files/handcue-classroom-picker.html\" target=\"_blank\" rel=\"noopener\">体验生成示例 · 课堂随机点名器</a>",
     },
     {
       id: "my-toolbox",
@@ -1367,6 +1394,14 @@ const PROJECTS = {
   ],
   en: [
     {
+      "id": "shein-o2",
+      "category": "web",
+      "title": "SHEIN AI Challenge · Product Review Workbench with Traceable Evidence",
+      "desc": "A merchant submits packaging photos and supporting documents for a rechargeable desk lamp. Does it meet the listing rule? Which document supports that decision? I built a workbench for SHEIN’s AI Product Reviewer challenge so reviewers can trace each decision back to its evidence.",
+      "tags": [],
+      "detail": "<h3>What did the challenge ask us to build?</h3><p>Turn written rules for a fictional marketplace into executable checks. For example, the desk-lamp rule changed its small-package threshold from 100 mm in version 3.0 to 80 mm in version 3.1. The system had to apply the version specified for each task and handle 60 additional rules using the same approach.</p><ol class=\"shein-flow\"><li>Select the rule and version</li><li>Identify when it applies and what evidence it requires</li><li>Check the declaration, packaging photos, and supporting documents</li><li>Return a decision (pass, reject, or ambiguous) and cite the evidence</li><li>Revise the rule using feedback and compare versions</li></ol><a class=\"toolbox-link\" href=\"files/shein-o2-dashboard.html\" target=\"_blank\" rel=\"noopener\">Explore the project dashboard (Chinese)</a>"
+    },
+    {
       id: "tripsync",
       category: "web",
       title: "【VibeCoding】TripSync · AI Personal Travel Planner",
@@ -1377,10 +1412,10 @@ const PROJECTS = {
     {
       id: "handcue",
       category: "web",
-      title: "【VibeCoding】Handcue · Gesture-Driven Vibe Coding Tool",
-      desc: "2nd-prize project at the Agent Builder Hackathon (Shenzhen · 2026). An on-site gesture-coding MVP — one hand gesture lets you pick an option, approve, stop, or regenerate, and you can even 🔨 \"smash\" the agent or crack a whip to nudge it for progress. Playful and stress-relieving, yet it actually ships what you want. Interactive demo coming soon.",
-      tags: ["Product Design", "UI Design", "Art Assets", "Claude Code", "Agent"],
-      detail: `<p style="margin-bottom:16px"><strong>Handcue</strong> drives a coding agent <strong>with hand gestures</strong> — an MVP built on-site at the Agent Builder Hackathon. When a coding agent spits out junk code, you get that itch to reach into the screen and smack it; Handcue turns that feeling into playful, stress-relieving gesture interactions: one gesture to pick an option, approve, stop, or regenerate, and even 🔨 to "smash" the agent or a whip to nudge it for progress. Fun and stress relief come first — and second, it actually ships what you want.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(196,137,90,.1);color:var(--accent-dark);border:1.5px solid rgba(196,137,90,.3);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px">🏆 Agent Builder Hackathon · 2nd Prize</span><span style="display:inline-flex;align-items:center;gap:6px;background:rgba(0,0,0,.04);color:var(--text-light);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px">Interactive demo coming soon</span></div><div style="font-family:var(--font-sans);font-size:12px;color:var(--text-light);line-height:1.6;margin-bottom:24px">I feel there are still aspects of this project’s requirements clarification and use cases that I haven’t fully thought through.</div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Gesture Vocabulary</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>☝️ / ✌️ / 👌 (or three fingers): select option 1 / 2 / 3; 👍 confirm generation, or finish the round after completion</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>👎 Thumbs down: reject the current direction and generate three new options</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Two-hand T: hold one hand horizontally, palm down, and touch its underside with the other index finger pointing up — stop the task and keep the previous result</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Props: move to an icon, open your hand, then close your fist to pick it up; hold your palm open to release</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>🔨 Swing down to revise the generated webpage using your feedback; 🪢 swing sideways to check progress (this does not speed up generation)</li></ul></div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Workflow</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>MediaPipe reads gestures on the front-end → router agent recognizes intent & translates it into commands → spawns the Claude Code CLI to execute → results are refined and rendered back to the UI</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Local-first, three-layer fallback, SDD-driven for data safety; the router agent keeps a core memory.md as a global memory index, shared with coding agents like Claude Code to stay on track</li></ul></div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Design Philosophy</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>OpenSpec flow and SDD are pinned into the orchestration layer's "constitution"; the user gives only a small, fuzzy request, and the layer uses progressive disclosure to fetch the right packaged prompt / skill to feed the coding agent</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>For beginners: lowers the learning cost of prompt / context / agent / workflow and raises the output floor; searches the web first to avoid reinventing the wheel, and guides Claude Code to produce the project's core constitution (PRD, tech stack), leave snapshots, and activate a git workflow</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>For builders: between high-frequency accept / reject you can stand up and move around, making "nudge for progress" and "fix the junk code" both handy and cathartic</li></ul></div><div><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">My Role</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Ideation, UI design, and art-asset preparation</li></ul></div>`,
+      title: "Handcue · A Gesture-Controlled Vibe Coding Tool",
+      desc: "How can users tell when an AI coding agent needs a decision? In Handcue, they can use gestures to choose a plan, approve it, and review the generated page. The interface shows which actions are available and how the agent responded to the last one.",
+      tags: ["Product Design", "UI Design", "Art Assets"],
+      detail: "<p><strong>Team Member, Second Prize at the Shenzhen Agent Builder Hackathon</strong></p><p>Helped design a three-stage interaction for directing an AI coding agent. Users select a plan, confirm execution, and review the result. I mapped each gesture to an action and a visible response. At each decision point, the interface shows the available gestures. After confirmation, it displays progress and the generated result.</p><p>Designed the camera preview, floating panels, and visual feedback for recognized gestures, and created the artwork for virtual props.</p><a class=\"toolbox-link\" href=\"files/handcue-classroom-picker.html\" target=\"_blank\" rel=\"noopener\">Try a generated example · Classroom name picker</a>",
     },
     {
       id: "my-toolbox",

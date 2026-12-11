@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>课堂随机点名器</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #102f28;
+  --panel: #173c32;
+  --text: #f2eedc;
+  --muted: #a8baaa;
+  --line: #ffffff29;
+  --accent: #e8d5a1;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 36px 22px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at top, #245043, var(--bg) 75%);
+  color: var(--text);
+  font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main {
+  width: min(100%, 760px);
+  min-width: 0;
+  padding: clamp(24px, 5vw, 48px);
+  background: var(--panel);
+  border: 1px solid #ffffff33;
+  border-radius: 12px;
+  box-shadow: 0 24px 70px #061c2440, inset 0 0 0 6px #ffffff03;
+}
+header { display: flex; align-items: center; gap: 12px; }
+.mark {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+h1 { margin: 0; font-size: 19px; font-weight: 500; letter-spacing: 2px; }
+.subtitle { color: var(--muted); margin: 12px 0 0; font-size: 13px; line-height: 1.7; }
+.stage {
+  min-height: 255px;
+  padding: 45px 0 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.stage-label { color: var(--muted); font-size: 12px; letter-spacing: 4px; margin: 0 0 22px; }
+.result-wrapper { width: 100%; }
+.name {
+  margin: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-family: "Kaiti SC", KaiTi, STKaiti, serif;
+  font-size: clamp(38px, 8vw, 64px);
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+.name.placeholder { font-family: inherit; font-size: clamp(24px, 5vw, 34px); letter-spacing: 2px; }
+.chalk-line {
+  margin-top: 24px;
+  width: 46px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 60%;
+  transform: rotate(-3deg);
+  opacity: .8;
+}
+form { margin: 0; }
+button {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.pick-button {
+  display: block;
+  width: min(100%, 240px);
+  margin: 0 auto 34px;
+  padding: 14px 20px;
+  background: var(--accent);
+  color: #173b30;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+.pick-button:hover { background: #f3e5bf; }
+button:active { transform: translateY(2px); }
+button:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.input-area { border-top: 1px solid var(--line); padding-top: 25px; }
+.input-heading { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 12px; }
+label { font-size: 14px; }
+.count { color: var(--muted); font-size: 12px; }
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 104px;
+  resize: vertical;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #0b2a2355;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.8;
+}
+textarea::placeholder { color: #92a899; opacity: .8; }
+textarea[aria-invalid="true"] { border-color: #edbe9b; }
+.input-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 12px;
+}
+.help { flex: 1 1 200px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.clear-button {
+  flex-shrink: 0;
+  padding: 8px 12px;
+  background: transparent;
+  border-color: var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+.clear-button:hover { background: #ffffff0c; color: var(--text); }
+.error { margin: 6px 0 0; min-height: 20px; color: #f3c7a5; font-size: 13px; line-height: 1.7; }
+footer { margin-top: 16px; text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 1px; line-height: 1.7; }
+@media (max-width: 420px) {
+  body { padding: 20px 14px; }
+  .stage { min-height: 230px; }
+  .pick-button { margin-bottom: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="mark" aria-hidden="true">✦</span>
+    <h1>课堂随机点名</h1>
+  </header>
+  <p class="subtitle">让每一个名字，都有被听见的机会。</p>
+
+  <section class="stage" aria-label="点名结果">
+    <p class="stage-label" id="stage-label">准备好了吗</p>
+    <div class="result-wrapper" role="status" aria-live="polite" aria-atomic="true">
+      <p class="name placeholder" id="result">下一位，会是谁？</p>
+    </div>
+    <span class="chalk-line" aria-hidden="true"></span>
+  </section>
+
+  <form id="picker" novalidate autocomplete="off">
+    <button class="pick-button" id="pick-button" type="button">随机点名 <span aria-hidden="true">↗</span></button>
+    <div class="input-area">
+      <div class="input-heading">
+        <label for="students">学生名单</label>
+        <span class="count" id="count">共 0 个姓名</span>
+      </div>
+      <textarea id="students" placeholder="例如：小明，小红，小雨，小林" aria-describedby="help error" aria-invalid="false" spellcheck="false"></textarea>
+      <div class="input-bottom">
+        <p class="help" id="help">用中文或英文逗号分隔姓名，空项会自动忽略。</p>
+        <button class="clear-button" id="clear-button" type="button">清空名单</button>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+    </div>
+  </form>
+  <footer>名单仅在当前页面使用 · 不保存数据</footer>
+</main>
+<script>
+(() => {
+  const form = document.getElementById('picker');
+  const input = document.getElementById('students');
+  const count = document.getElementById('count');
+  const error = document.getElementById('error');
+  const result = document.getElementById('result');
+  const stageLabel = document.getElementById('stage-label');
+  const pickButton = document.getElementById('pick-button');
+  const clearButton = document.getElementById('clear-button');
+  let animation = null;
+
+  function getNames() {
+    return input.value.split(/[,，]/).map(name => name.trim()).filter(Boolean);
+  }
+
+  function clearError() {
+    error.textContent = '';
+    input.setAttribute('aria-invalid', 'false');
+  }
+
+  function cancelAnimation() {
+    if (animation) {
+      animation.cancel();
+      animation = null;
+    }
+  }
+
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+  });
+
+  input.addEventListener('input', () => {
+    count.textContent = `共 ${getNames().length} 个姓名`;
+    clearError();
+  });
+
+  pickButton.addEventListener('click', () => {
+    const names = getNames();
+
+    if (!names.length) {
+      error.textContent = '请先输入至少一个学生姓名，再开始点名。';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      return;
+    }
+
+    clearError();
+    cancelAnimation();
+    stageLabel.textContent = '这一次，有请';
+    result.classList.remove('placeholder');
+    result.textContent = names[Math.floor(Math.random() * names.length)];
+
+    if (
+      typeof result.animate === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      animation = result.animate(
+        [
+          { opacity: 0, transform: 'translateY(8px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ],
+        { duration: 420, easing: 'ease-out' }
+      );
+    }
+  });
+
+  clearButton.addEventListener('click', () => {
+    cancelAnimation();
+    input.value = '';
+    count.textContent = '共 0 个姓名';
+    clearError();
+    stageLabel.textContent = '准备好了吗';
+    result.classList.add('placeholder');
+    result.textContent = '下一位，会是谁？';
+    input.focus();
+  });
+})();
+</script>
+</body>
+</html>
