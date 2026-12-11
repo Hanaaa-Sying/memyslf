@@ -1,0 +1,2600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>李思莹 Hana</title>
+  <meta name="description" content="李思莹 Hana 的个人网站 — 数据 · 设计 · 叙事" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff8f0;
+      --bg-card: #fffaf5;
+      --accent-dark: #c4895a;
+      --accent-light: #e8b88a;
+      --text-dark: #2d1f0e;
+      --text-mid: #6b4c2a;
+      --text-light: #a07850;
+      --border: #e8d5be;
+      --shadow: rgba(45, 31, 14, 0.08);
+      --radius: 12px;
+      --font-serif: "Lora", Georgia, serif;
+      --font-sans: "DM Sans", system-ui, sans-serif;
+      --max-w: 1100px;
+      --transition: 0.25s ease;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-dark);
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.75;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0;
+    }
+    body.loaded { opacity: 1; transition: opacity 0.6s ease; }
+
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .container { width: 100%; max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    /* ── 导航 ── */
+    #top-nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 248, 240, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 56px; font-family: var(--font-sans); font-size: 14px; font-weight: 500; }
+    .nav-logo { font-family: var(--font-serif); font-size: 15px; color: var(--text-dark); text-decoration: none; font-weight: 600; }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+    .nav-links a { color: var(--text-mid); text-decoration: none; transition: color var(--transition); }
+    .nav-links a:hover { color: var(--accent-dark); }
+    #lang-toggle {
+      background: none; border: 1.5px solid var(--accent-dark);
+      color: var(--accent-dark); font-family: var(--font-sans);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.06em;
+      padding: 4px 12px; border-radius: 20px; cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+    #lang-toggle:hover { background: var(--accent-dark); color: var(--bg); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--text-dark); border-radius: 2px; }
+
+    /* ── Hero ── */
+    #hero { min-height: calc(100vh - 56px); display: flex; align-items: center; padding: 80px 0 60px; }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 100px; align-items: stretch; width: 100%; }
+    .hero-name { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; line-height: 1.15; color: var(--text-dark); margin-bottom: 16px; }
+    .hero-name em { display: block; font-style: normal; font-size: 0.5em; font-weight: 400; color: var(--accent-dark); letter-spacing: 0.04em; margin-top: 6px; }
+    .hero-tagline { font-family: var(--font-sans); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-dark); margin-bottom: 16px; }
+    .hero-bio { font-family: var(--font-serif); font-size: 15px; color: var(--text-mid); line-height: 1.85; max-width: 460px; }
+    .hero-bio + .hero-bio { margin-top: 12px; }
+    .hero-left { display: flex; flex-direction: column; }
+    .hero-divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--accent-dark), var(--accent-light)); border-radius: 2px; margin: 28px 0 0; }
+
+    /* ── 方案 A：主照片（3:4 竖版）── */
+    .hero-photo-frame {
+      width: 116px;
+      aspect-ratio: 3 / 4;           /* 标准 3:4 竖版 */
+      border-radius: 10px; overflow: hidden;
+      border: 3px solid var(--bg);
+      box-shadow: 0 6px 24px var(--shadow), 0 0 0 1px var(--border);
+      margin-bottom: 22px;
+      background: var(--border);
+      position: relative; flex-shrink: 0;
+    }
+    .hero-photo-frame .no-img { display: none; }
+    .hero-photo-frame img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 1;
+    }
+
+    .hero-gallery {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start;
+      width: 100%; max-width: 480px; margin-top: 28px; scroll-margin-top: 76px;
+    }
+    .gallery-photo {
+      margin: 0; min-width: 0; overflow: hidden; border-radius: var(--radius);
+      flex: 1 0 var(--desktop-width); border: 0; padding: 0; background: none; cursor: pointer;
+    }
+    .gallery-photo:focus-visible { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+    .gallery-photo[aria-expanded="true"] { outline: 2px solid var(--accent-dark); outline-offset: 2px; }
+    #hero-caption {
+      flex: 0 0 100%; min-width: 0; padding: 9px 12px;
+      border-left: 3px solid var(--accent-dark); border-radius: 4px;
+      background: var(--bg-card); color: var(--text-dark);
+      font: 13px/1.55 var(--font-sans); overflow-wrap: anywhere;
+    }
+    .gallery-photo img { display: block; width: 100%; height: auto; }
+
+    .hero-cards { display: flex; flex-direction: column; gap: 36px; padding-top: calc(clamp(2.4rem, 5vw, 3.6rem) * 1.725 + 22px); }
+    .hero-card { display: block; background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px 24px; text-decoration: none; cursor: pointer; transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition); position: relative; overflow: hidden; }
+    .hero-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 60%, rgba(196, 137, 90, 0.06)); pointer-events: none; }
+    .hero-card:hover { border-color: var(--accent-dark); box-shadow: 0 8px 24px var(--shadow); transform: translateY(-3px); }
+    .hero-card-title { font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text-dark); display: flex; align-items: center; justify-content: space-between; }
+    .hero-card-title::after { content: "→"; font-size: 14px; color: var(--accent-dark); transition: transform var(--transition); }
+    .hero-card:hover .hero-card-title::after { transform: translateX(4px); }
+    .hero-card-desc { font-family: var(--font-sans); font-size: 12px; color: var(--text-light); margin-top: 4px; }
+
+    /* ── 板块通用 ── */
+    .section-title { font-family: var(--font-serif); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; color: var(--text-dark); margin-bottom: 40px; position: relative; display: inline-block; }
+    .section-title::after { content: ""; position: absolute; left: 0; bottom: -8px; width: 100%; height: 2px; background: linear-gradient(90deg, var(--accent-dark), transparent); }
+    section { padding: 80px 0; }
+
+    /* ── 简历 ── */
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      /* 左右两列之间加宽，并用竖线视觉分隔 */
+      column-gap: 80px;
+      row-gap: 40px;
+    }
+    /* 左列右侧加一条淡线 */
+    .resume-col-left {
+      padding-right: 40px;
+      border-right: 1px solid var(--border);
+    }
+
+    .resume-block-title { font-family: var(--font-serif); font-size: 1.15rem; font-weight: 700; color: var(--text-dark); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1.5px solid var(--border); }
+    .timeline { display: flex; flex-direction: column; gap: 28px; }
+    .timeline-item { border-left: 2px solid var(--border); padding-left: 18px; position: relative; }
+    .timeline-item::before { content: ""; position: absolute; left: -5px; top: 6px; width: 8px; height: 8px; background: var(--accent-dark); border-radius: 50%; }
+    .timeline-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; }
+    .timeline-name { font-family: var(--font-sans); font-size: 15px; font-weight: 600; color: var(--text-dark); }
+    button.timeline-name { background: none; border: none; padding: 0; text-align: left; }
+    .timeline-name.has-link { cursor: pointer; transition: color var(--transition); }
+    .timeline-name.has-link:hover { color: var(--accent-dark); }
+    .timeline-name.has-link .link-badge { display: inline-block; margin-left: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--accent-dark); background: rgba(196,137,90,0.1); border-radius: 4px; padding: 1px 5px; vertical-align: middle; transition: background var(--transition); }
+    .timeline-name.has-link:hover .link-badge { background: rgba(196,137,90,0.2); }
+    /* Photo gallery inside modal */
+    .photo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+    .photo-grid-item { border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; background: var(--border); }
+    .photo-grid-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-grid-caption { font-family: var(--font-sans); font-size: 11px; color: var(--text-light); margin-top: 5px; text-align: center; }
+    @keyframes card-pulse { 0%,100%{box-shadow:0 4px 16px var(--shadow)} 40%{box-shadow:0 0 0 3px var(--accent-dark),0 8px 32px var(--shadow)} }
+    .project-card.highlight { animation: card-pulse 0.7s ease 2; }
+    .timeline-period { font-family: var(--font-sans); font-size: 12px; color: var(--text-light); flex-shrink: 0; }
+    .timeline-sub { font-size: 13px; color: var(--accent-dark); margin-top: 3px; font-family: var(--font-sans); font-weight: 500; }
+    .timeline-desc { font-size: 14px; color: var(--text-mid); margin-top: 6px; }
+    .timeline-bullets { list-style: none; margin-top: 6px; display: flex; flex-direction: column; gap: 5px; }
+    .timeline-bullets li { font-size: 14px; color: var(--text-mid); padding-left: 18px; position: relative; line-height: 1.6; }
+    .timeline-bullets li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 7px; height: 7px; background: var(--accent-dark); border-radius: 50%; }
+    .skills-grid { display: flex; flex-direction: column; gap: 20px; }
+    .skill-group-label { font-family: var(--font-sans); font-size: 14px; font-weight: 600; color: var(--text-mid); margin-bottom: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { font-family: var(--font-sans); font-size: 12px; font-weight: 500; background: rgba(196, 137, 90, 0.1); color: var(--accent-dark); border: 1px solid rgba(196, 137, 90, 0.25); border-radius: 20px; padding: 3px 12px; white-space: nowrap; }
+
+    /* ── 作品集 ── */
+    #portfolio { background: rgba(196, 137, 90, 0.04); }
+    .portfolio-filter { display: flex; gap: 10px; margin-bottom: 28px; flex-wrap: wrap; }
+    .filter-btn { font-family: var(--font-sans); font-size: 13px; font-weight: 600; padding: 7px 20px; border-radius: 20px; border: 1.5px solid var(--border); background: transparent; color: var(--text-mid); cursor: pointer; transition: all .2s; }
+    .filter-btn:hover { border-color: var(--accent-dark); color: var(--accent-dark); }
+    .filter-btn.active { background: var(--accent-dark); color: #fff; border-color: var(--accent-dark); }
+    .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .project-card {
+      background: var(--bg-card); border: 1.5px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+      display: flex; flex-direction: column; gap: 12px;
+      cursor: pointer;
+    }
+    .project-card:hover { box-shadow: 0 10px 32px var(--shadow); transform: translateY(-4px); border-color: var(--accent-light); }
+    .project-card-title { font-family: var(--font-sans); font-size: 16px; font-weight: 600; color: var(--text-dark); }
+    .project-card-subtitle { font-size: 15px; line-height: 1.5; color: var(--text-dark); }
+    .project-card-desc { font-size: 14px; color: var(--text-mid); flex: 1; line-height: 1.65; }
+    .project-card-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .project-card-cta { font-family: var(--font-sans); font-size: 12px; color: var(--text-light); display: flex; align-items: center; gap: 4px; }
+
+    /* ── 项目弹窗 Modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(45, 31, 14, 0.5);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 24px;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 40px 36px 36px;
+      max-width: 620px; width: 100%;
+      max-height: 82vh; overflow-y: auto;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.28s ease;
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+    @property --project-thumb {
+      syntax: "<color>";
+      inherits: true;
+      initial-value: transparent;
+    }
+    @media (forced-colors: none) {
+      .project-scroll {
+        scrollbar-width: thin;
+        scrollbar-color: var(--project-thumb) transparent;
+        transition: transform 0.28s ease, --project-thumb 180ms ease-out;
+      }
+      .project-scroll.is-scrolling { --project-thumb: #c39c78; }
+      .project-scroll:focus-visible { outline: 2px solid var(--border); outline-offset: -2px; }
+      @supports selector(::-webkit-scrollbar) {
+        .project-scroll { scrollbar-width: auto; scrollbar-color: auto; }
+        .project-scroll::-webkit-scrollbar { width: 5px; }
+        .project-scroll::-webkit-scrollbar-track { background: transparent; margin-block: 12px; }
+        .project-scroll::-webkit-scrollbar-thumb { background: var(--project-thumb); border-radius: 5px; }
+        .project-scroll::-webkit-scrollbar-button { display: none; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .project-scroll { transition: none; }
+      }
+    }
+    .modal-close {
+      position: absolute; top: 16px; right: 18px;
+      background: none; border: none; cursor: pointer;
+      font-size: 18px; color: var(--text-light);
+      line-height: 1; transition: color var(--transition);
+    }
+    .modal-close:hover { color: var(--text-dark); }
+    .toolbox-list { display: flex; flex-direction: column; gap: 12px; }
+    .toolbox-entry { border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; background: rgba(196,137,90,.03); }
+    .toolbox-heading { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; margin-bottom: 10px; }
+    .toolbox-heading code { padding: 4px 11px; border-radius: 6px; background: rgba(196,137,90,.12); color: var(--accent-dark); font-size: 13px; font-weight: 700; }
+    .toolbox-heading span { color: var(--text-light); font: 600 12px var(--font-sans); }
+    .toolbox-entry p { margin: 0; color: var(--text-mid); font-size: 13px; line-height: 1.7; }
+    .shein-flow { list-style: none; margin: 1rem 0; padding: 0; }
+    .shein-flow li { border-left: 2px solid var(--accent-dark); padding: .35rem .8rem; }
+    .shein-flow li + li::before { content: "↓"; display: block; color: var(--accent-dark); }
+    .toolbox-link { display: inline-block; margin-top: 12px; padding: 6px 13px; border-radius: 6px; background: var(--accent-dark); color: #fff; font: 600 12px var(--font-sans); text-decoration: none; }
+    .modal-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--text-dark); margin-bottom: 10px; }
+    .modal-tags { margin-bottom: 20px; }
+    .modal-body { font-size: 14px; color: var(--text-mid); line-height: 1.8; }
+    .field-study h3 { margin: 26px 0 7px; font: 600 17px var(--font-sans); color: var(--text-dark); }
+    .field-study a { color: var(--accent-dark); text-underline-offset: 3px; }
+    .field-study .source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 20px 16px; margin-top: 12px; }
+    .field-study figure { margin: 0; min-width: 0; }
+    .field-study figure img, .field-study .team-account { display: block; width: 100%; border: 1px solid var(--border); border-radius: 7px; }
+    .field-study figure img { height: 200px; object-fit: contain; background: var(--bg); }
+    .field-study figcaption { margin-top: 5px; font-size: 13px; }
+    .field-study figcaption small { display: block; color: var(--text-mid); }
+    .field-study .team-account { margin: 10px 0 6px; }
+    .field-study .journal-entry { display: inline-flex; align-items: center; gap: 16px; margin-top: 8px; }
+    .field-study .journal-entry img { width: 94px; height: auto; border-radius: 4px; }
+    .modal-coming-soon {
+      text-align: center; padding: 40px 20px;
+      font-family: var(--font-sans); color: var(--text-light); font-size: 15px;
+    }
+    .modal-coming-soon .cs-icon { font-size: 2.4rem; display: block; margin-bottom: 14px; }
+
+
+    /* ── 底部 ── */
+    #footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; }
+    .footer-inner { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--font-sans); font-size: 13px; color: var(--text-light); }
+    .footer-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { color: var(--text-light); text-decoration: none; transition: color var(--transition); }
+    .footer-links a:hover { color: var(--accent-dark); }
+
+    .exp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 48px; margin-top: 0; }
+
+    /* ── 响应式 ── */
+    @media (max-width: 900px) {
+      .resume-col-left { padding-right: 0; border-right: none; border-bottom: 1px solid var(--border); padding-bottom: 36px; }
+      .resume-grid { grid-template-columns: 1fr; column-gap: 0; }
+      .exp-grid { grid-template-columns: 1fr; }
+    }
+    .resume-full { display: flex; flex-direction: column; gap: 48px; }
+
+    /* ── Booking 预约模块 ── */
+    @keyframes pulse { 0%,100%{opacity:.4} 50%{opacity:.9} }
+    .booking-intro { font-family: var(--font-sans); font-size: 13px; color: var(--text-light); margin-top: -20px; margin-bottom: 32px; }
+
+    /* ── 主 widget 容器（左设置 + 右周网格） ── */
+    .booking-widget { display: flex; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; background: var(--bg-card); box-shadow: 0 4px 24px rgba(45,31,14,0.07); max-width: 1100px; margin: 0 auto; height: min(700px, 88vh); }
+
+    /* ── 左侧设置面板 ── */
+    .bw-left { width: 240px; flex-shrink: 0; display: flex; flex-direction: column; padding: 22px 18px 20px; border-right: 1px solid var(--border); background: var(--bg); overflow-y: auto; }
+    .bdm-section { margin-bottom: 20px; }
+    .bdm-section-label { font-family: var(--font-sans); font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 8px; }
+    .bdm-tz-select { width: 100%; font-family: var(--font-sans); font-size: 12px; color: var(--text-dark); background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 7px 8px; cursor: pointer; }
+    .bdm-tz-select:focus { outline: 1px solid var(--accent-dark); border-color: var(--accent-dark); }
+    .bdm-duration-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+    .bdm-dur-btn { font-family: var(--font-sans); font-size: 13px; padding: 5px 12px; border: 1.5px solid var(--border); border-radius: 20px; background: var(--bg-card); color: var(--text-mid); cursor: pointer; transition: all var(--transition); }
+    .bdm-dur-btn:hover { border-color: var(--accent-dark); color: var(--accent-dark); }
+    .bdm-dur-btn.selected { border-color: var(--accent-dark); background: var(--accent-dark); color: #fff; }
+    .bdm-custom-wrap { display: none; align-items: center; gap: 8px; margin-top: 10px; }
+    .bdm-custom-input { font-family: var(--font-sans); font-size: 13px; width: 66px; padding: 5px 8px; border: 1.5px solid var(--accent-dark); border-radius: 6px; color: var(--text-dark); background: var(--bg-card); outline: none; -moz-appearance: textfield; }
+    .bdm-custom-input::-webkit-outer-spin-button, .bdm-custom-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .bdm-custom-hint { font-family: var(--font-sans); font-size: 11px; color: var(--text-light); }
+    .bdm-lead-notice { font-family: var(--font-sans); font-size: 11px; color: var(--text-light); line-height: 1.5; margin-top: 8px; }
+    .bdm-lead-notice.shake { animation: bdm-shake 0.45s ease; color: var(--accent-dark); }
+    @keyframes bdm-shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-5px)} 40%{transform:translateX(5px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }
+
+    /* ── 右侧周视图容器 ── */
+    .bw-right { flex: 1; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+
+    /* 周导航栏 */
+    .bw-week-nav { display: flex; align-items: center; gap: 10px; padding: 13px 16px 11px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .bw-week-nav button { background: none; border: 1px solid var(--border); border-radius: 6px; padding: 3px 11px; cursor: pointer; font-size: 16px; color: var(--text-mid); transition: border-color var(--transition), color var(--transition); line-height: 1.4; }
+    .bw-week-nav button:hover:not(:disabled) { border-color: var(--accent-dark); color: var(--accent-dark); }
+    .bw-week-nav button:disabled { opacity: 0.3; cursor: default; }
+    .bw-week-nav span { flex: 1; text-align: center; font-family: var(--font-sans); font-size: 13px; font-weight: 600; color: var(--text-dark); }
+
+    /* 网格外层（水平滚动，禁止垂直滚动） */
+    .bw-grid-outer { overflow-x: auto; overflow-y: hidden; flex: 1; min-height: 0; }
+
+    /* 粘性表头 */
+    .bw-grid-header { display: flex; position: sticky; top: 0; z-index: 10; background: var(--bg-card); border-bottom: 1px solid var(--border); }
+    .bw-corner { width: 44px; min-width: 44px; flex-shrink: 0; position: sticky; left: 0; z-index: 11; background: var(--bg-card); box-sizing: border-box; }
+    .bw-day-hdr { flex: 1; min-width: 60px; text-align: center; padding: 10px 4px 8px; border-left: 1px solid rgba(232,213,190,0.5); box-sizing: border-box; }
+    .bw-day-hdr.past { opacity: 0.3; }
+    .bw-day-hdr.today .bw-day-num { color: var(--accent-dark); background: rgba(196,137,90,0.12); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; margin: 0 auto; }
+    .bw-day-hdr.blocked .bw-day-num { opacity: 0.45; text-decoration: line-through; }
+    .bw-day-name { font-family: var(--font-sans); font-size: 10px; color: var(--text-light); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 3px; }
+    .bw-day-num { font-family: var(--font-sans); font-size: 18px; font-weight: 700; color: var(--text-dark); line-height: 1; }
+
+    /* 网格主体 */
+    .bw-grid-body { display: flex; position: relative; }
+
+    /* 时间轴（粘性左列） */
+    .bw-time-axis { width: 44px; min-width: 44px; flex-shrink: 0; position: sticky; left: 0; z-index: 9; background: var(--bg-card); border-right: 1px solid rgba(232,213,190,0.5); box-sizing: border-box; }
+    .bw-ta-row { height: 10px; box-sizing: border-box; display: flex; align-items: flex-start; padding-top: 1px; }
+    .bw-ta-row.hour-mark { border-top: 1px solid rgba(196,168,130,0.45); }
+    .bw-ta-row span { font-family: var(--font-sans); font-size: 9px; color: var(--text-light); padding: 0 4px; line-height: 1; white-space: nowrap; }
+
+    /* 日列 */
+    .bw-day-col { flex: 1; min-width: 60px; border-left: 1px solid rgba(232,213,190,0.4); box-sizing: border-box; }
+    .bw-cells-wrap { position: relative; }
+
+    /* 15-min 格 */
+    .bw-cell { height: 10px; box-sizing: border-box; }
+    .bw-cell.hour-mark { border-top: 1px solid rgba(196,168,130,0.4); }
+    .bw-cell:not(.hour-mark) { border-top: 1px solid rgba(232,213,190,0.18); }
+    .bw-cell.available { cursor: pointer; }
+    .bw-cell.available:hover { background: rgba(196,137,90,0.2); }
+    .bw-cell.busy { background: rgba(107,76,42,0.08); cursor: default; }
+    .bw-cell.busy-first { border-radius: 3px 3px 0 0; background: rgba(107,76,42,0.12); }
+    .bw-cell.busy-solo { border-radius: 3px; background: rgba(107,76,42,0.12); }
+    .bw-cell.past-col { background: rgba(107,76,42,0.02); cursor: default; }
+
+    /* 封锁日覆盖层 */
+    .bw-blocked-col { position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(107,76,42,0.05) 0px, rgba(107,76,42,0.05) 2px, transparent 2px, transparent 16px); pointer-events: none; display: flex; align-items: center; justify-content: center; z-index: 2; }
+    .bw-blocked-col span { writing-mode: vertical-rl; font-family: var(--font-sans); font-size: 15px; color: var(--text-mid); text-align: center; line-height: 1.6; padding: 8px 5px; background: rgba(255,252,248,0.88); border-radius: 4px; max-height: 88%; overflow: hidden; }
+
+    /* 悬停预览块（绝对定位在 .bw-cells-wrap 内） */
+    .bw-preview { position: absolute; left: 1px; right: 1px; background: rgba(196,137,90,0.22); border-radius: 4px; pointer-events: none; z-index: 2; display: none; }
+
+    /* 已选中块（可拖拽换位） */
+    .bw-selected { position: absolute; left: 1px; right: 1px; background: var(--accent-dark); border-radius: 4px; pointer-events: auto; z-index: 3; cursor: grab; user-select: none; touch-action: none; }
+    .bw-selected-label { position: absolute; top: 3px; left: 4px; right: 4px; font-family: var(--font-sans); font-size: 9px; color: #fff; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.3; }
+
+    /* 当前时间线（横穿全部日期列，宽度由 JS 根据 scrollWidth 设置） */
+    .bw-now-line { position: absolute; left: 44px; height: 2px; background: rgba(196,137,90,0.85); pointer-events: none; z-index: 5; }
+    .bw-now-line::before { content: ""; position: absolute; left: 0; top: -4px; width: 10px; height: 10px; background: rgba(196,137,90,0.85); border-radius: 50%; }
+    /* 当前时间标签（粘在时间轴右侧，始终可见） */
+    .bw-now-label { position: absolute; right: 3px; font-family: var(--font-sans); font-size: 9px; color: rgba(196,137,90,0.95); font-weight: 700; transform: translateY(-50%); pointer-events: none; white-space: nowrap; z-index: 11; background: var(--bg-card); padding: 0 1px; line-height: 1; }
+
+    /* ── 表单区域 ── */
+    .booking-form-wrap { margin-top: 32px; }
+    .booking-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    @media (max-width: 600px) { .booking-form-row { grid-template-columns: 1fr; } }
+    .booking-selected-summary { font-family: var(--font-sans); font-size: 13px; color: var(--accent-dark); margin-bottom: 20px; padding: 10px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; }
+    .booking-field { margin-bottom: 16px; }
+    .booking-field label { display: block; font-family: var(--font-sans); font-size: 13px; color: var(--text-mid); margin-bottom: 6px; }
+    .booking-field input, .booking-field textarea { width: 100%; font-family: var(--font-sans); font-size: 14px; color: var(--text-dark); background: var(--bg-card); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 14px; box-sizing: border-box; outline: none; transition: border-color var(--transition); resize: vertical; }
+    .booking-field input:focus, .booking-field textarea:focus { border-color: var(--accent-dark); }
+    .booking-contact-note { font-family: var(--font-sans); font-size: 12px; color: var(--text-light); margin-bottom: 16px; }
+    .booking-submit-wrap { display: flex; justify-content: center; margin-top: 8px; }
+    .booking-submit { font-family: var(--font-sans); font-size: 14px; font-weight: 600; background: var(--accent-dark); color: #fff; border: none; border-radius: 8px; padding: 12px 48px; cursor: pointer; transition: opacity var(--transition); }
+    .booking-submit:hover { opacity: 0.85; }
+    .booking-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+    .booking-error { font-family: var(--font-sans); font-size: 13px; color: #c0392b; margin-top: 12px; display: none; }
+    .bfield-header { display: flex; align-items: baseline; margin-bottom: 6px; }
+    .bfield-star { color: var(--accent-dark); font-size: 13px; margin-left: 1px; }
+    .bfield-err { color: #c0392b; font-size: 12px; margin-left: 8px; display: none; }
+    .booking-success { font-family: var(--font-serif); font-size: 18px; color: var(--accent-dark); text-align: center; padding: 48px 24px; line-height: 1.8; }
+    .booking-success span { display: block; font-family: var(--font-sans); font-size: 13px; color: var(--text-light); margin-top: 12px; }
+    /* 手机端：booking widget 竖向布局（须在桌面端样式之后，确保优先级正确） */
+    @media (max-width: 640px) {
+      .booking-widget { flex-direction: column; height: auto; }
+      .bw-left { width: 100%; box-sizing: border-box; border-right: none; border-bottom: 1px solid var(--border); padding: 14px 16px; overflow: visible; flex-shrink: 0; }
+      .bw-right { height: auto; overflow: visible; flex: none; }
+      .bw-grid-outer { overflow: auto; -webkit-overflow-scrolling: touch; height: 360px; touch-action: pan-x pan-y; flex: none; }
+      .bdm-duration-btns { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+      .bw-day-hdr .bw-day-num { font-size: 14px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg); border-bottom: 1px solid var(--border); flex-direction: column; gap: 0; padding: 8px 0; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px 24px; width: 100%; }
+      .hamburger { display: flex; }
+      .hero-inner { grid-template-columns: 1fr; gap: 36px; }
+      .hero-cards { padding-top: 0; }
+      .gallery-photo { flex-basis: var(--mobile-width); }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+      .modal-box { padding: 32px 20px 24px; }
+    }
+    @media (max-width: 480px) {
+      .hero-name { font-size: 2rem; }
+      .photo-grid { grid-template-columns: 1fr; }
+    }
+    .section-rail {
+      /* Center in the gutter up to the container's 24px text inset. */
+      position: fixed; z-index: 95; left: calc((100% - var(--max-w)) / 4 + 12px);
+      top: 50%; transform: translate(-50%, -50%); width: max-content;
+      display: grid; gap: 16px; font: 500 12px/1.25 var(--font-sans);
+    }
+    .section-rail a {
+      display: flex; align-items: center; min-height: 32px;
+      padding: 3px 0 3px 13px; color: var(--text-mid); text-decoration: none;
+      transition: color .25s;
+    }
+    .section-rail::before {
+      content: ""; position: absolute; pointer-events: none; top: 0; left: 0;
+      width: 4px; height: 20px; border-radius: 4px; background: var(--accent-dark);
+      transform: translateY(var(--marker-y, 0px));
+      transition: transform .25s cubic-bezier(0, 1, .5, 1);
+    }
+    .section-rail a[aria-current], .section-rail a:hover { color: var(--text-dark); }
+    .section-rail a[aria-current] { font-weight: 700; }
+    .section-rail a:nth-child(5) { margin-top: 9px; }
+    .resume-block-title { scroll-margin-top: 82px; }
+    @media (max-width: 1319px), (max-height: 460px) {
+      .section-rail { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .section-rail::before, .section-rail a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 导航 -->
+  <nav id="top-nav">
+    <div class="container nav-inner">
+      <a class="nav-logo" href="#hero">Hana</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#resume" id="nav-resume">我的简历</a></li>
+        <li><a href="#portfolio" id="nav-portfolio">项目作品集</a></li>
+        <li><a href="#booking" id="nav-booking">预约时间</a></li>
+        <li><button id="lang-toggle" aria-label="切换语言">EN</button></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="打开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="section-rail" aria-label="页内导航">
+    <a href="#hero">Hana</a>
+    <a href="#resume-edu-label" data-copy="resumeEduTitle"></a>
+    <a href="#resume-exp-label" data-copy="resumeExpTitle"></a>
+    <a href="#resume-skill-label" data-copy="resumeSkillTitle"></a>
+    <a href="#portfolio" data-copy="navPortfolio"></a>
+    <a href="#booking" data-copy="navBooking"></a>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-left fade-up">
+          <h1 class="hero-name" id="hero-name">李思莹<em>Hana</em></h1>
+          <p class="hero-tagline" id="hero-tagline">中山大学管理学院 · 意大利博科尼交流生</p>
+          <div id="hero-bio"></div>
+          <div class="hero-divider"></div>
+          <div class="hero-gallery fade-up" id="hero-photos">
+            <button type="button" class="gallery-photo" aria-expanded="false" aria-controls="hero-caption" style="--desktop-width:calc(26.8143% - 5.403px); --mobile-width:calc(49.2290% - 4.963px)">
+              <img src="images/moment-1.jpg?v=ee91b15bbe84" width="959" height="1440" alt="">
+            </button>
+            <button type="button" class="gallery-photo" aria-expanded="false" aria-controls="hero-caption" style="--desktop-width:calc(27.6542% - 5.571px); --mobile-width:calc(50.7710% - 5.117px)">
+              <img src="images/moment-2.jpg?v=8b9c7174d3fc" width="772" height="1124" alt="">
+            </button>
+            <button type="button" class="gallery-photo" aria-expanded="false" aria-controls="hero-caption" style="--desktop-width:calc(45.5315% - 9.146px); --mobile-width:calc(60.1242% - 6.052px)">
+              <img src="images/moment-3.jpg?v=a724aea2d8d9" width="484" height="428" alt="">
+            </button>
+            <button type="button" class="gallery-photo" aria-expanded="false" aria-controls="hero-caption" style="--desktop-width:calc(29.6727% - 3.007px); --mobile-width:calc(39.8758% - 4.028px)">
+              <img src="images/moment-4.jpg?v=c92cf3d276d2" width="1080" height="1440" alt="">
+            </button>
+            <button type="button" class="gallery-photo" aria-expanded="false" aria-controls="hero-caption" style="--desktop-width:calc(70.3273% - 7.073px); --mobile-width:100%">
+              <img src="images/moment-5.jpg?v=e528d2e24784" width="967" height="544" alt="">
+            </button>
+            <span id="hero-caption" hidden></span>
+          </div>
+        </div>
+        <div class="hero-cards">
+          <a class="hero-card fade-up" href="#resume">
+            <div class="hero-card-title" id="card-resume-title">我的简历</div>
+            <div class="hero-card-desc" id="card-resume-desc">教育经历 · 项目 · 技能</div>
+          </a>
+          <a class="hero-card fade-up" href="#portfolio" style="transition-delay:.08s">
+            <div class="hero-card-title" id="card-portfolio-title">项目作品集</div>
+            <div class="hero-card-desc" id="card-portfolio-desc">数据分析 · 可视化 · 咨询</div>
+          </a>
+          <a class="hero-card fade-up" href="#booking" style="transition-delay:.24s">
+            <div class="hero-card-title" id="card-booking-title">如果你想和我聊些什么</div>
+            <div class="hero-card-desc" id="card-booking-desc">选个时间，咱们聊聊</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 简历 -->
+  <section id="resume">
+    <div class="container">
+      <h2 class="section-title fade-up" id="resume-title">简历</h2>
+      <div class="resume-full">
+
+        <!-- 教育经历 全宽 -->
+        <div>
+          <div class="resume-block-title" id="resume-edu-label">教育经历</div>
+          <div class="timeline" id="resume-edu"></div>
+        </div>
+
+        <!-- 项目经历 全宽 2列 -->
+        <div>
+          <div class="resume-block-title" id="resume-exp-label">项目经历</div>
+          <div class="timeline" id="resume-exp"></div>
+        </div>
+
+        <!-- 技能 全宽 -->
+        <div>
+          <div class="resume-block-title" id="resume-skill-label">技能</div>
+          <div class="skills-grid" id="resume-skills"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品集 -->
+  <section id="portfolio">
+    <div class="container">
+      <h2 class="section-title fade-up" id="portfolio-title">项目作品集</h2>
+      <p class="fade-up" style="font-family:var(--font-sans);font-size:13px;color:var(--text-light);margin-top:-28px;margin-bottom:24px" id="portfolio-hint">点击任意卡片查看详情</p>
+      <div class="portfolio-filter fade-up" id="portfolio-filter">
+        <button class="filter-btn active" id="filter-all" data-filter="all">全部</button>
+        <button class="filter-btn" id="filter-web" data-filter="web">Vibe Coding</button>
+        <button class="filter-btn" id="filter-research" data-filter="research">研究分析</button>
+        <button class="filter-btn" id="filter-content" data-filter="content">内容运营</button>
+      </div>
+      <div class="portfolio-grid" id="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <!-- 聊天预约 -->
+  <section id="booking">
+    <div class="container">
+      <h2 class="section-title fade-up" id="booking-section-title">如果你想和我聊些什么</h2>
+      <p class="booking-intro fade-up" id="booking-intro"></p>
+
+      <!-- 周视图预约组件 -->
+      <div class="booking-widget fade-up">
+        <!-- 左侧：设置面板 -->
+        <div class="bw-left">
+          <div class="bdm-section">
+            <div class="bdm-section-label" id="bdm-tz-label"></div>
+            <select class="bdm-tz-select" id="bdm-tz-select"></select>
+          </div>
+          <div class="bdm-section">
+            <div class="bdm-section-label" id="bdm-duration-label"></div>
+            <div class="bdm-duration-btns">
+              <button class="bdm-dur-btn" data-min="15">15 min</button>
+              <button class="bdm-dur-btn" data-min="30">30 min</button>
+              <button class="bdm-dur-btn" data-min="45">45 min</button>
+              <button class="bdm-dur-btn selected" data-min="60">60 min</button>
+              <button class="bdm-dur-btn" data-min="custom" id="bdm-custom-btn"></button>
+            </div>
+            <div class="bdm-custom-wrap" id="bdm-custom-wrap" style="display:none">
+              <input type="number" class="bdm-custom-input" id="bdm-custom-input" min="1" step="1" />
+              <span class="bdm-custom-hint" id="bdm-custom-hint"></span>
+            </div>
+          </div>
+          <div class="bdm-lead-notice" id="bdm-lead-notice"></div>
+        </div>
+        <!-- 右侧：周视图网格 -->
+        <div class="bw-right">
+          <div class="bw-week-nav">
+            <span id="bw-week-label"></span>
+          </div>
+          <div class="bw-grid-outer">
+            <div class="bw-grid-header" id="bw-grid-header">
+              <div class="bw-corner"></div>
+            </div>
+            <div class="bw-grid-body" id="bw-grid-body">
+              <div class="bw-time-axis" id="bw-time-axis"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 表单（选时间段后显示） -->
+      <div class="booking-form-wrap" id="booking-form-wrap" style="display:none">
+        <div class="booking-selected-summary" id="booking-selected-summary"></div>
+        <p class="booking-contact-note" id="booking-contact-note"></p>
+        <form id="booking-form" novalidate>
+          <!-- 邮箱 + 微信 并排 -->
+          <div class="booking-form-row">
+            <div class="booking-field">
+              <div class="bfield-header"><label id="b-email-label"></label><span class="bfield-star"> *</span><span class="bfield-err" id="err-contact"></span></div>
+              <input type="email" id="b-email" autocomplete="email">
+            </div>
+            <div class="booking-field">
+              <div class="bfield-header"><label id="b-wechat-label"></label><span class="bfield-star"> *</span></div>
+              <input type="text" id="b-wechat">
+            </div>
+          </div>
+          <!-- 称呼 + 基本信息 并排 -->
+          <div class="booking-form-row">
+            <div class="booking-field">
+              <div class="bfield-header"><label id="b-name-label"></label><span class="bfield-err" id="err-name"></span></div>
+              <input type="text" id="b-name">
+            </div>
+            <div class="booking-field">
+              <div class="bfield-header"><label id="b-extra-label"></label></div>
+              <input type="text" id="b-extra">
+            </div>
+          </div>
+          <!-- 想聊什么 单独一行 -->
+          <div class="booking-field">
+            <div class="bfield-header"><label id="b-topic-label"></label><span class="bfield-err" id="err-topic"></span></div>
+            <textarea id="b-topic" rows="4"></textarea>
+          </div>
+          <div class="booking-submit-wrap">
+            <button type="submit" class="booking-submit" id="b-submit"></button>
+          </div>
+          <p class="booking-error" id="err-submit"></p>
+        </form>
+      </div>
+
+      <!-- 成功提示 -->
+      <div class="booking-success" id="booking-success" style="display:none">
+        <span id="booking-success-main"></span>
+        <span id="booking-success-sub"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 底部 -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-links">
+          <a href="mailto:3116220254@qq.com" id="footer-email">3116220254@qq.com</a>
+          <span id="footer-wechat">公众号：这个老三样</span>
+        </div>
+        <div id="footer-copy">© 2026 李思莹 Hana</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 项目弹窗 -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box" tabindex="-1">
+      <button class="modal-close" id="modal-close" aria-label="关闭">✕</button>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-tags" id="modal-tags"></div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+<script>
+// ── Booking 配置（用户填写） ──
+const GOOGLE_CALENDAR_ID  = "lucy20051110@gmail.com";
+const GOOGLE_API_KEY      = "AIzaSyD-O93_xVPwD34YsqblzZ0PonfObH__oGE";
+const EMAILJS_PUBLIC_KEY  = "_DrYLZ8UugAJCTSqp";
+const EMAILJS_SERVICE_ID  = "service_dt7yu9e";
+const EMAILJS_TEMPLATE_ID = "template_6744rc9";
+
+// Hana 可用时间窗口（Hana 本地时区 08:00–22:00）
+const HANA_AVAIL = { startH: 8, endH: 22 };
+const DAYS_AHEAD = 14;
+const BLOCKED_DAYS = {
+  "2026-06-02": { zh: "结束在米兰的交换，回国中", en: "Wrapping up exchange in Milan, flying home" },
+  "2026-06-03": { zh: "结束在米兰的交换，回国中", en: "Wrapping up exchange in Milan, flying home" },
+  "2026-06-06": { zh: "我在参加黑客松，这两天没办法预约聊天哦！", en: "I'm at a hackathon — no bookings these two days!" },
+  "2026-06-07": { zh: "我在参加黑客松，这两天没办法预约聊天哦！", en: "I'm at a hackathon — no bookings these two days!" },
+};
+
+const COMMON_TIMEZONES = [
+  { zh: "洛杉矶 (UTC-8/-7)", en: "Los Angeles (UTC-8/-7)", value: "America/Los_Angeles" },
+  { zh: "芝加哥 (UTC-6/-5)", en: "Chicago (UTC-6/-5)", value: "America/Chicago" },
+  { zh: "纽约 (UTC-5/-4)", en: "New York (UTC-5/-4)", value: "America/New_York" },
+  { zh: "伦敦 (UTC+0/1)", en: "London (UTC+0/1)", value: "Europe/London" },
+  { zh: "柏林/巴黎 (UTC+1/2)", en: "Berlin/Paris (UTC+1/2)", value: "Europe/Berlin" },
+  { zh: "莫斯科 (UTC+3)", en: "Moscow (UTC+3)", value: "Europe/Moscow" },
+  { zh: "迪拜 (UTC+4)", en: "Dubai (UTC+4)", value: "Asia/Dubai" },
+  { zh: "孟买 (UTC+5:30)", en: "Mumbai (UTC+5:30)", value: "Asia/Kolkata" },
+  { zh: "曼谷 (UTC+7)", en: "Bangkok (UTC+7)", value: "Asia/Bangkok" },
+  { zh: "北京 (UTC+8)", en: "Beijing (UTC+8)", value: "Asia/Shanghai" },
+  { zh: "东京 (UTC+9)", en: "Tokyo (UTC+9)", value: "Asia/Tokyo" },
+  { zh: "悉尼 (UTC+10/11)", en: "Sydney (UTC+10/11)", value: "Australia/Sydney" },
+];
+
+// ── 双语文案 ──
+const COPY = {
+  zh: {
+    navResume: "我的简历", navPortfolio: "项目作品集", navBooking: "预约时间",
+    heroTagline: "中山大学管理学院 · 意大利博科尼交流生",
+    galleryCaptions: [
+      "2026-04，巴塞罗那的一家书店背后，有一个小庭院和咖啡馆，院子里有一棵漂亮的橙子树。",
+      "2026-05，博科尼大学Social Network in Organization的pre",
+      "迷上在东操玩飞盘，像狗一样疯跑的时候",
+      "2026-08，在广州乐活融合餐厅看精神康复小伙伴做面包",
+      "2026-09，在广州市越秀区康园工疗站，和相处了一整个暑假的小伙伴们告别",
+    ],
+    heroBio: [
+      "你好！👋 我是来自中山大学管理学院的李思莹，Hana。",
+      "我曾独自去尼泊尔学瑜伽；自己寻找机会、争取到了前往米兰交换的资格；也曾背着包在欧洲四处游荡，认识了许多有趣又温暖的人。回国后，我又和伙伴们花了一个夏天走进广州的工疗站与支持性就业现场，尝试去认识和理解另一群人的意愿与选择，困境与坚持。",
+      "我喜欢跑步、攀岩、阅读和写随笔，也对 AI、组织、心理学、哲学（等人文社科），以及人与人之间的关系保持着好奇。从前的我更喜欢随心所欲地体验世界，如今也开始认真思考，如何积累知识与能力，如何让自己具备捍卫心中理想的魄力与底气。",
+      "我还没有找到未来的标准答案，依然在探索人生的许多面向和可能性。希望自己能够成为一个善良、真诚、勇敢、灵活、自律的人，有能力和魄力去做自己认为有价值的事情，也始终保有对生活的热爱，以及那份拿得起、放得下的平静。",
+    ],
+    heroCardResume: "我的简历", heroCardResumeDesc: "教育经历 · 项目 · 技能",
+    heroCardPortfolio: "项目作品集", heroCardPortfolioDesc: "数据分析 · 可视化 · 咨询 · 创业项目",
+    heroCardBooking: "如果你想和我聊些什么", heroCardBookingDesc: "选个时间，咱们聊聊",
+    bookingSectionTitle: "如果你想和我聊些什么",
+    bookingIntro: "选一个你方便的时间，发送邀请，我会尽快回复确认。",
+    bookingTzLabel: "你的时区",
+    bookingPickHint: "在右侧点击空白格，选择你方便的开始时间",
+    bookingLeadTimeNote: "（请提前至少3h预约，以便我可以有更好的准备哦！）",
+    bookingLoading: "正在读取我的日历……",
+    bookingDurationLabel: "聊多久？",
+    bookingDurationCustom: "自定义",
+    bookingDurationMaxHint: "最长",
+    bookingDurationWarning: "那会儿没法和你聊这么久哦！",
+    bookingSelect: "选这个",
+    bookingBusy: "已约",
+    bookingContactNote: "邮箱和微信至少填一个，方便我联系到你 ↓",
+    bookingEmailLabel: "邮箱（Email）",
+    bookingWechatLabel: "微信号（WeChat ID）",
+    bookingNameLabel: "如何称呼你？ *",
+    bookingExtraLabel: "性别 / 年龄 / 职业（选填）",
+    bookingTopicLabel: "想聊什么？ *",
+    bookingSubmit: "发送邀请",
+    bookingSubmitting: "发送中……",
+    bookingError: "发送失败，请稍后重试或直接发邮件联系我。",
+    bookingValidationError: "请至少填写邮箱或微信号",
+    bookingValidationEmail: "请填写有效的邮箱地址",
+    bookingCalendarError: "暂时无法读取日历，请重试或发邮件联系我。",
+    bookingRetry: "重试",
+    bookingEmailMe: "发邮件联系我",
+    bookingSlotExpired: "所选时间已不可预约，请重新选择。",
+    bookingValidationName: "请填写如何称呼你",
+    bookingValidationTopic: "请填写你想聊的内容",
+    bookingSuccessMain: "我已经收到了你的邀约，会尽快回复并与你确认！",
+    bookingSuccessSub: "请留意你填写的邮箱 / 微信，期待和你聊聊 ✦",
+    resumeTitle: "简历", resumeEduTitle: "教育经历", resumeExpTitle: "项目经历", resumeSkillTitle: "技能",
+    portfolioTitle: "项目作品集",
+    portfolioHint: "点击任意卡片查看详情",
+    portfolioFilterAll: "全部", portfolioFilterWeb: "Vibe Coding", portfolioFilterResearch: "研究分析", portfolioFilterContent: "内容运营",
+    badgePhotos: "照片", badgePortfolio: "作品集 ↗",
+    footerEmail: "3116220254@qq.com", footerWechat: "公众号：这个老三样", footerCopy: "© 2026 李思莹 Hana",
+    modalComingSoon: "这个项目尚未完工，让我们一起期待！（当然，你也可以来找我剧透一下这个项目现在的状态哈哈哈）",
+
+    education: [
+      {
+        school: "中山大学管理学院（创业学院）",
+        degree: "工商管理本科·辅修信息管理",
+        period: "2024.09 — 2028.07",
+        bullets: [
+          "相关课程：管理学原理（排名前5%）、营销学原理、概率统计、数据可视化（Tableau）",
+        ],
+      },
+      {
+        school: "鲁基·博科尼商业大学<br>（Bocconi University）",
+        degree: "本科交换 · QS商业与管理全球第10",
+        period: "2026.02 — 2026.06",
+        bullets: [
+          "相关课程：市场研究中的大语言模型（Claude Code）、社会网络分析（UCINET）、管理咨询导论",
+        ],
+      },
+      {
+        school: "广州市执信中学",
+        degree: "初中 & 高中",
+        period: "2018 — 2024",
+        bullets: [
+          "多次作为学生代表，在百日誓师、毕业典礼和高三开学仪式进行演讲",
+          "担任文学社文编长，并与同学创办杂志《INFINITY》，兼顾撰稿、排版、印刷对接的任务，发行过5期实体杂志",
+        ],
+      },
+    ],
+
+    // 项目经历：project = 项目名（显示大），role = 身份（显示小）
+    experience: [
+      {
+        "project": "SHEIN AI Challenge · 可溯源的商品审核工作台",
+        "role": "项目负责人",
+        "period": "2026.12",
+        "portfolioId": "shein-o2",
+        "bullets": [
+          "我从一条桌灯审核规则入手，逐项梳理它适用于哪些商品、需要核对哪些材料，以及证据冲突时应先判断什么。随后将这套拆解方法写入程序，批量应用于 60 条进阶规则，为每条规则保留可核查的构建记录。",
+          "我设计了多智能体协作流程，用 Antigravity 统筹任务与优先级、Codex 细化技术方案、Kimi Code 批量运行测试。在 72 小时内交付了可独立运行的工作台，支持构建规则、执行审核，并从结论回查原始证据。"
+        ]
+      },
+      {
+        project: "南风窗 2026「调研中国」｜自主同行队（全国十强队伍）队长",
+        role: "《从工疗站到布草房：支持性就业中精智障者何以走向自主》",
+        period: "2026 年 6–9 月",
+        portfolioId: "nanfengchuang",
+        bullets: [
+          "带队制定调研计划、联系合作机构，协调广州四处田野点的走访。我们想了解，支持性就业怎样帮助精神或智力障碍者在工作中表达意愿、作出选择，并在需要时获得支持。",
+          "与队友一起访谈了当事人、家属、一线工作人员和机构负责人。我们对半结构化访谈材料进行质性编码，归档 12 份转写稿，共同撰写调研报告，并提出试岗、拆分任务和灵活排班等建议。",
+        ],
+      },
+      {
+        project: "Handcue · 手势驱动的 Vibe Coding 工具",
+        role: "队员，深圳 Agent Builder 黑客松二等奖",
+        period: "2026.06",
+        portfolioId: "handcue",
+        bullets: [
+          "参与产品构思，将用户指导 AI 编程的过程拆为选择方案、确认执行和审阅结果三个环节。逐一明确每个手势触发的操作和界面变化：用户需要决策时，界面只提示当前可用的手势；确认后，界面显示执行进度和生成结果。",
+          "负责前端界面设计，包括摄像头预览、浮窗、手势识别反馈及虚拟道具的视觉素材。",
+        ],
+      },
+      {
+        project: "一拍迹合 — AI 个人向旅行规划<br>（抖音 AI 创变者黑客松·广州站 2026）",
+        role: "产品 + UI 设计",
+        period: "2026.06",
+        portfolioId: "tripsync",
+        bullets: [
+          `主导产品定义：拆解"出行前刷视频做攻略"的用户痛点，设计四维度旅行人格模型（记录↔沉浸、精致↔本地、计划↔灵感、覆盖↔深度）与 6 种人格画像，规划"人格测试 → 视频解析 → 人格化选点 → 搭子同步"的端到端体验流程。`,
+          "负责整体 UI/交互设计：用 Claude Code vibecoding 前端界面，落地人格测试、地图选点高亮、行程编排与搭子同步等核心页面的视觉与交互。",
+          "Prompt 工程与测试演示：设计人格化选点 prompt 及跨平台增强 prompt（让用户把一段 prompt 复制到常用 LLM 回填过敏源/忌口等隐性偏好），完成产品测试打磨与路演讲解。",
+        ],
+      },
+      {
+        project: "米兰短租/长租溢价分析（博科尼课程项目）",
+        role: "数据分析与可视化负责人",
+        period: "2026.02 — 2026.05",
+        portfolioId: "milan",
+        bullets: [
+          "基于 22,948 条米兰 Airbnb 短租挂牌数据与 31 个区域长租价格记录，完成数据清洗、聚合与溢价计算，转化为覆盖 87 个街区的短租溢价数据集；并在后期定位数据缺失问题，追溯至上游数据时效性并推动数据刷新，实现全区域覆盖。",
+          "从用户决策视角重构分析框架，将数据分层展示，设计为 dashboard，优化信息呈现逻辑，降低用户理解成本。",
+        ],
+      },
+      {
+        project: "社会网络分析-并购后组织整合诊断 （博科尼课程项目）",
+        role: "队员",
+        period: "2026.03 — 2026.05",
+        portfolioId: "sna",
+        bullets: [
+          "背景：一家虚拟企业在并购两个组织后出现了整合受阻问题，本人基于 26 名高管的有向通讯网络（102 条连接），进行网络量化诊断与干预方案设计。",
+          "使用 UCINET 计算网络密度（15.7%）、平均路径长度（3.6）、E-I Index 等指标，识别出跨遗留组织通讯稀疏、同质性抱团的核心风险；结合 Betweenness 分析发现 3 大结构中介均为反并购或中立管理者，叠加双模网络转换揭示 76% 的跨组织共同参与事件未能转化为实际沟通关系。",
+          "基于多维指标交叉验证，提出以 Manager 1、6、17 组建跨遗留 Task Force 的定向干预方案，输出可落地的组织网络优化建议。",
+        ],
+      },
+      {
+        project: "全球超级游艇行业研究咨询 （博科尼课程项目）",
+        role: "队员",
+        period: "2026.02 — 2026.05",
+        portfolioId: "yacht",
+        bullets: [
+          "参与全球超级游艇行业模拟私募股权顾问项目，覆盖9家核心企业，负责关键成功因素（KSF）分析模块。",
+          "识别研究范围与数据来源问题，完善企业界定与逻辑结构，提升结论一致性与可用性。",
+          "使用 Claude Code 构建 40+ 条行业数据指标体系，整合多源数据并标注可信度优先级，为后续分析提供统一数据基础。",
+        ],
+      },
+      {
+        project: "多头注意力视角下的商业网络构建研究 （迁移复刻Attention is all you need）",
+        role: "队员",
+        period: "2025.12 — 至今",
+        bullets: [
+          `针对传统 NLP 方法存在的"维度坍缩"问题，参与构建基于多头注意力机制的企业业务关系网络研究。`,
+          "负责数据处理模块：使用 Claude Code 重构年报文本 Pipeline（PDF 读取 → 业务章节截取 → 内容清洗 → 文本匿名化），完成 10,000+ 份 A 股上市公司年报的标准化处理；从巨潮资讯网抓取 30+ 家企业业务原句作为锚点句，结合 FIBO 金融本体关键词，为多头注意力机制提供跨维度（产品 / 技术 / 产业链 / 市场）的语义参考，解决模型区分业务子类的关键数据缺口。",
+          "形成可复用文本处理流程，支撑后续 embedding 分析与企业业务相似性网络构建，目标通过股价联动与并购行为进行实证验证。",
+        ],
+      },
+      {
+        project: "面向精智障者就业的布草清洗店",
+        role: "队员",
+        period: "2025.10–2026.01",
+        bullets: [
+          "实地走访目标选址周边的酒店、发廊及洗衣厂房，结合市场报价与专业人士访谈，收集服务定价、洗涤产能和客户需求的一手数据。",
+          "搭建盈亏平衡模型，测算达到收支平衡所需的布草处理量。结合机器产能与排班方案核验供给能力，并依据残联资源和项目的公益定位锁定意向客户，核对潜在订单量能否支撑运营。",
+        ],
+      },
+      {
+        project: "展会外贸翻译（广州家具展 · 广交会）",
+        role: "外贸翻译员",
+        period: "2025.03 — 2025.04",
+        photoGallery: {
+          photos: ["images/fair-1.jpg", "images/fair-2.jpg", "images/fair-3.jpg", "images/fair-4.jpg"],
+          captions: ["广州家具展 · 与印度客户合影", "广交会二期 · 与欧洲买家", "广交会二期 · D1 入场", "广交会 · 与老板夫妇"],
+        },
+        bullets: [
+          "连续参与第55届广州国际家具博览会、第137届广交会二期，独立承担英语接待与客户开发辅助工作。",
+          "与来自摩洛哥、印度、东欧等地区的买家展开有效对话，三天内协助收集50+份有效客户联系方式；在老板不在场时独立承担客户接待，完成需求摸排、产品介绍与后续跟进约定。",
+        ],
+      },
+    ],
+
+    skills: [
+      { group: "数据分析", items: ["UCINET", "Excel", "Stata", "SPSS"] },
+      { group: "AI 工具", items: ["Claude Code", "Codex"] },
+      { group: "设计 / 内容", items: ["Canva", "秀米", "剪映", "Tableau"] },
+      { group: "语言", items: ["英语（雅思8.0，阅读满分/六级610+）", "粤语"] },
+      { group: "不务正业的", items: ["瑜伽", "羽毛球", "合唱", "吉他", "钢琴", "攀岩", "跑步（货拉拉垂马&两次半马）"] },
+    ],
+  },
+
+  en: {
+    navResume: "Resume", navPortfolio: "Portfolio", navBooking: "Book a Time",
+    heroTagline: "Sun Yat-sen University · Bocconi Exchange Student",
+    galleryCaptions: [
+      "April 2026 · Behind a bookshop in Barcelona, there’s a little courtyard with a café and a beautiful orange tree.",
+      "May 2026 · Giving my presentation for Social Network in Organization at Bocconi.",
+      "Back when I got hooked on playing frisbee at the east sports field, running around like a dog with the zoomies.",
+      "August 2026 · Watching friends in mental health recovery bake bread at Lehuo, an inclusive restaurant in Guangzhou.",
+      "September 2026 · Saying goodbye to the friends I’d spent the whole summer with at Kangyuan, a community rehabilitation center in Guangzhou’s Yuexiu District.",
+    ],
+    heroBio: [
+      "Hi there! 👋 I'm Hana (Li Siying), a Business Administration student at Sun Yat-sen University.",
+      "I've traveled to Nepal on my own to study yoga, found and pursued an opportunity to study abroad at Bocconi University in Milan, and wandered through Europe with a backpack, meeting many wonderful people along the way. After returning to China, I spent a summer with my teammates conducting field research in Guangzhou, visiting community rehabilitation centers and supported employment programs to better understand how others live, what matters to them, and the choices they hope to make for themselves.",
+      "I love running, climbing, reading, and writing about the little things in life. I'm also curious about AI, business, organizations, and, perhaps most of all, people and the ways we connect with one another.",
+      "I used to be more interested in simply experiencing the world, following my curiosity wherever it took me. These days, I'm learning to think more seriously about the knowledge and abilities I want to develop, the kind of person I hope to become, and how to turn the things I believe in into something I can actually do.",
+      "I haven't figured out exactly where life will take me, and I'm still exploring its many possibilities. Along the way, I hope to grow into someone who is kind, sincere, courageous, adaptable, and self-disciplined — someone with the ability and conviction to stand up for what matters, while never losing my love for life or the quiet strength to know when to hold on and when to let go.",
+    ],
+    heroCardResume: "Resume", heroCardResumeDesc: "Education · Experience · Skills",
+    heroCardPortfolio: "Portfolio", heroCardPortfolioDesc: "Data Analysis · Visualization · Consulting · Startups",
+    heroCardBooking: "Want to chat?", heroCardBookingDesc: "choose a time slot",
+    bookingSectionTitle: "Let's talk",
+    bookingIntro: "Choose the time slot that works for you, send your invite, and I'll get back to you to confirm ASAP.",
+    bookingTzLabel: "Your timezone",
+    bookingPickHint: "Click an available slot on the right to set your start time",
+    bookingLeadTimeNote: "(Please book at least 3h in advance so I can prepare — thank you!)",
+    bookingLoading: "Loading my calendar…",
+    bookingDurationLabel: "For how long?",
+    bookingDurationCustom: "Custom",
+    bookingDurationMaxHint: "max",
+    bookingDurationWarning: "Not quite enough time for that!",
+    bookingSelect: "Pick this",
+    bookingBusy: "Booked",
+    bookingContactNote: "Please fill in at least one — email or WeChat — so I can reach you ↓",
+    bookingEmailLabel: "Email",
+    bookingWechatLabel: "WeChat ID",
+    bookingNameLabel: "What should I call you? *",
+    bookingExtraLabel: "Gender / Age / Occupation (optional)",
+    bookingTopicLabel: "What would you like to chat about? *",
+    bookingSubmit: "Send Invite",
+    bookingSubmitting: "Sending…",
+    bookingError: "Failed to send. Please try again or email me directly.",
+    bookingValidationError: "Please fill in at least your email or WeChat",
+    bookingValidationEmail: "Please enter a valid email address",
+    bookingCalendarError: "Calendar unavailable. Please retry or email me.",
+    bookingRetry: "Retry",
+    bookingEmailMe: "Email me",
+    bookingSlotExpired: "This time is no longer available. Please choose another slot.",
+    bookingValidationName: "Please enter your name",
+    bookingValidationTopic: "Please describe what you'd like to discuss",
+    bookingSuccessMain: "Your request has been received! I'll reply to confirm as soon as I can.",
+    bookingSuccessSub: "Keep an eye on your email / WeChat. Looking forward to chatting! ✦",
+    resumeTitle: "Resume", resumeEduTitle: "Education", resumeExpTitle: "Project Experience", resumeSkillTitle: "Skills",
+    portfolioTitle: "Portfolio",
+    portfolioHint: "Click any card to learn more",
+    portfolioFilterAll: "All", portfolioFilterWeb: "Vibe Coding", portfolioFilterResearch: "Research", portfolioFilterContent: "Content",
+    badgePhotos: "Photos", badgePortfolio: "Portfolio ↗",
+    footerEmail: "3116220254@qq.com", footerWechat: "WeChat Official: 这个老三样", footerCopy: "© 2026 Siying Li · Hana",
+    modalComingSoon: "This project is still in progress — stay tuned! (Or feel free to ask me for a sneak peek haha)",
+
+    education: [
+      {
+        school: "Sun Yat-sen University, School of Management",
+        degree: "B.B.A. in Business Administration · Minor in Information Management",
+        period: "Sep 2024 — Jul 2028",
+        bullets: [
+          "Courses: Principles of Management (top 5%), Marketing, Probability & Statistics, Data Visualization (Tableau)",
+        ],
+      },
+      {
+        school: "Università Bocconi, Milan",
+        degree: "Exchange Student · QS Business & Management #10",
+        period: "Feb 2026 — Jun 2026",
+        bullets: [
+          "Courses: LLMs in Market Research (Claude Code), Social Network Analysis (UCINET), Intro to Management Consulting",
+        ],
+      },
+      {
+        school: "Zhixin School, Guangzhou",
+        degree: "Middle School & High School",
+        period: "2018 — 2024",
+        bullets: [
+          "Represented students as speaker at multiple school ceremonies — 100-Day Pledge, graduation, and senior year opening",
+          "Served as Editor-in-Chief of the Literary Society; co-founded the magazine INFINITY with classmates, overseeing writing, layout design, and print coordination — publishing 5 physical issues",
+        ],
+      },
+    ],
+
+    experience: [
+      {
+        "project": "SHEIN AI Challenge · Product Review Workbench with Traceable Evidence",
+        "role": "Project Lead",
+        "period": "Dec 2026",
+        "portfolioId": "shein-o2",
+        "bullets": [
+          "I started with a rule for rechargeable desk lamps, mapping out which products it covered, what evidence to check, and which conditions took priority when records conflicted. I then encoded that method and applied it to 60 advanced rules, each with its own build record.",
+          "I coordinated three AI agents, using Antigravity to prioritize work, Codex to develop the implementation plan, and Kimi Code to run batch tests. In 72 hours, I delivered a standalone workbench where reviewers can build rules, run checks, and trace decisions back to the original evidence."
+        ]
+      },
+      {
+        project: "Nanfengchuang “Research China” 2026 | Team Lead, National Top 10",
+        role: "From a Vocational Rehabilitation Center to a Laundry Workplace: Autonomy in Supported Employment for People with Psychosocial or Intellectual Disabilities",
+        period: "June–September 2026",
+        portfolioId: "nanfengchuang",
+        bullets: [
+          "Led research planning, contacted community partners, and coordinated fieldwork across four sites in Guangzhou. We studied how supported employment can help people with psychosocial or intellectual disabilities express their preferences, make choices at work, and get support when they need it.",
+          "Conducted semi-structured interviews with participants, family members, frontline staff, and program leaders alongside teammates. We coded the interviews, archived 12 transcripts, and co-wrote a report recommending trial shifts, ways to break tasks into smaller steps, and flexible schedules.",
+        ],
+      },
+      {
+        project: "Handcue · A Gesture-Controlled Vibe Coding Tool",
+        role: "Team Member, Second Prize at the Shenzhen Agent Builder Hackathon",
+        period: "Jun 2026",
+        portfolioId: "handcue",
+        bullets: [
+          "Helped design a three-stage interaction for directing an AI coding agent. Users select a plan, confirm execution, and review the result. I mapped each gesture to an action and a visible response. At each decision point, the interface shows the available gestures. After confirmation, it displays progress and the generated result.",
+          "Designed the camera preview, floating panels, and visual feedback for recognized gestures, and created the artwork for virtual props.",
+        ],
+      },
+      {
+        project: "TripSync — AI Personal Travel Planner<br>(Douyin AI Creators Hackathon · Guangzhou 2026)",
+        role: "Product & UI Design",
+        period: "Jun 2026",
+        portfolioId: "tripsync",
+        bullets: [
+          "Led product definition: framed the pain of researching trips by scrubbing through travel videos, designed a 4-dimension travel-personality model (record↔immerse, refined↔local, plan↔spontaneity, breadth↔depth) with 6 personas, and mapped the end-to-end flow (personality test → video parsing → persona-based spot selection → companion sync).",
+          "Owned the full UI/UX: vibecoded the front-end with Claude Code, delivering the visuals and interactions for the personality test, map-based spot highlighting, itinerary builder, and companion-sync pages.",
+          "Prompt engineering & demo: authored persona-based selection prompts and a cross-platform enhancement prompt (users paste it into their go-to LLM to backfill hidden preferences like allergies/dietary limits), and drove product polishing and the pitch demo.",
+        ],
+      },
+      {
+        project: "Milan Rental Premium Analysis (Bocconi Course Project)",
+        role: "Data Analysis & Visualization Lead",
+        period: "Feb 2026 — May 2026",
+        portfolioId: "milan",
+        bullets: [
+          "Cleaned and aggregated 22,948 Airbnb short-term listings and 31 long-term rental price records into an 87-neighborhood rental premium dataset; identified downstream data gaps, traced root cause to upstream data staleness, and drove a full refresh to achieve complete district coverage.",
+          "Rebuilt the analytical framework from a user decision-making perspective, restructured data into layered dashboard views, and optimized information presentation to reduce cognitive load.",
+        ],
+      },
+      {
+        project: "Social Network Analysis — Post-M&A Integration Diagnosis (Bocconi Course Project)",
+        role: "Team Member",
+        period: "Mar 2026 — May 2026",
+        portfolioId: "sna",
+        bullets: [
+          "Context: a simulated firm faced post-M&A integration breakdown; diagnosed using a directed communication network of 26 executives (102 links) with quantitative network analysis and targeted intervention design.",
+          "Computed network density (15.7%), average path length (3.6), and E-I Index in UCINET to surface sparse cross-legacy communication and homophily clustering; Betweenness analysis revealed all 3 structural brokers were anti-merger or neutral, and bipartite network projection showed 76% of cross-legacy co-participation events failed to generate actual communication ties.",
+          "Cross-validated findings across multiple metrics and proposed a targeted Task Force intervention anchored on Managers 1, 6, and 17 to bridge legacy silos; delivered actionable organizational network recommendations.",
+        ],
+      },
+      {
+        project: "Global Superyacht Industry Research & Advisory (Bocconi Course Project)",
+        role: "Team Member",
+        period: "Feb 2026 — May 2026",
+        portfolioId: "yacht",
+        bullets: [
+          "Participated in a simulated private equity advisory project covering the global superyacht industry; led the Key Success Factors (KSF) analysis module across 9 core companies.",
+          "Identified gaps in research scope and data sourcing; refined company definitions and logical structure to improve consistency and usability of conclusions.",
+          "Used Claude Code to build a 40+ indicator industry data system; integrated multi-source data with credibility prioritization to establish a unified analytical foundation.",
+        ],
+      },
+      {
+        project: "Business Network Construction via Multi-Head Attention (Replication of Attention Is All You Need)",
+        role: "Team Member",
+        period: "Dec 2025 — Present",
+        bullets: [
+          "Joined research on building corporate business relationship networks using multi-head attention mechanisms, addressing the \"dimension collapse\" problem inherent in traditional NLP methods.",
+          "Led the data processing module: rebuilt an annual report text pipeline with Claude Code (PDF extraction → business section segmentation → content cleaning → text anonymization), standardizing 10,000+ A-share listed company filings; scraped 30+ business description anchor sentences from CNINFO and combined them with FIBO financial ontology keywords to provide cross-dimensional semantic references (product / technology / supply chain / market) for the attention model, bridging the key data gap for business sub-type classification.",
+          "Produced a reusable text processing pipeline supporting downstream embedding analysis and business similarity network construction, with empirical validation planned via stock price co-movement and M&A behavior.",
+        ],
+      },
+      {
+        project: "A Commercial Laundry for People with Psychosocial or Intellectual Disabilities",
+        role: "Team Member",
+        period: "Oct 2025–Jan 2026",
+        bullets: [
+          "Visited hotels, hair salons, and commercial laundries near the proposed site. I combined market quotes with interviews to gather firsthand data on service prices, washing capacity, and customer demand.",
+          "Built a break-even model to estimate the volume of laundry the business needed to process to cover its costs. I checked that volume against machine capacity and shift schedules, then assessed potential orders from prospective clients identified through the local Disabled Persons’ Federation and the project’s social mission.",
+        ],
+      },
+      {
+        project: "Trade Fair Interpreter — CIFF & Canton Fair",
+        role: "English Interpreter & Sales Support",
+        period: "Mar 2025 — Apr 2025",
+        photoGallery: {
+          photos: ["images/fair-1.jpg", "images/fair-2.jpg", "images/fair-3.jpg", "images/fair-4.jpg"],
+          captions: ["CIFF · With clients from India", "Canton Fair · With European buyers", "Canton Fair Phase 2 · Day 1", "Canton Fair · With the boss couple"],
+        },
+        bullets: [
+          "Served as on-the-floor English interpreter at the 55th China International Furniture Fair and Canton Fair Phase 2 (137th edition).",
+          "Initiated conversations with buyers from Morocco, India, Eastern Europe and beyond, collecting 50+ qualified leads in three days; independently handled client reception when the boss was unavailable — qualifying needs, presenting products, and arranging follow-ups.",
+        ],
+      },
+    ],
+
+    skills: [
+      { group: "Data Analysis", items: ["UCINET", "Excel", "Stata", "SPSS"] },
+      { group: "AI Tools", items: ["Claude Code", "Codex"] },
+      { group: "Design / Content", items: ["Canva", "Xiumi", "CapCut", "Tableau"] },
+      { group: "Languages", items: ["English (IELTS 8.0 overall, 9.0 in Reading / CET-6 610+)", "Cantonese"] },
+      { group: "Off the Clock", items: ["Yoga", "Badminton", "Choir", "Guitar", "Piano", "Rock Climbing", "Running (Hualala Vertical Marathon & 2× Half-Marathon)"] },
+    ],
+  },
+};
+
+// ── 项目数据（title = 项目名，detail = 详细内容，留空则显示 coming soon）──
+function nanfengchuangDetail(lang) {
+  const t = (zh, en) => lang === "zh" ? zh : en;
+  const assets = "images/nanfengchuang/";
+  const nfplus = "https://static.nfnews.com/content/202609/09/c12803238.html?colID=12168&amp;firstColID=12168&amp;appversion=14000&amp;from=weChatMessage&amp;enterColumnId=12168";
+  const sources = [
+    ["nfplus.jpg", "南方+", t("送你一朵小红花：7 个大学生和一群特殊朋友的夏天", "A Little Red Flower: A Summer with Seven Students and Their New Friends"), nfplus],
+    ["wechat.jpg", t("南风窗 · 李思莹", "Nanfengchuang · Siying Li"), t("送出去的那朵小红花，落在了我们手中", "The Little Red Flower We Gave Away Came Back to Us"), "https://mp.weixin.qq.com/s/FzAT-pALOudjuqw-uGoeCA"],
+    ["facebook-archive.jpg", "Guangzhou China · Facebook", t("送你一朵小红花", "A Little Red Flower"), "https://www.facebook.com/share/v/1B22YzYJ3n/?mibextid=wwXIfr", true],
+    ["guangzhou.jpg", t("广州（阿语）· Facebook", "Guangzhou China (Arabic) · Facebook"), t("一朵木棉花，一座有温度的广州", "A Kapok Flower and the Warmth of Guangzhou"), "https://facebook.com/reel/1145122948198828/"],
+  ];
+  const reports = sources.map(([image, outlet, title, url, archived]) => `
+    <figure>
+      <a href="${assets}${image}" target="_blank" rel="noopener"><img loading="lazy" src="${assets}${image}" alt="${outlet} · ${title}"></a>
+      <figcaption><small>${outlet}${archived ? t(" · 团队归档截图", " · Team archive screenshot") : ""}</small>
+        <a href="${url}" target="_blank" rel="noopener">${title} ↗</a>
+      </figcaption>
+    </figure>`).join("");
+  return `<div class="field-study">
+    <p>${t("在广州四处田野点，我和队友访谈了当事人、家属、一线工作人员和机构负责人。我们从 12 份访谈转写稿中梳理出四层就业支持：本人意愿、亲属支持、社会支持和制度保障。", "Across four field sites in Guangzhou, my teammates and I spoke with participants, relatives, frontline staff, and program leaders. Our analysis of 12 interview transcripts identified four layers of employment support: the person’s own preferences, family support, community and workplace support, and institutional safeguards.")}</p>
+    <h3>${t("调研报告节选", "Research report excerpts")}</h3>
+    <p>${t("从摘要读起，了解四层支持如何衔接，再读团队为何从一间布草房出发，以及我们想感谢的人。", "Start with the abstract and the four layers of support, then read how the idea for a laundry workplace brought us into the field. The excerpts close with the team’s acknowledgments.")}</p>
+    <a href="files/nanfengchuang-report-excerpts.pdf" target="_blank" rel="noopener">${t("阅读中文节选（PDF）", "Read excerpts in Chinese (PDF)")} ↗</a>
+    <h3>${t("媒体报道", "Media coverage")}</h3>
+    <div class="source-grid">${reports}</div>
+    <h3>${t("团队影像", "Team videos")}</h3>
+    <p>${t("三条成果视频由自主同行队共同创作。我们的抖音账号是「自主同行的田野日记」，抖音号 24231553459。", "Our team made three videos together. We share our fieldwork on Douyin as 自主同行的田野日记 (Field Diary of the Zizhu Tongxing Team), account ID 24231553459.")}</p>
+    <img class="team-account" src="${assets}douyin.webp" loading="lazy" alt="${t("团队抖音主页，展示账号名称和作品封面", "Our team’s Douyin profile and video covers")}">
+    <a href="${nfplus}" target="_blank" rel="noopener">${t("在南方+观看成果视频", "Watch the team video on Nanfang Plus")} ↗</a>
+    <h3>${t("互动田野手帐", "Interactive Field Journal")}</h3>
+    <p>${t("我用 Vibe Coding 把团队的田野路线、照片和现场声音做成了一本可以翻页的手帐。手帐的排版在 72 小时内完成。", "I used vibe coding to bring our team’s field route, photos, and sound recordings together in a journal you can flip through. The layout was completed within 72 hours.")}</p>
+    <a class="journal-entry" href="https://zztxlog.netlify.app/" target="_blank" rel="noopener"><img src="${assets}journal.webp" loading="lazy" alt="${t("自主同行队田野手帐封面", "Cover of the team’s field journal")}"><span>${t("翻开田野手帐", "Open the field journal")} ↗</span></a>
+  </div>`;
+}
+
+function toolboxEntry(name, subtitle, description, repository) {
+  const link = repository
+    ? `<a href="https://github.com/Hanaaa-Sying/${repository}" target="_blank" rel="noopener" class="toolbox-link">GitHub →</a>`
+    : "";
+  return `<div class="toolbox-entry">
+    <div class="toolbox-heading"><code>${name}</code><span>${subtitle}</span></div>
+    <p>${description}</p>${link}
+  </div>`;
+}
+
+const PROJECTS = {
+  zh: [
+    {
+      "id": "shein-o2",
+      "category": "web",
+      "title": "SHEIN AI Challenge · 可溯源的商品审核工作台",
+      "desc": "商家提交一盏可充电桌灯的包装图和证明文件。它符合上架规则吗？审核员凭哪份材料做出判断？我为 SHEIN AI Challenge 的「AI 商品审核官」赛道做了一套工作台，让每次审核都能从结论查回证据。",
+      "tags": [],
+      "detail": "<h3>赛题要做什么？</h3><p>在一个虚构的商品市场里，把文字规则变成程序可以执行的检查。以桌灯为例，同一条规则在 3.0 版中把小包装的尺寸界限定为 100 毫米，到了 3.1 版则改为 80 毫米。系统要按任务指定的版本审核，还要用同一套方法处理 60 条进阶规则。</p><ol class=\"shein-flow\"><li>选定规则与版本</li><li>拆出适用条件和证据要求</li><li>核对商品申报、包装图与证明文件</li><li>给出「通过／拒绝／无法确定」并标出依据</li><li>根据反馈修订规则、比较版本</li></ol><a class=\"toolbox-link\" href=\"files/shein-o2-dashboard.html\" target=\"_blank\" rel=\"noopener\">查看项目中控台</a>"
+    },
+    {
+      id: "tripsync",
+      category: "web",
+      title: "【VibeCoding】一拍迹合 · AI 个人向旅行规划",
+      desc: "抖音 AI 创变者黑客松·广州站 2026 参赛作品。把抖音旅行攻略视频一键变成贴合你性格的可执行路线——AI 解析视频里的景点，结合 8 题旅行人格测试做个性化选点，还能和旅行搭子同步行程。",
+      tags: ["产品设计", "UI 设计", "Claude Code", "Prompt 工程"],
+      detail: `<p style="margin-bottom:16px">旅行攻略视频要逐条看、记地名、查坐标，极其麻烦；通用攻略又千人一面，未必合你的口味和节奏。<strong>一拍迹合</strong>把零散的视频变成一条结构化、贴合你性格、还能和搭子同步的<strong>可执行路线</strong>，省去"收集—筛选—记录—整合"的繁琐工作流。</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><a href="https://tripsync-pk66.onrender.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">打开产品 →</a><a href="https://github.com/Hanaaa-Sying/tripsync" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:rgba(196,137,90,.1);color:var(--accent-dark);border:1.5px solid rgba(196,137,90,.3);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">查看代码</a></div><div style="font-family:var(--font-sans);font-size:12px;color:var(--text-light);line-height:1.6;margin-bottom:24px">☕ 温馨提示：产品页第一次打开可能要等约 30–60 秒。服务器平时在「打盹」，有人来访问才会被叫醒——这是正常现象，稍等一下就好。</div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">核心创新</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>视频 → 可执行行程：</strong>靠 ASR + LLM 把短视频内容结构化，用户不用再逐条看视频记地名</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>人格 × 内容双驱动：</strong>四维度人格模型 → 6 种旅行人格，引导 AI 实质性地选点与编排行程，而非套模板</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>社交协同：</strong>把"旅行搭子"做进规划环节，输入伙伴 UID 即可同步双方人格与计划，解决多人出行对不齐</li></ul></div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">端到端流程</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>旅行人格测试（8 题 / 四维度）→ 映射到 6 种旅行人格</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>粘贴抖音链接 → 解析视频中的景点（名称 / 类型 / 坐标），多视频并行处理</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>豆包联网补全高频打卡地做兜底 → 结合人格画像筛选并给推荐理由，地图高亮</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>搭子同步 → 导出行程</li></ul></div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">我的贡献</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>产品定义：</strong>拆解用户痛点，设计四维度旅行人格模型与 6 种人格画像，规划端到端体验流程</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>UI / 交互设计：</strong>用 Claude Code vibecoding 前端界面，落地人格测试、地图选点、行程编排与搭子同步页面</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>Prompt 工程：</strong>设计人格化选点 prompt，以及跨平台增强 prompt（用户把一段 prompt 复制到常用 LLM 回填过敏源 / 忌口等隐性偏好）</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>测试打磨与路演讲解</strong></li></ul></div><div><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">技术栈（团队）</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Flask · SQLite · 原生 HTML/CSS/JS</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>LLM：豆包 / 火山方舟 Responses API（web_search 联网）</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>视频解析：Agent Reach + douyin-mcp 无水印下载 · ffmpeg · 小米 MiMo ASR</li></ul></div>`,
+    },
+    {
+      id: "handcue",
+      category: "web",
+      title: "Handcue · 手势驱动的 Vibe Coding 工具",
+      desc: "用户如何知道 AI 正在等自己做决定？在 Handcue 中，用户可以用手势选择编程方案、确认执行，再审阅生成的网页。界面随任务进度更新，让用户知道此刻可以做什么，以及刚才的操作是否生效。",
+      tags: ["产品设计", "UI 设计", "美术资产"],
+      detail: "<p><strong>队员，深圳 Agent Builder 黑客松二等奖</strong></p><p>参与产品构思，将用户指导 AI 编程的过程拆为选择方案、确认执行和审阅结果三个环节。逐一明确每个手势触发的操作和界面变化：用户需要决策时，界面只提示当前可用的手势；确认后，界面显示执行进度和生成结果。</p><p>负责前端界面设计，包括摄像头预览、浮窗、手势识别反馈及虚拟道具的视觉素材。</p><a class=\"toolbox-link\" href=\"files/handcue-classroom-picker.html\" target=\"_blank\" rel=\"noopener\">体验生成示例 · 课堂随机点名器</a>",
+    },
+    {
+      id: "my-toolbox",
+      category: "web",
+      title: "【VibeCoding】我的工具箱",
+      desc: "我把反复遇到的问题做成了 AI 工具：合并 Tableau 工作簿、梳理个人选择、把拍下的物件做成贴纸、按自己的风格做学术汇报 PPT。工具箱里也放着我用来制作新 Skill 的工具。",
+      tags: ["Claude Code", "个人工具", "Python"],
+      detail: `<div class="toolbox-list">
+        ${toolboxEntry(
+          "/tableaumerger",
+          "Tableau 多工作簿合并",
+          "Tableau Public 不支持跨文件复制图表。发现 <strong>.twbx 本质是 ZIP 压缩包</strong>，可以直接操作 XML 实现合并——告诉 Skill 要合并哪些文件、每张图表叫什么，自动生成 Python 脚本，输出带 Dashboard 的完整 .twbx 工作簿。",
+          "tableau-merger"
+        )}
+        ${toolboxEntry(
+          "/mkskill",
+          "自动生成可复用 Skill",
+          "有重复性工作流想封装成 Claude Code Skill 时使用——说出名字，它帮你决定存放位置（项目级 / 全局），自动生成规范的 <code style=\"background:rgba(196,137,90,.1);padding:1px 5px;border-radius:3px;font-size:12px\">SKILL.md</code> 文件结构。",
+          "mk-skill"
+        )}
+        ${toolboxEntry(
+          "mySWOT",
+          "用战略管理做个人选择",
+          "面对“继续深造还是先工作”这样的问题，mySWOT 会先问清决定期限、预算和资格，再从你的经历里梳理优势与困难，结合外部资料比较可行方向。把这些现实条件移到访谈开头，是我做完一轮模拟对照后改的。",
+          "mySWOT"
+        )}
+        ${toolboxEntry(
+          "photo-cutout-outline",
+          "点选照片里的物件，做成贴纸",
+          "拍下桌上的书和杯子，点一下杯子，就能把它做成一张黑色描边的透明贴纸，连杯柄中间的空隙也会保留。我把这套交互做成了网页和微信小程序都能接入的组件。",
+          "photo-cutout-outline"
+        )}
+        ${toolboxEntry(
+          "lsyppt",
+          "按我的风格做学术汇报 PPT",
+          "我把 lsyppt 和 ppt-master 配合使用。lsyppt 负责按我的风格组织内容：用结论做标题，用逻辑图讲清概念和机制，回到论文核对英文引文。ppt-master 负责把这些设计做成可编辑的 PowerPoint 幻灯片。"
+        )}
+      </div>`,
+    },
+    {
+      id: "nanfengchuang",
+      category: "research",
+      title: "《南风窗2026调研中国》",
+      subtitle: "“从工疗站到布草房，支持性就业中精智障者何以走向自主”",
+      desc: "在支持性就业中，谁来决定一个人可以尝试哪些工作？当本人说「不想做了」，周围的人怎样回应？自主同行队走进广州四处田野点，研究精智障者如何在工作中实现自主。项目入选南风窗 2026「调研中国」全国十强。",
+      tags: ["支持性就业","田野访谈","质性编码"],
+      detail: nanfengchuangDetail("zh"),
+    },
+    {
+      id: "milan",
+      category: "research",
+      title: "【研究分析】米兰短租/长租溢价分析",
+      desc: "基于22,948条Airbnb数据与31个区域长租记录，构建覆盖87个街区的短租溢价数据集，并搭建交互式可视化看板。",
+      tags: ["数据分析", "可视化", "Python", "Claude Code"],
+      detail: `<p style="margin-bottom:16px">米兰每年接待超过1000万名访客。对于房东而言，核心问题只有一个：<strong>把公寓挂上 Airbnb，还是出长租，哪个更划算？</strong>这个答案因街区而异——差距可以高达3倍。</p><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">核心发现</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>短租溢价在 <strong>+40% 至 +141%</strong> 之间，Duomo 位列第一（141.5%）</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>高溢价不只出现在旅游中心区——S. Siro、Baggio 等外围街区同样上榜，底租低是关键</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>长租价格水平仅能解释溢价差异的 <strong>5%</strong>（R² = 0.05）——"越贵的区越适合 Airbnb"这个直觉是错的</li></ul></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"><a href="https://milanorental.netlify.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">查看 Dashboard →</a><a href="files/milan-final-report.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:rgba(196,137,90,.1);color:var(--accent-dark);border:1.5px solid rgba(196,137,90,.3);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">完整报告</a><a href="files/milan-final-slides.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:rgba(196,137,90,.1);color:var(--accent-dark);border:1.5px solid rgba(196,137,90,.3);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">演示幻灯片</a></div><div style="font-family:var(--font-sans);font-size:12px;color:var(--text-light);line-height:1.65">数据来源：Inside Airbnb 22,948 条房源 · Immobiliare.it 31 个租赁区 · 覆盖米兰 87 个街区。工具：Python · Claude Code。</div>`,
+    },
+    {
+      id: "sna",
+      category: "research",
+      title: "【研究分析】社会网络分析-并购后组织整合诊断",
+      desc: "对26名高管的有向通讯网络（102条连接）进行社会网络分析，量化识别沟通瓶颈与关键节点，输出整合优化建议。",
+      tags: ["社会网络分析", "UCINET", "咨询"],
+      detail: `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"><a href="https://organizatinetwork.netlify.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">查看研究成果 →</a></div>`,
+    },
+    {
+      id: "yacht",
+      category: "research",
+      title: "【研究分析】全球超级游艇行业研究咨询",
+      desc: "模拟私募股权顾问项目，覆盖9家全球超级游艇核心企业，负责KSF分析模块，并使用Claude Code构建40+条行业数据指标体系。",
+      tags: ["行业研究", "咨询", "Claude Code"],
+      detail: `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"><a href="files/yacht-final-slides.pptx" download style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">PPT ↓</a></div>`,
+    },
+    {
+      id: "wechat-claude-agent",
+      category: "content",
+      title: "【内容运营】Claude课程recap：关于此Agent的一些知识点",
+      desc: `博科尼「市场研究中的大语言模型」课后心得。用通俗易懂的语言，把 Agent 与 Chatbot 的本质区别、Claude Code 的 Agent Loop，以及 CLAUDE.md / Context Window / Plan Mode 三个增强agent表现稳定性的核心，写成一篇面向普通人的 Claude Code 入门科普。`,
+      tags: ["内容运营", "公众号", "Claude Code", "|", "AI科普"],
+      detail: `<p style="margin-bottom:16px">博科尼「市场研究中的大语言模型」课后整理的学习笔记。从 Agent 与 Chatbot 的本质区别切入，解释 Claude Code 的 Agent Loop 运作机制，再用"渣男记忆"、"脑容量"等类比，把 CLAUDE.md、Context Window、Plan Mode 三个防 Claude Code"发疯"的核心概念讲清楚——写给那些听过 AI Agent 但还说不清楚它能做什么的人。</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://mp.weixin.qq.com/s/EQ4JT2q0t9YJ-8klIT6IEQ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">在公众号阅读 →</a></div>`,
+    },
+    {
+      id: "network",
+      category: "research",
+      title: "【研究分析】多头注意力商业网络构建研究",
+      desc: "使用Claude Code优化Python代码，从10,000+份企业年报文件中提取业务文本，用于多头注意力商业网络构建研究。",
+      tags: ["Python", "Claude Code", "NLP"],
+      detail: "",
+    },
+  ],
+  en: [
+    {
+      "id": "shein-o2",
+      "category": "web",
+      "title": "SHEIN AI Challenge · Product Review Workbench with Traceable Evidence",
+      "desc": "A merchant submits packaging photos and supporting documents for a rechargeable desk lamp. Does it meet the listing rule? Which document supports that decision? I built a workbench for SHEIN’s AI Product Reviewer challenge so reviewers can trace each decision back to its evidence.",
+      "tags": [],
+      "detail": "<h3>What did the challenge ask us to build?</h3><p>Turn written rules for a fictional marketplace into executable checks. For example, the desk-lamp rule changed its small-package threshold from 100 mm in version 3.0 to 80 mm in version 3.1. The system had to apply the version specified for each task and handle 60 additional rules using the same approach.</p><ol class=\"shein-flow\"><li>Select the rule and version</li><li>Identify when it applies and what evidence it requires</li><li>Check the declaration, packaging photos, and supporting documents</li><li>Return a decision (pass, reject, or ambiguous) and cite the evidence</li><li>Revise the rule using feedback and compare versions</li></ol><a class=\"toolbox-link\" href=\"files/shein-o2-dashboard.html\" target=\"_blank\" rel=\"noopener\">Explore the project dashboard (Chinese)</a>"
+    },
+    {
+      id: "tripsync",
+      category: "web",
+      title: "【VibeCoding】TripSync · AI Personal Travel Planner",
+      desc: "Built at the Douyin AI Creators Hackathon · Guangzhou 2026. Turns Douyin travel videos into a personalized, executable itinerary — AI extracts spots from the videos, matches them to your travel personality (an 8-question test), and syncs the plan with your travel companion.",
+      tags: ["Product Design", "UI Design", "Claude Code", "Prompt Engineering"],
+      detail: `<p style="margin-bottom:16px">Researching a trip by scrubbing through travel videos — noting place names, looking up coordinates — is tedious, and generic guides feel one-size-fits-all. <strong>TripSync</strong> turns scattered videos into a structured, personality-matched, companion-syncable <strong>executable route</strong>, replacing the manual "collect → filter → record → consolidate" workflow.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px"><a href="https://tripsync-pk66.onrender.com" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">Live Demo →</a><a href="https://github.com/Hanaaa-Sying/tripsync" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:rgba(196,137,90,.1);color:var(--accent-dark);border:1.5px solid rgba(196,137,90,.3);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">View Code</a></div><div style="font-family:var(--font-sans);font-size:12px;color:var(--text-light);line-height:1.6;margin-bottom:24px">☕ Heads-up: the first load may take ~30–60 seconds. The server sleeps when idle and wakes up on the first visit — this is normal, just hang tight.</div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Key Innovations</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>Video → executable itinerary:</strong> ASR + LLM structure the short-video content, so users no longer scrub through clips to note place names</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>Personality × content personalization:</strong> a 4-dimension model → 6 travel personas that substantively guide AI spot selection and itinerary ordering, not template-filling</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>Social co-planning:</strong> brings the "travel companion" into the planning step — enter a partner's UID to sync both personas and plans, solving group-trip misalignment</li></ul></div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">End-to-End Flow</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Travel personality test (8 questions / 4 dimensions) → mapped to 6 personas</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Paste a Douyin link → extract spots (name / type / coordinates), with parallel multi-video processing</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Doubao web-search backfills popular spots → persona-based filtering with reasons, highlighted on the map</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Companion sync → export itinerary</li></ul></div><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">My Role</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>Product definition:</strong> framed user pain points, designed the 4-dimension personality model and 6 personas, mapped the end-to-end flow</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>UI / UX design:</strong> vibecoded the front-end with Claude Code — personality test, map spot selection, itinerary builder, companion-sync pages</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>Prompt engineering:</strong> persona-based selection prompts plus a cross-platform enhancement prompt (users paste it into their go-to LLM to backfill hidden preferences like allergies / dietary limits)</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span><strong>Testing, polishing & pitch demo</strong></li></ul></div><div><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Tech Stack (Team)</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Flask · SQLite · vanilla HTML/CSS/JS</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>LLM: Doubao / Volcengine Ark Responses API (web_search)</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Video parsing: Agent Reach + douyin-mcp watermark-free download · ffmpeg · Xiaomi MiMo ASR</li></ul></div>`,
+    },
+    {
+      id: "handcue",
+      category: "web",
+      title: "Handcue · A Gesture-Controlled Vibe Coding Tool",
+      desc: "How can users tell when an AI coding agent needs a decision? In Handcue, they can use gestures to choose a plan, approve it, and review the generated page. The interface shows which actions are available and how the agent responded to the last one.",
+      tags: ["Product Design", "UI Design", "Art Assets"],
+      detail: "<p><strong>Team Member, Second Prize at the Shenzhen Agent Builder Hackathon</strong></p><p>Helped design a three-stage interaction for directing an AI coding agent. Users select a plan, confirm execution, and review the result. I mapped each gesture to an action and a visible response. At each decision point, the interface shows the available gestures. After confirmation, it displays progress and the generated result.</p><p>Designed the camera preview, floating panels, and visual feedback for recognized gestures, and created the artwork for virtual props.</p><a class=\"toolbox-link\" href=\"files/handcue-classroom-picker.html\" target=\"_blank\" rel=\"noopener\">Try a generated example · Classroom name picker</a>",
+    },
+    {
+      id: "my-toolbox",
+      category: "web",
+      title: "【VibeCoding】My Toolbox",
+      desc: "I build AI tools for tasks I keep coming back to, from merging Tableau workbooks and thinking through personal decisions to making stickers from photos and creating academic slides in my style. The toolbox also includes the tool I use to create new skills.",
+      tags: ["Claude Code", "Personal Tools", "Python"],
+      detail: `<div class="toolbox-list">
+        ${toolboxEntry(
+          "/tableaumerger",
+          "Tableau Multi-Workbook Merger",
+          "Tableau Public has no cross-file chart merging. The key insight: <strong>.twbx files are just ZIP archives</strong> with XML inside. Specify which files to merge and what to name each chart — the skill generates a Python script that outputs a single .twbx workbook with a dashboard.",
+          "tableau-merger"
+        )}
+        ${toolboxEntry(
+          "/mkskill",
+          "Auto-generate Reusable Skills",
+          "When you have a repetitive workflow to package as a Claude Code skill — name it, choose project-level or global scope, and it auto-generates a properly-structured <code style=\"background:rgba(196,137,90,.1);padding:1px 5px;border-radius:3px;font-size:12px\">SKILL.md</code> file.",
+          "mk-skill"
+        )}
+        ${toolboxEntry(
+          "mySWOT",
+          "A strategy tool for personal decisions",
+          "For a decision like whether to pursue further study or start working, mySWOT first asks about deadlines, budget, and eligibility. It then draws on your experience and outside sources to explore your options. I moved those practical questions to the start after testing the interview in a simulated comparison.",
+          "mySWOT"
+        )}
+        ${toolboxEntry(
+          "photo-cutout-outline",
+          "Turn an object in a photo into a sticker",
+          "Take a photo of a book and a mug, then tap the mug to turn it into a black-outlined sticker with a transparent background. Even the gap inside the handle stays clear. I packaged the interaction as a reusable component for websites and WeChat Mini Programs.",
+          "photo-cutout-outline"
+        )}
+        ${toolboxEntry(
+          "lsyppt",
+          "Academic slides in my style",
+          "I use lsyppt together with ppt-master. lsyppt shapes the content in my style, with takeaway titles, diagrams that explain concepts and mechanisms, and quotations checked against the paper. ppt-master turns those design choices into editable PowerPoint slides."
+        )}
+      </div>`,
+    },
+    {
+      id: "nanfengchuang",
+      category: "research",
+      title: "Nanfengchuang “Research China” 2026",
+      subtitle: "“From a Vocational Rehabilitation Center to a Laundry Workplace: Autonomy in Supported Employment for People with Psychosocial or Intellectual Disabilities”",
+      desc: "Who decides which tasks someone tries, and what happens when they want to stop? Across four sites in Guangzhou, our team studied how people with psychosocial or intellectual disabilities can exercise autonomy at work. Our study placed in the national top 10 in Nanfengchuang’s 2026 “Research China” program.",
+      tags: ["Supported employment","Fieldwork","Qualitative coding"],
+      detail: nanfengchuangDetail("en"),
+    },
+    {
+      id: "milan",
+      category: "research",
+      title: "【Research】Milan Rental Premium Analysis",
+      desc: "Built an 87-neighborhood premium dataset from 22,948 Airbnb listings and 31 long-term rental records; delivered an interactive multilingual dashboard.",
+      tags: ["Data Analysis", "Visualization", "Python", "Claude Code"],
+      detail: `<p style="margin-bottom:16px">Milan hosts over 10 million visitors a year. For property owners, one question matters: <strong>is listing on Airbnb more profitable than a long-term lease?</strong> The answer depends entirely on the neighbourhood — and the gap can be as wide as 3×.</p><div style="margin-bottom:20px"><div style="font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--text-mid);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">Key Findings</div><ul style="list-style:none;display:flex;flex-direction:column;gap:8px"><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Short-term rental premiums range from <strong>+40% to +141%</strong>, with Duomo ranking first at 141.5%</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>High premiums appear in peripheral areas (S. Siro, Baggio) as well as central ones — low baseline rent is the mechanism, not tourism alone</li><li style="font-size:14px;color:var(--text-mid);padding-left:14px;position:relative"><span style="position:absolute;left:0;color:var(--accent-dark);font-weight:700">·</span>Long-term rent level explains only <strong>5%</strong> of premium variation (R² = 0.05) — the intuition that "expensive areas = better Airbnb" doesn't hold</li></ul></div><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"><a href="https://milanorental.netlify.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">View Dashboard →</a><a href="files/milan-final-report.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:rgba(196,137,90,.1);color:var(--accent-dark);border:1.5px solid rgba(196,137,90,.3);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">Full Report</a><a href="files/milan-final-slides.pdf" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:rgba(196,137,90,.1);color:var(--accent-dark);border:1.5px solid rgba(196,137,90,.3);font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">Slides</a></div><div style="font-family:var(--font-sans);font-size:12px;color:var(--text-light);line-height:1.65">Data: 22,948 Inside Airbnb listings · 31 Immobiliare.it rent zones · 87 Milan neighbourhoods. Tools: Python · Claude Code.</div>`,
+    },
+    {
+      id: "sna",
+      category: "research",
+      title: "【Research】Social Network Analysis — Post-M&A Integration Diagnosis",
+      desc: "Applied social network analysis to a directed network of 26 executives (102 links) to quantify bottlenecks and produce integration recommendations.",
+      tags: ["Social Network Analysis", "UCINET", "Consulting"],
+      detail: `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"><a href="https://organizatinetwork.netlify.app/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">View Project →</a></div>`,
+    },
+    {
+      id: "yacht",
+      category: "research",
+      title: "【Research】Global Superyacht Industry Research & Advisory",
+      desc: "Simulated private equity advisory project covering 9 core global superyacht companies; led KSF analysis and built a 40+ indicator industry data system using Claude Code.",
+      tags: ["Industry Research", "Consulting", "Claude Code"],
+      detail: `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px"><a href="files/yacht-final-slides.pptx" download style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">PPT ↓</a></div>`,
+    },
+    {
+      id: "wechat-claude-agent",
+      category: "content",
+      title: "【Content】Claude Course Recap: Key Things to Know About AI Agents",
+      desc: "A post-course recap from Bocconi's \"LLMs in Market Research\" class. Breaks down the real difference between AI agents and chatbots, how Claude Code's agent loop works, and three key concepts — CLAUDE.md, Context Window, and Plan Mode — using everyday analogies to make it accessible to a general audience.",
+      tags: ["Content", "WeChat", "Claude Code", "|", "AI Explainer"],
+      detail: `<p style="margin-bottom:16px">A learning recap written after Bocconi's "LLMs in Market Research" course. Starts with the fundamental difference between AI agents and chatbots, explains how Claude Code's agent loop works step by step, then breaks down CLAUDE.md, Context Window, and Plan Mode — the three concepts that keep Claude Code from "going crazy" — using relatable analogies throughout for a general audience.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a href="https://mp.weixin.qq.com/s/EQ4JT2q0t9YJ-8klIT6IEQ" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;background:var(--accent-dark);color:#fff;font-family:var(--font-sans);font-size:13px;font-weight:600;padding:9px 18px;border-radius:8px;text-decoration:none">Read on WeChat →</a></div>`,
+    },
+    {
+      id: "network",
+      category: "research",
+      title: "【Research】Multi-Head Attention Business Network Construction",
+      desc: "Used Claude Code to optimize Python pipelines extracting business text from 10,000+ annual reports for a multi-head attention network study.",
+      tags: ["Python", "Claude Code", "NLP"],
+      detail: "",
+    },
+  ],
+};
+
+
+// ─────────────────────────────────────────────────────────
+// 逻辑
+// ─────────────────────────────────────────────────────────
+let currentLang = "zh";
+let currentFilter = "all";
+
+function renderTags(tags) {
+  return tags.map(t => t === "|"
+    ? `<span style="flex-basis:100%;height:0;display:block"></span>`
+    : `<span class="tag">${t}</span>`
+  ).join("");
+}
+
+const rail = document.querySelector(".section-rail");
+const railLinks = Array.from(rail.querySelectorAll("a"));
+const railTargets = railLinks.map(link => document.getElementById(link.hash.slice(1)));
+let activeRailLink;
+let railJumpTimer;
+function positionRailMarker() {
+  if (!activeRailLink) return;
+  const link = activeRailLink;
+  rail.style.setProperty("--marker-y", (link.offsetTop + (link.offsetHeight - 20) / 2) + "px");
+}
+function selectRailLink(link) {
+  if (link === activeRailLink) return;
+  activeRailLink?.removeAttribute("aria-current");
+  link.setAttribute("aria-current", "location");
+  activeRailLink = link;
+  positionRailMarker();
+}
+function updateRail() {
+  const readingLine = Math.min(window.innerHeight * 0.36, 230);
+  const atEnd = Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+  let active = atEnd ? railLinks.at(-1) : railLinks[0];
+  if (!atEnd) {
+    railTargets.forEach((section, index) => {
+      if (section.getBoundingClientRect().top <= readingLine) active = railLinks[index];
+    });
+  }
+  selectRailLink(active);
+}
+// Keep the clicked destination selected while native scrolling passes other sections.
+function waitForRailJump() {
+  clearTimeout(railJumpTimer);
+  railJumpTimer = setTimeout(() => {
+    railJumpTimer = undefined;
+    updateRail();
+  }, 160);
+}
+rail.addEventListener("click", event => {
+  const link = event.target.closest("a");
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  selectRailLink(link);
+  waitForRailJump();
+});
+window.addEventListener("scroll", () => {
+  if (railJumpTimer !== undefined) waitForRailJump();
+  else updateRail();
+}, { passive: true });
+const railLayout = new ResizeObserver(positionRailMarker);
+[rail, ...railLinks].forEach(element => railLayout.observe(element));
+window.addEventListener("resize", updateRail);
+window.addEventListener("load", updateRail);
+updateRail();
+
+function renderNav(lang) {
+  const c = COPY[lang];
+  rail.setAttribute("aria-label", lang === "zh" ? "页内导航" : "On this page");
+  railLinks.forEach(link => {
+    if (link.dataset.copy) link.textContent = c[link.dataset.copy];
+  });
+  document.getElementById("nav-resume").textContent = c.navResume;
+  document.getElementById("nav-portfolio").textContent = c.navPortfolio;
+  document.getElementById("nav-booking").textContent = c.navBooking;
+}
+
+function renderHero(lang) {
+  const c = COPY[lang];
+  document.getElementById("hero-name").innerHTML = lang === "zh" ? "李思莹<em>Hana</em>" : "Siying Li<em>Hana</em>";
+  document.getElementById("hero-tagline").textContent = c.heroTagline;
+  document.querySelectorAll(".gallery-photo").forEach((photo, i) => {
+    const caption = c.galleryCaptions[i];
+    photo.setAttribute("aria-label", caption);
+    if (photo.getAttribute("aria-expanded") === "true") {
+      document.getElementById("hero-caption").textContent = caption;
+    }
+  });
+  document.getElementById("hero-bio").replaceChildren(...c.heroBio.map(text => {
+    const paragraph = document.createElement("p");
+    paragraph.className = "hero-bio";
+    paragraph.textContent = text;
+    return paragraph;
+  }));
+  document.getElementById("card-resume-title").textContent = c.heroCardResume;
+  document.getElementById("card-resume-desc").textContent = c.heroCardResumeDesc;
+  document.getElementById("card-portfolio-title").textContent = c.heroCardPortfolio;
+  document.getElementById("card-portfolio-desc").textContent = c.heroCardPortfolioDesc;
+  document.getElementById("card-booking-title").textContent = c.heroCardBooking;
+  document.getElementById("card-booking-desc").textContent = c.heroCardBookingDesc;
+}
+
+function initHeroGallery() {
+  const gallery = document.querySelector(".hero-gallery");
+  const caption = document.getElementById("hero-caption");
+  let active = null;
+
+  function show(photo) {
+    if (active) active.setAttribute("aria-expanded", "false");
+    active = photo;
+    caption.hidden = !photo;
+    if (!photo) return;
+    photo.setAttribute("aria-expanded", "true");
+    caption.textContent = photo.getAttribute("aria-label");
+  }
+
+  gallery.querySelectorAll(".gallery-photo").forEach(photo => {
+    photo.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse") show(photo);
+    });
+    photo.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse" && active === photo) show(null);
+    });
+    photo.addEventListener("click", event => {
+      if (event.pointerType === "mouse") show(photo);
+      else show(active === photo ? null : photo);
+    });
+    photo.addEventListener("focus", () => {
+      if (photo.matches(":focus-visible")) show(photo);
+    });
+    photo.addEventListener("blur", () => {
+      if (active === photo) show(null);
+    });
+  });
+  document.addEventListener("pointerdown", event => {
+    if (active && !event.target.closest(".gallery-photo")) show(null);
+  });
+  document.addEventListener("keydown", event => {
+    if (active && event.key === "Escape") show(null);
+  });
+}
+
+function renderResume(lang) {
+  const c = COPY[lang];
+  document.getElementById("resume-title").textContent = c.resumeTitle;
+  document.getElementById("resume-edu-label").textContent = c.resumeEduTitle;
+  document.getElementById("resume-exp-label").textContent = c.resumeExpTitle;
+  document.getElementById("resume-skill-label").textContent = c.resumeSkillTitle;
+
+  document.getElementById("resume-edu").innerHTML = c.education.map(e => `
+    <div class="timeline-item fade-up">
+      <div class="timeline-head">
+        <span class="timeline-name">${e.school}</span>
+        <span class="timeline-period">${e.period}</span>
+      </div>
+      <div class="timeline-sub">${e.degree}</div>
+      ${e.bullets && e.bullets.length ? `<ul class="timeline-bullets">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>` : e.desc ? `<div class="timeline-desc">${e.desc}</div>` : ""}
+    </div>`).join("");
+
+  // 项目名为大标题，身份角色为小字；有 portfolioId 或 photoGallery 的标题可点击
+  const expEl = document.getElementById("resume-exp");
+  expEl.innerHTML = c.experience.map((e, idx) => {
+    const hasPortfolio = !!e.portfolioId;
+    const hasPhotos = !!(e.photoGallery && e.photoGallery.photos);
+    const badge = hasPhotos
+      ? `<span class="link-badge">${c.badgePhotos}</span>`
+      : hasPortfolio ? `<span class="link-badge">${c.badgePortfolio}</span>` : "";
+    const nameHtml = (hasPortfolio || hasPhotos)
+      ? `<button class="timeline-name has-link${hasPhotos ? " has-photo" : ""}" data-exp-idx="${idx}">${e.project}${badge}</button>`
+      : `<span class="timeline-name">${e.project}</span>`;
+    return `
+    <div class="timeline-item fade-up">
+      <div class="timeline-head">
+        ${nameHtml}
+        <span class="timeline-period">${e.period}</span>
+      </div>
+      <div class="timeline-sub">${e.role}</div>
+      <ul class="timeline-bullets">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+    </div>`;
+  }).join("");
+
+  expEl.querySelectorAll(".timeline-name.has-link[data-exp-idx]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const e = c.experience[+btn.dataset.expIdx];
+      if (e.photoGallery) openPhotoGallery(e.photoGallery, e.project);
+      else if (e.portfolioId) scrollToPortfolioCard(e.portfolioId);
+    });
+  });
+
+  document.getElementById("resume-skills").innerHTML = c.skills.map(sg => `
+    <div class="fade-up">
+      <div class="skill-group-label">${sg.group}</div>
+      <div class="tags">${renderTags(sg.items)}</div>
+    </div>`).join("");
+}
+
+function renderFilteredCards(lang, filter) {
+  const all = PROJECTS[lang];
+  const filtered = filter === "all" ? all : all.filter(p => p.category === filter);
+  document.getElementById("portfolio-grid").innerHTML = filtered.map(p => {
+    const originalIndex = all.indexOf(p);
+    return `<div class="project-card fade-up" data-index="${originalIndex}" data-portfolio-id="${p.id || ''}">
+      <div class="project-card-title">${p.title}</div>
+      ${p.subtitle ? `<div class="project-card-subtitle">${p.subtitle}</div>` : ""}
+      <div class="project-card-desc">${p.desc}</div>
+      <div class="project-card-footer">
+        <div class="tags">${renderTags(p.tags)}</div>
+        <span class="project-card-cta">${lang === "zh" ? "查看详情" : "View project"} →</span>
+      </div>
+    </div>`;
+  }).join("");
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".project-card.fade-up").forEach(card => {
+    card.addEventListener("click", () => openModal(parseInt(card.dataset.index), currentLang));
+    obs.observe(card);
+  });
+}
+
+function renderPortfolio(lang) {
+  const c = COPY[lang];
+  document.getElementById("portfolio-title").textContent = c.portfolioTitle;
+  document.getElementById("portfolio-hint").textContent = c.portfolioHint;
+  document.getElementById("filter-all").textContent = c.portfolioFilterAll;
+  document.getElementById("filter-web").textContent = c.portfolioFilterWeb;
+  document.getElementById("filter-research").textContent = c.portfolioFilterResearch;
+  document.getElementById("filter-content").textContent = c.portfolioFilterContent;
+
+  // 切换语言时重置为全部
+  currentFilter = "all";
+  document.querySelectorAll(".filter-btn").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.filter === "all");
+    btn.onclick = () => {
+      currentFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderFilteredCards(currentLang, currentFilter);
+    };
+  });
+
+  renderFilteredCards(lang, "all");
+}
+
+function renderFooter(lang) {
+  const c = COPY[lang];
+  document.getElementById("footer-email").textContent = c.footerEmail;
+  document.getElementById("footer-wechat").textContent = c.footerWechat;
+  document.getElementById("footer-copy").textContent = c.footerCopy;
+}
+
+// ── 照片画廊弹窗 ──
+function openPhotoGallery(gallery, title) {
+  modalBox.classList.remove("project-scroll");
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-tags").innerHTML = "";
+  document.getElementById("modal-content").innerHTML = `
+    <div class="photo-grid">
+      ${gallery.photos.map((src, i) => `
+        <div>
+          <div class="photo-grid-item">
+            <img src="${src}" alt="${gallery.captions?.[i] || ''}" loading="lazy" />
+          </div>
+          ${gallery.captions?.[i] ? `<div class="photo-grid-caption">${gallery.captions[i]}</div>` : ""}
+        </div>`).join("")}
+    </div>`;
+  document.getElementById("modal-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+// ── 跳转到作品集并高亮对应卡片 ──
+function scrollToPortfolioCard(portfolioId) {
+  const project = PROJECTS[currentLang].find(p => p.id === portfolioId);
+  if (!project) return;
+  if (currentFilter !== "all" && currentFilter !== project.category) {
+    document.querySelector(`.filter-btn[data-filter="${project.category}"]`).click();
+  }
+  document.getElementById("portfolio").scrollIntoView({ behavior: "smooth" });
+  setTimeout(() => {
+    const card = document.querySelector(`[data-portfolio-id="${portfolioId}"]`);
+    if (!card) return;
+    card.classList.add("highlight");
+    card.addEventListener("animationend", () => card.classList.remove("highlight"), { once: true });
+    setTimeout(() => openModal(
+      PROJECTS[currentLang].findIndex(p => p.id === portfolioId),
+      currentLang
+    ), 400);
+  }, 700);
+}
+
+// ── 项目弹窗 ──
+const modalBox = document.querySelector(".modal-box");
+let scrollIdleTimer;
+let lastProjectScrollTop = 0;
+let projectFocusReturn = null;
+
+modalBox.addEventListener("scroll", () => {
+  if (!modalBox.classList.contains("project-scroll") ||
+      !modalBox.parentElement.classList.contains("open") ||
+      modalBox.scrollTop === lastProjectScrollTop) return;
+  lastProjectScrollTop = modalBox.scrollTop;
+  modalBox.classList.add("is-scrolling");
+  clearTimeout(scrollIdleTimer);
+  scrollIdleTimer = setTimeout(() => modalBox.classList.remove("is-scrolling"), 650);
+}, { passive: true });
+
+function openModal(index, lang) {
+  const p = PROJECTS[lang][index];
+  const c = COPY[lang];
+  document.getElementById("modal-title").textContent = p.title;
+  document.getElementById("modal-tags").innerHTML = renderTags(p.tags);
+  document.getElementById("modal-content").innerHTML = p.detail
+    ? `<div class="modal-body">${p.detail}</div>`
+    : `<div class="modal-coming-soon"><span class="cs-icon">🌱</span>${c.modalComingSoon}</div>`;
+  projectFocusReturn = document.activeElement;
+  modalBox.classList.add("project-scroll");
+  modalBox.scrollTop = 0;
+  lastProjectScrollTop = 0;
+  document.getElementById("modal-overlay").classList.add("open");
+  document.body.style.overflow = "hidden";
+  modalBox.focus({ preventScroll: true });
+}
+
+function closeModal() {
+  document.getElementById("modal-overlay").classList.remove("open");
+  document.body.style.overflow = "";
+  clearTimeout(scrollIdleTimer);
+  modalBox.classList.remove("is-scrolling");
+  projectFocusReturn?.focus({ preventScroll: true });
+  projectFocusReturn = null;
+}
+
+// ── 动效 ──
+function observeFadeUp() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll(".fade-up").forEach(el => { el.classList.remove("visible"); obs.observe(el); });
+}
+
+// ── 语言切换 ──
+function switchLang(lang) {
+  currentLang = lang;
+  document.getElementById("lang-toggle").textContent = lang === "zh" ? "EN" : "ZH";
+  renderNav(lang); renderHero(lang); renderResume(lang); renderPortfolio(lang);
+  renderFooter(lang); renderBookingCopy(lang);
+  observeFadeUp();
+}
+
+// ── 初始化 ──
+document.addEventListener("DOMContentLoaded", async () => {
+  initHeroGallery();
+  renderNav(currentLang); renderHero(currentLang); renderResume(currentLang);
+  renderPortfolio(currentLang); renderFooter(currentLang); renderBookingCopy(currentLang);
+  observeFadeUp();
+
+  document.getElementById("lang-toggle").addEventListener("click", () => switchLang(currentLang === "zh" ? "en" : "zh"));
+
+  // 弹窗关闭
+  document.getElementById("modal-close").addEventListener("click", closeModal);
+  document.getElementById("modal-overlay").addEventListener("click", e => { if (e.target === e.currentTarget) closeModal(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+  // 移动端汉堡菜单
+  const hamburger = document.getElementById("hamburger");
+  const navLinks = document.getElementById("nav-links");
+  hamburger.addEventListener("click", () => navLinks.classList.toggle("open"));
+  navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+  requestAnimationFrame(() => document.body.classList.add("loaded"));
+
+  // ── Booking 模块初始化 ──
+  initBooking();
+});
+
+// ══════════════════════════════════════════════
+//  BOOKING MODULE
+// ══════════════════════════════════════════════
+let _bookingLang = "zh";
+let _weekOffset  = 0;
+let _selectedDate = null, _selectedTime = null;
+let _visitorTz = "Asia/Shanghai";
+let _selectedDuration = 60;
+let _isCustomDuration = false;
+let _gridAbortCtrl  = null;
+let _nowLineInterval = null;
+const _busyCache = {};
+const _busyCacheTimes = {};
+let _bookingSubmitting = false;
+function dateInZone(ms, tz) {
+  const parts = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year:"numeric", month:"2-digit", day:"2-digit" }).formatToParts(new Date(ms));
+  const get = type => parts.find(p => p.type === type).value;
+  return `${get("year")}-${get("month")}-${get("day")}`;
+}
+function hanaToday() { return dateInZone(Date.now(), getHanaTz(toDateStr(new Date()))); }
+function validBookingSlot(ds, ms, duration, busy) {
+  const today = hanaToday();
+  return Number.isInteger(duration) && duration > 0 &&
+    ds >= today && ds < addDaysToStr(today, DAYS_AHEAD) && !BLOCKED_DAYS[ds] &&
+    ms >= Date.now() + 3 * 3600000 &&
+    ms >= localToUtcMs(ds, HANA_AVAIL.startH, 0, getHanaTz(ds)) &&
+    canStartAtMs(ms, duration, busy, localToUtcMs(ds, HANA_AVAIL.endH, 0, getHanaTz(ds)));
+}
+function bookingTimeLabel(ms, tz) {
+  return new Date(ms).toLocaleString(_bookingLang === "zh" ? "zh-CN" : "en-GB", {
+    timeZone: tz, year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", hourCycle:"h23"
+  }) + ` (${tz})`;
+}
+function resetBookingFeedback() {
+  document.getElementById("booking-success").style.display = "none";
+  document.getElementById("err-submit").style.display = "none";
+}
+let _currentBusyIntervals = [];
+
+function renderBookingCopy(lang) {
+  _bookingLang = lang;
+  const c = COPY[lang];
+  const el = id => document.getElementById(id);
+  el("booking-section-title").textContent = c.bookingSectionTitle;
+  el("booking-intro").textContent = c.bookingIntro;
+  el("bdm-tz-label").textContent = c.bookingTzLabel;
+  el("bdm-duration-label").textContent = c.bookingDurationLabel;
+  el("bdm-lead-notice").textContent = c.bookingLeadTimeNote;
+  el("bdm-custom-btn").textContent = c.bookingDurationCustom;
+  el("booking-contact-note").textContent = c.bookingContactNote;
+  el("b-email-label").textContent = c.bookingEmailLabel;
+  el("b-wechat-label").textContent = c.bookingWechatLabel;
+  el("b-name-label").textContent = c.bookingNameLabel;
+  el("b-extra-label").textContent = c.bookingExtraLabel;
+  el("b-topic-label").textContent = c.bookingTopicLabel;
+  el("b-submit").textContent = c.bookingSubmit;
+  el("b-email").placeholder = lang === "zh" ? "选填" : "optional";
+  el("b-wechat").placeholder = lang === "zh" ? "选填" : "optional";
+  el("b-name").placeholder = lang === "zh" ? "必填" : "required";
+  el("b-topic").placeholder = lang === "zh" ? "大概描述一下想聊的内容～" : "Describe what you'd like to chat about~";
+  el("b-extra").placeholder = lang === "zh" ? "例：女 / 22 / 产品实习生" : "e.g. Female / 22 / Product intern";
+  populateTzSelect();
+  if (_selectedDate && _selectedTime !== null) updateSelectedSummary();
+  if (document.getElementById("bw-grid-body")) renderWeekGrid();
+}
+
+function initBooking() {
+  try {
+    const detected = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (COMMON_TIMEZONES.some(t => t.value === detected)) _visitorTz = detected;
+  } catch(e) {}
+
+  populateTzSelect();
+  document.getElementById("bdm-tz-select").value = _visitorTz;
+  document.getElementById("bdm-tz-select").addEventListener("change", () => {
+    _visitorTz = document.getElementById("bdm-tz-select").value;
+    renderWeekGrid();
+  });
+
+  document.querySelectorAll(".bdm-dur-btn:not(#bdm-custom-btn)").forEach(btn => {
+    btn.addEventListener("click", () => {
+      _selectedDuration = parseInt(btn.dataset.min);
+      _isCustomDuration = false;
+      renderDurationBtns();
+      _selectedTime = null; _selectedDate = null;
+      document.getElementById("booking-form-wrap").style.display = "none";
+      renderWeekGrid();
+    });
+  });
+
+  document.getElementById("bdm-custom-btn").addEventListener("click", () => {
+    _isCustomDuration = true;
+    renderDurationBtns();
+    const input = document.getElementById("bdm-custom-input");
+    if (!input.value || Number(input.value) < 1) input.value = Number.isInteger(_selectedDuration) ? _selectedDuration : 60;
+    input.dispatchEvent(new Event("input"));
+    input.focus(); input.select();
+  });
+
+  document.getElementById("bdm-custom-input").addEventListener("input", () => {
+    const val = Number(document.getElementById("bdm-custom-input").value);
+    if (Number.isInteger(val) && val >= 1 && val <= (HANA_AVAIL.endH - HANA_AVAIL.startH) * 60) {
+      _selectedDuration = val;
+      _selectedTime = null; _selectedDate = null;
+      document.getElementById("booking-form-wrap").style.display = "none";
+      renderWeekGrid();
+    } else {
+      _selectedDuration = NaN;
+      _selectedTime = null; _selectedDate = null;
+      document.getElementById("booking-form-wrap").style.display = "none";
+      document.querySelectorAll(".bw-selected").forEach(el => el.remove());
+      showDurationWarning();
+    }
+  });
+
+  document.getElementById("booking-form").addEventListener("submit", onBookingSubmit);
+  renderWeekGrid();
+}
+
+function populateTzSelect() {
+  const sel = document.getElementById("bdm-tz-select");
+  const cur = sel.value || _visitorTz;
+  sel.innerHTML = COMMON_TIMEZONES.map(tz =>
+    `<option value="${tz.value}">${_bookingLang === "zh" ? tz.zh : tz.en}</option>`
+  ).join("");
+  sel.value = cur;
+}
+
+// ── Helper: add N days to a "YYYY-MM-DD" string ──
+function addDaysToStr(dateStr, n) {
+  const d = new Date(dateStr + "T12:00:00");
+  d.setDate(d.getDate() + n);
+  return toDateStr(d);
+}
+
+// ── Fetch busy intervals covering all months in the given date list ──
+async function fetchBusyForWeek(dates, force = false) {
+  const monthKeys = new Set();
+  dates.forEach(ds => {
+    monthKeys.add(`${parseInt(ds.slice(0,4))}:${parseInt(ds.slice(5,7))-1}`);
+  });
+  const results = await Promise.all([...monthKeys].map(key => {
+    const [y, m] = key.split(":").map(Number);
+    return fetchFreeBusy(y, m, force);
+  }));
+  return results.flat();
+}
+
+async function fetchFreeBusy(year, month, force = false) {
+  const cacheKey = `${year}-${String(month+1).padStart(2,"0")}`;
+  if (!force && _busyCache[cacheKey] && Date.now() - _busyCacheTimes[cacheKey] < 60000) return _busyCache[cacheKey];
+
+  const timeMin = new Date(Date.UTC(year, month, 1) - 86400000).toISOString();
+  const timeMax = new Date(Date.UTC(year, month + 1, 1) + 86400000).toISOString();
+
+  if (!GOOGLE_CALENDAR_ID || !GOOGLE_API_KEY || GOOGLE_CALENDAR_ID === "YOUR_CALENDAR_ID" || GOOGLE_API_KEY === "YOUR_GOOGLE_API_KEY") {
+    throw new Error("Calendar is not configured");
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const res = await fetch(
+      `https://www.googleapis.com/calendar/v3/freeBusy?key=${GOOGLE_API_KEY}`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: controller.signal,
+        body: JSON.stringify({ timeMin, timeMax, items: [{ id: GOOGLE_CALENDAR_ID }] }),
+      }
+    );
+    if (!res.ok) throw new Error("Calendar request failed");
+    const data = await res.json();
+    const calendar = data.calendars?.[GOOGLE_CALENDAR_ID];
+    if (data.error || !calendar || calendar.errors?.length || !Array.isArray(calendar.busy)) {
+      throw new Error("Calendar availability is unavailable");
+    }
+    if (calendar.busy.some(item => !Number.isFinite(Date.parse(item.start)) || !Number.isFinite(Date.parse(item.end)) || Date.parse(item.end) <= Date.parse(item.start))) {
+      throw new Error("Invalid calendar intervals");
+    }
+    _busyCacheTimes[cacheKey] = Date.now();
+    _busyCache[cacheKey] = calendar.busy;
+    return calendar.busy;
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+// ── Hana 所在时区（按日期动态切换）──
+function getHanaTz(dateStr) {
+  return dateStr < "2026-06-03" ? "Europe/Rome" : "Asia/Shanghai";
+}
+
+// ── 将指定时区的 H:M 转换为 UTC 毫秒 ──
+function localToUtcMs(dateStr, h, m, tz) {
+  // 通过 noon UTC 在目标时区的表示来推算 offset
+  const noonUtcDate = new Date(`${dateStr}T12:00:00Z`);
+  const noonLocal = noonUtcDate.toLocaleString("en-CA", {
+    timeZone: tz, hourCycle: "h23", hour: "2-digit", minute: "2-digit"
+  }); // e.g. "14:00" for UTC+2
+  const [lh, lm] = noonLocal.split(":").map(Number);
+  const offsetMs = (lh * 60 + lm - 12 * 60) * 60000;
+  const naiveMs = Date.parse(`${dateStr}T${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:00Z`);
+  return naiveMs - offsetMs;
+}
+
+// ── UTC 毫秒维度的 busy 判断 ──
+function is15MinBusyMs(utcMs, busyIntervals) {
+  const e = utcMs + 15 * 60000;
+  return busyIntervals.some(b => utcMs < new Date(b.end).getTime() && e > new Date(b.start).getTime());
+}
+
+function canStartAtMs(utcMs, durationMin, busyIntervals, hanaEndMs) {
+  const e = utcMs + durationMin * 60000;
+  if (!Number.isInteger(durationMin) || durationMin < 1 || !Number.isFinite(utcMs) || e > hanaEndMs) return false;
+  return !busyIntervals.some(b => utcMs < new Date(b.end).getTime() && e > new Date(b.start).getTime());
+}
+
+function getMaxDurationForDay(dateStr, busyIntervals) {
+  const hanaTz = getHanaTz(dateStr);
+  const hanaStartMs = localToUtcMs(dateStr, HANA_AVAIL.startH, 0, hanaTz);
+  const hanaEndMs   = localToUtcMs(dateStr, HANA_AVAIL.endH,   0, hanaTz);
+  let maxMin = 0;
+  for (let t = hanaStartMs; t < hanaEndMs; t += 15 * 60000) {
+    if (t < Date.now() + 3 * 3600000) continue;
+    let earliest = hanaEndMs;
+    for (const b of busyIntervals) {
+      const bs = new Date(b.start).getTime();
+      const be = new Date(b.end).getTime();
+      if (be <= t) continue;
+      if (bs <= t) { earliest = t; break; }
+      if (bs < earliest) earliest = bs;
+    }
+    const avail = Math.floor((earliest - t) / 60000);
+    if (avail > maxMin) maxMin = avail;
+  }
+  return maxMin;
+}
+
+// ── Update date range label ──
+function updateWeekNav(dates) {
+  const s = new Date(dates[0] + "T12:00:00");
+  const e = new Date(dates[dates.length - 1] + "T12:00:00");
+  let label;
+  if (_bookingLang === "zh") {
+    label = s.getMonth() === e.getMonth()
+      ? `${s.getFullYear()}年${s.getMonth()+1}月${s.getDate()}–${e.getDate()}日`
+      : `${s.getMonth()+1}月${s.getDate()}日 – ${e.getMonth()+1}月${e.getDate()}日`;
+  } else {
+    const fmt = d => d.toLocaleDateString("en-US", { month:"short", day:"numeric" });
+    label = `${fmt(s)} – ${fmt(e)}, ${e.getFullYear()}`;
+  }
+  const lbl = document.getElementById("bw-week-label");
+  if (lbl) lbl.textContent = label + " · Hana (" + getHanaTz(dates[0]) + ")";
+}
+
+// ── Build week grid DOM from pre-fetched busy intervals ──
+function buildWeekGrid(dates, todayStr, maxDateStr, busyIntervals, signal) {
+  const header = document.getElementById("bw-grid-header");
+  const body   = document.getElementById("bw-grid-body");
+  const taEl   = document.getElementById("bw-time-axis");
+  const CELL_H   = 10;
+  const NUM_CELLS = (HANA_AVAIL.endH - HANA_AVAIL.startH) * 4;
+
+  // 7 days fill the initial viewport; remaining 7 accessible via horizontal scroll
+  const outer = document.querySelector(".bw-grid-outer");
+  const outerW = outer ? outer.clientWidth : 700;
+  const colWidth = Math.max(60, Math.floor((outerW - 44) / 7));
+
+  // ── Time axis: labels in visitor's timezone ──
+  let taHtml = "";
+  const refDate = dates.find(d => d >= todayStr) || dates[0];
+  const hanaTzRef = getHanaTz(refDate);
+  for (let h = HANA_AVAIL.startH; h < HANA_AVAIL.endH; h++) {
+    for (let m = 0; m < 60; m += 15) {
+      let labelHtml = "";
+      if (m === 0 && h % 2 === 0) {
+        const utcMs = localToUtcMs(refDate, h, m, hanaTzRef);
+        const visTime = new Date(utcMs).toLocaleTimeString("en-US", {
+          timeZone: _visitorTz, hourCycle: "h23", hour: "2-digit", minute: "2-digit"
+        });
+        labelHtml = `<span>${visTime}</span>`;
+      }
+      taHtml += `<div class="bw-ta-row${m===0?" hour-mark":""}">${labelHtml}</div>`;
+    }
+  }
+  taEl.innerHTML = taHtml;
+
+  // ── Header ──
+  const wdZh = ["日","一","二","三","四","五","六"];
+  const wdEn = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  let hdrHtml = `<div class="bw-corner"></div>`;
+  dates.forEach(ds => {
+    const d  = new Date(ds + "T12:00:00");
+    const wd = _bookingLang === "zh" ? `Hana 周${wdZh[d.getDay()]}` : `Hana ${wdEn[d.getDay()]}`;
+    const start = localToUtcMs(ds, HANA_AVAIL.startH, 0, getHanaTz(ds));
+    const end = localToUtcMs(ds, HANA_AVAIL.endH, 0, getHanaTz(ds));
+    const first = dateInZone(start, _visitorTz).slice(5);
+    const last = dateInZone(end, _visitorTz).slice(5);
+    const num = first === last ? first : `${first} / ${last}`;
+    const past = ds < todayStr || ds > maxDateStr;
+    const isToday   = ds === todayStr;
+    const isBlocked = !!BLOCKED_DAYS[ds] && !past;
+    let cls = "bw-day-hdr" + (past ? " past" : isToday ? " today" : "") + (isBlocked ? " blocked" : "");
+    hdrHtml += `<div class="${cls}" style="flex:none;min-width:${colWidth}px;width:${colWidth}px" data-date="${ds}"><div class="bw-day-name">${wd}</div><div class="bw-day-num">${num}</div></div>`;
+  });
+  header.innerHTML = hdrHtml;
+
+  // ── Remove old day columns ──
+  body.querySelectorAll(".bw-day-col").forEach(el => el.remove());
+
+  dates.forEach(ds => {
+    const past      = ds < todayStr || ds > maxDateStr;
+    const isBlocked = !!BLOCKED_DAYS[ds] && !past;
+
+    const col  = document.createElement("div");
+    col.className = "bw-day-col"; col.dataset.date = ds;
+    col.style.flex = "none"; col.style.minWidth = colWidth + "px"; col.style.width = colWidth + "px";
+    const wrap = document.createElement("div");
+    wrap.className = "bw-cells-wrap";
+
+    // Preview overlay (hidden)
+    const preview = document.createElement("div");
+    preview.className = "bw-preview";
+    wrap.appendChild(preview);
+
+    if (past) {
+      for (let i = 0; i < NUM_CELLS; i++) {
+        const c = document.createElement("div");
+        c.className = "bw-cell past-col" + (i%4===0?" hour-mark":"");
+        wrap.appendChild(c);
+      }
+    } else if (isBlocked) {
+      for (let i = 0; i < NUM_CELLS; i++) {
+        const c = document.createElement("div");
+        c.className = "bw-cell" + (i%4===0?" hour-mark":"");
+        wrap.appendChild(c);
+      }
+      const blocker = document.createElement("div");
+      blocker.className = "bw-blocked-col";
+      const blockerText = BLOCKED_DAYS[ds][_bookingLang] || BLOCKED_DAYS[ds].zh;
+      blocker.title = blockerText;
+      const blockerLabel = document.createElement("span");
+      blockerLabel.textContent = blockerText;
+      blockerLabel.style.fontSize = Math.round(colWidth / 4) + "px";
+      blocker.appendChild(blockerLabel);
+      wrap.appendChild(blocker);
+    } else {
+      const hanaTz      = getHanaTz(ds);
+      const hanaStartMs = localToUtcMs(ds, HANA_AVAIL.startH, 0, hanaTz);
+      const hanaEndMs   = localToUtcMs(ds, HANA_AVAIL.endH,   0, hanaTz);
+      const cutoffMs    = Date.now() + 3 * 3600000;
+
+      const slots = [];
+      for (let t = hanaStartMs; t < hanaEndMs; t += 15*60000) {
+        const isBusy    = is15MinBusyMs(t, busyIntervals);
+        const clickable = !isBusy && canStartAtMs(t, _selectedDuration, busyIntervals, hanaEndMs) && t >= cutoffMs;
+        slots.push({ utcMs: t, isBusy, clickable });
+      }
+      slots.forEach((s, i) => {
+        if (!s.isBusy) return;
+        s.busyFirst = i===0 || !slots[i-1].isBusy;
+        s.busyLast  = i===slots.length-1 || !slots[i+1].isBusy;
+        s.busySolo  = s.busyFirst && s.busyLast;
+      });
+
+      const selStartMs = _selectedDate===ds && typeof _selectedTime==="number" ? _selectedTime : -1;
+
+      slots.forEach((s, i) => {
+        const c = document.createElement("div");
+        let cls = "bw-cell" + (i%4===0?" hour-mark":"");
+        if (s.isBusy) {
+          cls += " busy";
+          if (s.busySolo)       cls += " busy-solo";
+          else if (s.busyFirst) cls += " busy-first";
+          else if (s.busyLast)  cls += " busy-last";
+        } else if (s.clickable) { cls += " available"; }
+        c.className = cls; c.dataset.utcms = String(s.utcMs);
+        wrap.appendChild(c);
+      });
+
+      // Selected block overlay
+      if (selStartMs >= 0) {
+        const topIdx   = Math.round((selStartMs - hanaStartMs) / (15*60000));
+        const numCells = _selectedDuration / 15;
+        const selDiv   = document.createElement("div");
+        selDiv.className = "bw-selected";
+        selDiv.style.top    = (topIdx * CELL_H) + "px";
+        selDiv.style.height = (numCells * CELL_H) + "px";
+        const vs = new Date(_selectedTime).toLocaleTimeString("en-US",{timeZone:_visitorTz,hour:"2-digit",minute:"2-digit",hour12:false,hourCycle:"h23"});
+        const ve = new Date(_selectedTime+_selectedDuration*60000).toLocaleTimeString("en-US",{timeZone:_visitorTz,hour:"2-digit",minute:"2-digit",hour12:false,hourCycle:"h23"});
+        selDiv.innerHTML = `<div class="bw-selected-label">${vs}–${ve}</div>`;
+        wrap.appendChild(selDiv);
+        if (!signal.aborted) setupDragOnSelDiv(selDiv, wrap);
+      }
+
+      if (!signal.aborted) setupColEvents(wrap, ds, hanaStartMs, hanaEndMs, busyIntervals, preview, signal);
+    }
+
+    col.appendChild(wrap);
+    body.appendChild(col);
+  });
+}
+
+// ── Per-column hover + click events ──
+function setupColEvents(wrap, dateStr, hanaStartMs, hanaEndMs, busyIntervals, preview, signal) {
+  const CELL_H    = 10;
+  const NUM_CELLS = (HANA_AVAIL.endH - HANA_AVAIL.startH) * 4;
+
+  function getCellAt(y) {
+    const idx = Math.floor(y / CELL_H);
+    if (idx < 0 || idx >= NUM_CELLS) return null;
+    return wrap.querySelectorAll(".bw-cell")[idx] || null;
+  }
+
+  wrap.addEventListener("mousemove", (e) => {
+    const rect = wrap.getBoundingClientRect();
+    const y = e.clientY - rect.top;
+    if (!getCellAt(y)) { preview.style.display="none"; return; }
+    // Always show full-duration preview wherever the mouse is
+    const topIdx = Math.max(0, Math.min(Math.floor(y / CELL_H), NUM_CELLS - 1));
+    preview.style.top     = (topIdx * CELL_H) + "px";
+    preview.style.height  = (_selectedDuration/15 * CELL_H) + "px";
+    preview.style.display = "block";
+  }, { signal });
+
+  wrap.addEventListener("mouseleave", () => { preview.style.display="none"; }, { signal });
+
+  wrap.addEventListener("click", (e) => {
+    const rect = wrap.getBoundingClientRect();
+    if (_bookingSubmitting) return;
+    const cell = getCellAt(e.clientY - rect.top);
+    if (!cell || cell.classList.contains("busy")) return;
+    const cellMs = parseInt(cell.dataset.utcms);
+    if (cellMs < Date.now() + 3*3600000) { shakeLeadNotice(); return; }
+    if (!validBookingSlot(dateStr, cellMs, _selectedDuration, busyIntervals)) { showDurationWarning(); return; }
+
+    resetBookingFeedback();
+    _selectedDate = dateStr; _selectedTime = cellMs;
+    document.querySelectorAll(".bw-selected").forEach(el => el.remove());
+
+    const topIdx = Math.round((cellMs - hanaStartMs) / (15*60000));
+    const selDiv = document.createElement("div");
+    selDiv.className = "bw-selected";
+    selDiv.style.top    = (topIdx * CELL_H) + "px";
+    selDiv.style.height = (_selectedDuration/15 * CELL_H) + "px";
+    const vs = new Date(cellMs).toLocaleTimeString("en-US",{timeZone:_visitorTz,hour:"2-digit",minute:"2-digit",hour12:false,hourCycle:"h23"});
+    const ve = new Date(cellMs+_selectedDuration*60000).toLocaleTimeString("en-US",{timeZone:_visitorTz,hour:"2-digit",minute:"2-digit",hour12:false,hourCycle:"h23"});
+    selDiv.innerHTML = `<div class="bw-selected-label">${vs}–${ve}</div>`;
+    wrap.appendChild(selDiv);
+    setupDragOnSelDiv(selDiv, wrap);
+
+    preview.style.display = "none";
+    updateSelectedSummary();
+    document.getElementById("booking-form-wrap").style.display = "";
+    clearFieldErrors();
+    document.getElementById("booking-form-wrap").scrollIntoView({ behavior:"smooth", block:"nearest" });
+  }, { signal });
+}
+
+// ── Now-line: spans all date columns; time label in sticky time-axis ──
+function renderNowLine(dates, todayStr) {
+  document.querySelectorAll(".bw-now-line").forEach(el => el.remove());
+  document.querySelectorAll(".bw-now-label").forEach(el => el.remove());
+  if (!dates.includes(todayStr)) return;
+  const hanaTz      = getHanaTz(todayStr);
+  const hanaStartMs = localToUtcMs(todayStr, HANA_AVAIL.startH, 0, hanaTz);
+  const hanaEndMs   = localToUtcMs(todayStr, HANA_AVAIL.endH,   0, hanaTz);
+  const nowMs = Date.now();
+  if (nowMs < hanaStartMs || nowMs >= hanaEndMs) return;
+  const CELL_H    = 10;
+  const NUM_CELLS = (HANA_AVAIL.endH - HANA_AVAIL.startH) * 4;
+  const y = ((nowMs - hanaStartMs) / (hanaEndMs - hanaStartMs)) * (NUM_CELLS * CELL_H);
+
+  // Line: use scrollWidth so it spans all columns regardless of flex overflow
+  const body = document.getElementById("bw-grid-body");
+  if (!body) return;
+  const line = document.createElement("div");
+  line.className = "bw-now-line";
+  line.style.top   = y + "px";
+  line.style.width = Math.max(0, body.scrollWidth - 44) + "px";
+  body.appendChild(line);
+
+  // Time label: pinned in sticky time-axis so always visible when scrolling
+  const taEl = document.getElementById("bw-time-axis");
+  if (taEl) {
+    const label = document.createElement("div");
+    label.className = "bw-now-label";
+    label.style.top = y + "px";
+    label.textContent = new Date(nowMs).toLocaleTimeString("en-US", {
+      timeZone: _visitorTz, hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    });
+    taEl.appendChild(label);
+  }
+}
+
+// ── Main async render: fetch + build ──
+async function renderWeekGrid() {
+  if (_gridAbortCtrl) _gridAbortCtrl.abort();
+  _gridAbortCtrl = new AbortController();
+  const { signal } = _gridAbortCtrl;
+
+  const todayStr   = hanaToday();
+  const maxDateStr = addDaysToStr(todayStr, DAYS_AHEAD - 1);
+  const dates = Array.from({ length: DAYS_AHEAD }, (_, i) => addDaysToStr(todayStr, i));
+
+  updateWeekNav(dates);
+
+  if (_nowLineInterval) clearInterval(_nowLineInterval);
+  const gridBody = document.getElementById("bw-grid-body");
+  resetBookingFeedback();
+  gridBody.replaceChildren();
+  const loading = document.createElement("p");
+  loading.setAttribute("role", "status");
+  loading.textContent = COPY[_bookingLang].bookingLoading;
+  gridBody.appendChild(loading);
+  document.getElementById("booking-form-wrap").style.display = "none";
+  _selectedDate = null;
+  _selectedTime = null;
+  _currentBusyIntervals = [];
+
+  let busyIntervals;
+  try {
+    busyIntervals = await fetchBusyForWeek(dates);
+  } catch {
+    if (signal.aborted) return;
+    gridBody.replaceChildren();
+    const notice = document.createElement("div");
+    notice.style.padding = "20px";
+    const message = document.createElement("p");
+    message.setAttribute("role", "alert");
+    message.textContent = COPY[_bookingLang].bookingCalendarError;
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "booking-submit";
+    retry.textContent = COPY[_bookingLang].bookingRetry;
+    retry.addEventListener("click", () => renderWeekGrid());
+    const contact = document.createElement("a");
+    contact.href = `mailto:${COPY[_bookingLang].footerEmail}`;
+    contact.textContent = COPY[_bookingLang].bookingEmailMe;
+    contact.style.marginLeft = "16px";
+    notice.append(message, retry, contact);
+    gridBody.appendChild(notice);
+    return;
+  }
+  if (signal.aborted) return;
+  _currentBusyIntervals = busyIntervals;
+
+  gridBody.innerHTML = '<div class="bw-time-axis" id="bw-time-axis"></div>';
+  buildWeekGrid(dates, todayStr, maxDateStr, busyIntervals, signal);
+
+  // Update custom duration hint with max across this week
+  const weekMax = dates.reduce((max, ds) => {
+    const past = ds < todayStr || ds > maxDateStr;
+    if (past || BLOCKED_DAYS[ds]) return max;
+    const cacheKey = `${ds.slice(0,4)}-${ds.slice(5,7)}`;
+    const busy = _busyCache[cacheKey] || [];
+    return Math.max(max, getMaxDurationForDay(ds, busy));
+  }, 0);
+  const hint = document.getElementById("bdm-custom-hint");
+  if (hint) hint.textContent = `${COPY[_bookingLang].bookingDurationMaxHint} ${weekMax} min`;
+  const inp = document.getElementById("bdm-custom-input");
+  if (inp) inp.max = weekMax;
+
+  if (_nowLineInterval) clearInterval(_nowLineInterval);
+  renderNowLine(dates, todayStr);
+  _nowLineInterval = setInterval(() => renderNowLine(dates, todayStr), 30000);
+}
+
+function renderDurationBtns() {
+  document.querySelectorAll(".bdm-dur-btn:not(#bdm-custom-btn)").forEach(btn => {
+    btn.classList.toggle("selected", !_isCustomDuration && parseInt(btn.dataset.min) === _selectedDuration);
+  });
+  document.getElementById("bdm-custom-btn").classList.toggle("selected", _isCustomDuration);
+  const wrap = document.getElementById("bdm-custom-wrap");
+  wrap.style.display = _isCustomDuration ? "flex" : "none";
+}
+
+function shakeLeadNotice() {
+  const el = document.getElementById("bdm-lead-notice");
+  if (!el) return;
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+}
+
+function showDurationWarning() {
+  const el = document.getElementById("bdm-lead-notice");
+  if (!el) return;
+  const orig = el.textContent;
+  el.textContent = COPY[_bookingLang].bookingDurationWarning;
+  el.classList.remove("shake");
+  void el.offsetWidth;
+  el.classList.add("shake");
+  setTimeout(() => { el.classList.remove("shake"); el.textContent = orig; }, 3000);
+}
+
+// ── Drag-to-rebook: attach drag handlers to a .bw-selected div ──
+function setupDragOnSelDiv(selDiv, ownerWrap) {
+  const CELL_H    = 10;
+  const NUM_CELLS = (HANA_AVAIL.endH - HANA_AVAIL.startH) * 4;
+
+  selDiv.addEventListener("pointerdown", (e) => {
+    if (_bookingSubmitting || e.button !== 0 || !selDiv.isConnected) return;
+    e.preventDefault();
+    selDiv.style.cursor = "grabbing";
+    selDiv.style.opacity = "0.45";
+
+    let lastPreviewWrap = null;
+
+    function clearPreview() {
+      if (lastPreviewWrap) {
+        const pr = lastPreviewWrap.querySelector(".bw-preview");
+        if (pr) pr.style.display = "none";
+        lastPreviewWrap = null;
+      }
+    }
+
+    function onMove(ev) {
+      if (!selDiv.isConnected) { cleanup(); return; }
+      selDiv.style.display = "none";
+      const target = document.elementFromPoint(ev.clientX, ev.clientY);
+      selDiv.style.display = "";
+      const targetWrap = target?.closest(".bw-cells-wrap");
+      if (!targetWrap) { clearPreview(); return; }
+      const col = targetWrap.closest(".bw-day-col");
+      const ds = col?.dataset.date;
+      if (!ds) { clearPreview(); return; }
+      const hanaTz = getHanaTz(ds);
+      const tStartMs = localToUtcMs(ds, HANA_AVAIL.startH, 0, hanaTz);
+      const tEndMs   = localToUtcMs(ds, HANA_AVAIL.endH, 0, hanaTz);
+      const rect = targetWrap.getBoundingClientRect();
+      const rawIdx = Math.floor((ev.clientY - rect.top) / CELL_H);
+      const idx = Math.max(0, Math.min(rawIdx, NUM_CELLS - 1));
+      const cellMs = tStartMs + idx * 15 * 60000;
+      if (targetWrap !== lastPreviewWrap) { clearPreview(); lastPreviewWrap = targetWrap; }
+      const pr = targetWrap.querySelector(".bw-preview");
+      if (!pr) return;
+      if (!validBookingSlot(ds, cellMs, _selectedDuration, _currentBusyIntervals)) {
+        pr.style.display = "none"; return;
+      }
+      const topIdx = Math.round((cellMs - tStartMs) / (15*60000));
+      pr.style.top = (topIdx * CELL_H) + "px";
+      pr.style.height = (_selectedDuration / 15 * CELL_H) + "px";
+      pr.style.display = "block";
+    }
+
+    function onUp(ev) {
+      cleanup();
+      selDiv.style.display = "none";
+      const target = document.elementFromPoint(ev.clientX, ev.clientY);
+      selDiv.style.display = "";
+      clearPreview();
+      const targetWrap = target?.closest(".bw-cells-wrap");
+      if (!targetWrap) { selDiv.style.cursor = "grab"; selDiv.style.opacity = "1"; return; }
+      const col = targetWrap.closest(".bw-day-col");
+      const ds = col?.dataset.date;
+      if (!ds) { selDiv.style.cursor = "grab"; selDiv.style.opacity = "1"; return; }
+      const hanaTz = getHanaTz(ds);
+      const tStartMs = localToUtcMs(ds, HANA_AVAIL.startH, 0, hanaTz);
+      const tEndMs   = localToUtcMs(ds, HANA_AVAIL.endH, 0, hanaTz);
+      const rect = targetWrap.getBoundingClientRect();
+      const rawIdx = Math.floor((ev.clientY - rect.top) / CELL_H);
+      const idx = Math.max(0, Math.min(rawIdx, NUM_CELLS - 1));
+      const dropMs = tStartMs + idx * 15 * 60000;
+      if (_bookingSubmitting || !validBookingSlot(ds, dropMs, _selectedDuration, _currentBusyIntervals)) {
+        selDiv.style.cursor = "grab"; selDiv.style.opacity = "1"; return;
+      }
+      // Valid drop — update selection
+      _selectedDate = ds; _selectedTime = dropMs;
+      document.querySelectorAll(".bw-selected").forEach(el => el.remove());
+      const topIdx = Math.round((dropMs - tStartMs) / (15*60000));
+      const newSel = document.createElement("div");
+      newSel.className = "bw-selected";
+      newSel.style.top = (topIdx * CELL_H) + "px";
+      newSel.style.height = (_selectedDuration / 15 * CELL_H) + "px";
+      const vs = new Date(dropMs).toLocaleTimeString("en-US",{timeZone:_visitorTz,hour:"2-digit",minute:"2-digit",hour12:false,hourCycle:"h23"});
+      const ve = new Date(dropMs+_selectedDuration*60000).toLocaleTimeString("en-US",{timeZone:_visitorTz,hour:"2-digit",minute:"2-digit",hour12:false,hourCycle:"h23"});
+      newSel.innerHTML = `<div class="bw-selected-label">${vs}–${ve}</div>`;
+      targetWrap.appendChild(newSel);
+      setupDragOnSelDiv(newSel, targetWrap);
+      updateSelectedSummary();
+    }
+
+    function cancelDrag() {
+      clearPreview(); selDiv.style.cursor = "grab"; selDiv.style.opacity = "1"; cleanup();
+    }
+    function cleanup() {
+      document.removeEventListener("pointercancel", cancelDrag);
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerup", onUp);
+    }
+
+    document.addEventListener("pointercancel", cancelDrag);
+    document.addEventListener("pointermove", onMove);
+    document.addEventListener("pointerup", onUp);
+  });
+}
+
+function updateSelectedSummary() {
+  if (!_selectedDate || _selectedTime === null) return;
+  const visitor = bookingTimeLabel(_selectedTime, _visitorTz);
+  const hana = bookingTimeLabel(_selectedTime, getHanaTz(_selectedDate));
+  document.getElementById("booking-selected-summary").textContent =
+    `${_bookingLang === "zh" ? "已选" : "Selected"}: ${visitor} — ${bookingTimeLabel(_selectedTime + _selectedDuration * 60000, _visitorTz)} · Hana: ${hana} · ${_selectedDuration} min`;
+}
+
+function clearFieldErrors() {
+  ["err-contact", "err-name", "err-topic"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.display = "none";
+  });
+}
+
+function showFieldError(id, msg) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = " " + msg;
+  el.style.display = "inline";
+}
+
+async function onBookingSubmit(e) {
+  e.preventDefault();
+  const c = COPY[_bookingLang];
+  if (_bookingSubmitting || !_selectedDate || _selectedTime === null) return;
+  const email = document.getElementById("b-email").value.trim();
+  const wechat = document.getElementById("b-wechat").value.trim();
+  const name = document.getElementById("b-name").value.trim();
+  const extra = document.getElementById("b-extra").value.trim();
+  const topic = document.getElementById("b-topic").value.trim();
+
+  clearFieldErrors();
+  let hasError = false;
+  if (!email && !wechat) { showFieldError("err-contact", c.bookingValidationError); hasError = true; }
+  if (email && !document.getElementById("b-email").validity.valid) { showFieldError("err-contact", c.bookingValidationEmail); hasError = true; }
+  if (!name)  { showFieldError("err-name",    c.bookingValidationName);  hasError = true; }
+  if (!topic) { showFieldError("err-topic",   c.bookingValidationTopic); hasError = true; }
+  if (hasError) return;
+
+  _bookingSubmitting = true;
+  const controls = [...document.querySelectorAll("#booking input, #booking textarea, #booking button, #booking select, #lang-toggle")];
+  const disabledStates = controls.map(el => el.disabled);
+  controls.forEach(el => el.disabled = true);
+  const btn = document.getElementById("b-submit");
+  btn.disabled = true;
+  btn.textContent = c.bookingSubmitting;
+
+  const dateLabel = dateInZone(_selectedTime, _visitorTz);
+  const timeLabel = `${bookingTimeLabel(_selectedTime, _visitorTz)} — ${bookingTimeLabel(_selectedTime + _selectedDuration * 60000, _visitorTz)} / Hana: ${bookingTimeLabel(_selectedTime, getHanaTz(_selectedDate))}`;
+
+  // ── 生成 Google Calendar 链接 ──
+  const isZh = _bookingLang === "zh";
+  function fmtGCal(ms) {
+    return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  }
+  const gcalDetails = (isZh
+    ? `话题：${topic}${extra ? "\n其他：" + extra : ""}\n联系：${[email, wechat && "微信 " + wechat].filter(Boolean).join(" / ")}`
+    : `Topic: ${topic}${extra ? "\nNotes: " + extra : ""}\nContact: ${[email, wechat && "WeChat: " + wechat].filter(Boolean).join(" / ")}`
+  );
+  const gcal_link = `https://calendar.google.com/calendar/render?action=TEMPLATE` +
+    `&text=${encodeURIComponent(isZh ? `与 ${name} 的聊天` : `Chat with ${name}`)}` +
+    `&dates=${fmtGCal(_selectedTime)}/${fmtGCal(_selectedTime + _selectedDuration * 60000)}` +
+    `&details=${encodeURIComponent(gcalDetails)}` +
+    `&location=Online`;
+
+  const submitErrEl = document.getElementById("err-submit");
+  submitErrEl.style.display = "none";
+
+  try {
+    let busy;
+    try { busy = await fetchBusyForWeek([_selectedDate], true); }
+    catch { throw new Error(c.bookingCalendarError); }
+    if (!validBookingSlot(_selectedDate, _selectedTime, _selectedDuration, busy)) {
+      throw new Error(c.bookingSlotExpired);
+    }
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      visitor_name: name,
+      contact: [email && `Email: ${email}`, wechat && `WeChat: ${wechat}`].filter(Boolean).join(" / "),
+      booking_date: dateLabel,
+      booking_time: `${timeLabel}，${_selectedDuration} 分钟`,
+      topic: topic,
+      extra: extra || "（未填写）",
+      gcal_link,
+    });
+    document.getElementById("booking-form-wrap").style.display = "none";
+    document.getElementById("booking-success-main").textContent = c.bookingSuccessMain;
+    document.getElementById("booking-success-sub").textContent = c.bookingSuccessSub;
+    document.getElementById("booking-success").style.display = "";
+  } catch (error) {
+    submitErrEl.textContent = [c.bookingCalendarError, c.bookingSlotExpired].includes(error.message) ? error.message : c.bookingError;
+    submitErrEl.style.display = "block";
+  } finally {
+    _bookingSubmitting = false;
+    controls.forEach((el, i) => el.disabled = disabledStates[i]);
+    btn.disabled = false;
+    btn.textContent = COPY[_bookingLang].bookingSubmit;
+  }
+}
+
+function toDateStr(date) {
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+}
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  if (typeof emailjs !== "undefined" && EMAILJS_PUBLIC_KEY !== "YOUR_EMAILJS_PUBLIC_KEY") {
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+  }
+</script>
+</body>
+</html>
